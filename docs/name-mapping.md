@@ -335,18 +335,18 @@ All 102 regions of the original. "=" means that the name stays.
 
 | rs1-baserom | File offset | Block now | New |
 |---|---|---|---|
-| `bank00_code` | 0x000000 | `engine_core` | split, see the module table |
+| `bank00_code` | 0x000000 | `engine_entry_jumps` | split, see the module table |
 | `snes_header` | 0x007FC0 |  | = |
 | `vectors` | 0x007FE0 |  | = |
-| `bank01_code` | 0x008000 | `bank01_entry` | split, see the module table |
-| `bank02_code` | 0x01000C | `bank02_entry` | split, see the module table |
-| `bank03_code` | 0x018000 | `bank03_slots_8000` | split, see the module table |
+| `bank01_code` | 0x008000 | `field_main_loop` | split, see the module table |
+| `bank02_code` | 0x01000C | `display_object_far_jumps` | split, see the module table |
+| `bank03_code` | 0x018000 | `opening_sequence` | split, see the module table |
 | `bank04_code` | 0x020000 | `audio_service` | sound_driver_upload |
 | `bank05_audio` | 0x028000 |  | bgm_XX and smp_XX files |
 | `bank06_audio` | 0x030000 |  | bgm_XX and smp_XX files |
 | `bank07_audio` | 0x038000 |  | bgm_XX and smp_XX files |
 | `bank08_audio` | 0x040000 |  | bgm_XX and smp_XX files |
-| `bank09_code` | 0x04C000 | `bank09_head` | split, see the module table |
+| `bank09_code` | 0x04C000 | `sprite_frame_table` | split, see the module table |
 | `bank0a_field_tile_atlas` | 0x050000 |  | gfx_field_tiles_0a |
 | `bank0b_field_tile_atlas` | 0x058000 |  | gfx_field_tiles_0b |
 | `bank0c_graphics_8000` | 0x060000 |  | gfx_0c_8000, open |
@@ -381,53 +381,53 @@ All 102 regions of the original. "=" means that the name stays.
 | `bank18_records` | 0x0C0228 | `crystal_city_01_map` | map_records |
 | `bank18_lookup_table` | 0x0C7E00 | `map_lookup_table` | map_number_lookup |
 | `town_blocks` | 0x0C8040 | `world_map_tables` | world_map_place_names |
-| `command_pool_1a` | 0x0D0000 | `command_pool_bank1a` | text_XXX (stream index) |
-| `command_pool_1b` | 0x0D8000 | `command_pool_bank1b` | text_XXX (stream index) |
-| `command_pool_1c` | 0x0E0000 | `command_pool_bank1c` | text_XXX (stream index) |
-| `command_pool_gap_1c_a614` | 0x0E2614 | `command_pool_bank1c` | text_pool_gap |
-| `command_pool_boundary` | 0x0E261E | `command_pool_bank1c` | text_stream_pointers |
+| `command_pool_1a` | 0x0D0000 | `command_pool_a` | text_XXX (stream index) |
+| `command_pool_1b` | 0x0D8000 | `command_pool_b` | text_XXX (stream index) |
+| `command_pool_1c` | 0x0E0000 | `command_pool_c` | text_XXX (stream index) |
+| `command_pool_gap_1c_a614` | 0x0E2614 | `command_pool_c` | text_pool_gap |
+| `command_pool_boundary` | 0x0E261E | `command_pool_c` | text_stream_pointers |
 | `command_pool_graphics_1c` | 0x0E2E22 |  | gfx_text_1c, open |
-| `item_technique_names` | 0x0E4A20 | `name_tables` | item_technique_names |
-| `command_pool_gap_1c_e5dd0` | 0x0E5DD0 | `name_tables` | item_names_padding |
-| `technique_names_80` | 0x0E5E20 | `name_tables` | technique_names |
-| `template_names` | 0x0E6140 | `name_tables` | character_template_names |
-| `bank1c_name_table_1` | 0x0E61F8 | `name_tables` | name_table_1c_e1f8, open |
-| `monster_names` | 0x0E6340 | `name_tables` | = |
-| `bank1c_name_table_2` | 0x0E6AC0 | `name_tables` | name_table_1c_eac0, open |
-| `area_names` | 0x0E6D40 | `name_tables` | = |
-| `area_names_tail_data` | 0x0E70A0 | `name_tables` | area_names_unused_slots |
-| `bank1c_tail_7540` | 0x0E7540 | `name_tables` | data_1c_f540, open |
-| `bank1c_tail_padding` | 0x0E7F80 | `name_tables` | bank_1c_padding |
+| `item_technique_names` | 0x0E4A20 | `item_technique_name_table` | item_technique_names |
+| `command_pool_gap_1c_e5dd0` | 0x0E5DD0 | `item_technique_name_table` | item_names_padding |
+| `technique_names_80` | 0x0E5E20 | `technique_name_table` | technique_names |
+| `template_names` | 0x0E6140 | `template_name_table` | character_template_names |
+| `bank1c_name_table_1` | 0x0E61F8 | `unread_name_table_1` | name_table_1c_e1f8, open |
+| `monster_names` | 0x0E6340 | `monster_name_table` | = |
+| `bank1c_name_table_2` | 0x0E6AC0 | `unread_name_table_2` | name_table_1c_eac0, open |
+| `area_names` | 0x0E6D40 | `area_name_table` | = |
+| `area_names_tail_data` | 0x0E70A0 | `area_name_table` | area_names_unused_slots |
+| `bank1c_tail_7540` | 0x0E7540 | `unread_name_tables_tail` | data_1c_f540, open |
+| `bank1c_tail_padding` | 0x0E7F80 | `unread_name_tables_tail` | bank_1c_padding |
 | `event_script_table` | 0x0E8000 | `event_scripts` | = |
 | `event_script_secondary_table` | 0x0E801C | `event_scripts` | = |
 | `event_script_pool` | 0x0E8050 | `event_scripts` | event_scripts |
-| `event_record_table` | 0x0ED900 | `event_scripts` | technique_records, open: check the reader $00:D00D |
-| `event_aux_table` | 0x0EDF00 | `event_scripts` | weapon_or_item_records, open |
-| `spell_entry_table` | 0x0EE180 | `event_scripts` | spell_records |
-| `event_block_table` | 0x0EE540 | `event_scripts` | = |
-| `event_word_table` | 0x0EF140 | `event_scripts` | = |
-| `event_tail_flags_f340` | 0x0EF340 | `event_scripts` | = |
-| `event_tail_ramp_f450` | 0x0EF450 | `event_scripts` | = |
-| `event_tail_rows_f470` | 0x0EF470 | `event_scripts` | = |
-| `event_tail_zero_f4b0` | 0x0EF4B0 | `event_scripts` | event_tail_padding_1 |
-| `event_tail_lead_f550` | 0x0EF550 | `event_scripts` | = |
-| `event_tail_flags_f650` | 0x0EF650 | `event_scripts` | = |
-| `event_tail_runs_f680` | 0x0EF680 | `event_scripts` | = |
-| `event_tail_arrays_f740` | 0x0EF740 | `event_scripts` | = |
-| `event_tail_records_fac0` | 0x0EFAC0 | `event_scripts` | = |
-| `event_tail_status_text` | 0x0EFF30 | `event_scripts` | battle_status_words |
-| `event_tail_zero_ffed` | 0x0EFFED | `event_scripts` | event_tail_padding_2 |
-| `display_object_lookup` | 0x0F0000 | `display_objects` | = |
-| `bank1e_8408_data` | 0x0F0408 | `display_objects` | data_1e_8408, open |
-| `bank1e_20a3_zero` | 0x0F20A3 | `display_objects` | data_1e_padding_1 |
-| `character_table` | 0x0F2208 | `display_objects` | character_templates |
+| `event_record_table` | 0x0ED900 | `item_and_spell_tables` | technique_records, open: check the reader $00:D00D |
+| `event_aux_table` | 0x0EDF00 | `item_and_spell_tables` | weapon_or_item_records, open |
+| `spell_entry_table` | 0x0EE180 | `item_and_spell_tables` | spell_records |
+| `event_block_table` | 0x0EE540 | `item_and_spell_tables` | = |
+| `event_word_table` | 0x0EF140 | `item_and_spell_tables` | = |
+| `event_tail_flags_f340` | 0x0EF340 | `unread_tables_after_items` | = |
+| `event_tail_ramp_f450` | 0x0EF450 | `unread_tables_after_items` | = |
+| `event_tail_rows_f470` | 0x0EF470 | `unread_tables_after_items` | = |
+| `event_tail_zero_f4b0` | 0x0EF4B0 | `unread_tables_after_items` | event_tail_padding_1 |
+| `event_tail_lead_f550` | 0x0EF550 | `unread_tables_after_items` | = |
+| `event_tail_flags_f650` | 0x0EF650 | `unread_tables_after_items` | = |
+| `event_tail_runs_f680` | 0x0EF680 | `unread_tables_after_items` | = |
+| `event_tail_arrays_f740` | 0x0EF740 | `unread_tables_after_items` | = |
+| `event_tail_records_fac0` | 0x0EFAC0 | `unread_tables_after_items` | = |
+| `event_tail_status_text` | 0x0EFF30 | `unread_tables_after_items` | battle_status_words |
+| `event_tail_zero_ffed` | 0x0EFFED | `unread_tables_after_items` | event_tail_padding_2 |
+| `display_object_lookup` | 0x0F0000 | `display_object_lookup_tables` | = |
+| `bank1e_8408_data` | 0x0F0408 | `display_unread_data` | data_1e_8408, open |
+| `bank1e_20a3_zero` | 0x0F20A3 | `display_unread_data` | data_1e_padding_1 |
+| `character_table` | 0x0F2208 | `character_templates` | character_templates |
 | `bank1e_b108_table` | 0x0F3108 | `display_objects` | data_1e_b108, open |
-| `display_object_aux_views` | 0x0F3208 | `display_objects` | = |
+| `display_object_aux_views` | 0x0F3208 | `battle_sprite_records` | = |
 | `bank1e_b3e8_data` | 0x0F33E8 | `display_objects` | data_1e_b3e8, open |
-| `display_object_records` | 0x0F3DE8 | `display_objects` | = |
-| `bank1e_be68_data` | 0x0F3E68 | `display_objects` | data_1e_be68, open |
-| `bank1e_c668_zero` | 0x0F4668 | `display_objects` | data_1e_padding_2 |
-| `display_object_descriptor_table` | 0x0F4678 | `display_objects` | = |
+| `display_object_records` | 0x0F3DE8 | `display_object_tile_data` | = |
+| `bank1e_be68_data` | 0x0F3E68 | `display_object_tile_data` | data_1e_be68, open |
+| `bank1e_c668_zero` | 0x0F4668 | `display_object_tile_data` | data_1e_padding_2 |
+| `display_object_descriptor_table` | 0x0F4678 | `display_object_tile_data` | = |
 | `display_object_pointers` | 0x0F50F8 | `display_objects` | = |
 | `display_object_scripts` | 0x0F52FA | `display_objects` | = |
 | `display_object_pool_overhang` | 0x0F7EF7 | `display_objects` | = |
@@ -436,7 +436,7 @@ All 102 regions of the original. "=" means that the name stays.
 | `bank1f_tiles_c000` | 0x0FC000 |  | gfx_title_opening_tiles_2 |
 | `bank1f_tiles_f900` | 0x0FF900 |  | gfx_1f_f900, open |
 | `bank1f_tiles_fc80` | 0x0FFC80 |  | gfx_1f_fc80, open |
-| `bank1f_tail` | 0x0FFFC0 | `bank1f_tail_block` | bank_1f_tail |
+| `bank1f_tail` | 0x0FFFC0 | `rom_end_padding` | bank_1f_tail |
 
 The 28 table ids of the original:
 

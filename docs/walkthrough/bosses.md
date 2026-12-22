@@ -55,4 +55,4 @@ The general advice in [GF] is to spend everything in the first rounds. Fatal Imp
 
 ## Note for the ROM mapping
 
-`bank1c_name_table_2` (640 bytes, currently raw Binary in `name_tables`) is the continuation of `monster_names`: 64 slots of 10 bytes, ids 192-255. Decoded with the name-page map on 2026-12-22, slots 192-207 and 232-255 are clean monster names. Slots 208-231 are unused as names and hold pieces of dialogue text instead.
+`bank1c_name_table_2` (640 bytes, now the block `unread_name_table_2`) is the continuation of `monster_names`: 64 slots of 10 bytes, ids 192-255. Decoded with the name-page map on 2026-12-22, slots 192-207 and 232-255 are clean monster names. Slots 208-231 are unused as names and hold pieces of dialogue text instead.
