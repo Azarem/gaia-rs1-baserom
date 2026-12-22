@@ -801,29 +801,55 @@
                 "data_02FFCF": { "start": 98255, "end": 98304, "type": "Byte" }
             }
         },
-        "bank03_slots_8000": {
-            "scene": "engine",
+        "opening_sequence": {
+            "scene": "opening",
             "parts": {
                 "TitleFarJump_WindowHdma": { "start": 98304, "end": 98828, "type": "Code" },
-                "SystemStreamBLoop_Far": { "start": 98828, "end": 98832, "type": "Code" },
-                "TitleStart": { "start": 98832, "end": 99026, "type": "Code" },
-                "data_0382D2": { "start": 99026, "end": 99065, "type": "Byte" },
-                "TitleChoiceSet81": { "start": 99065, "end": 101605, "type": "Code" },
+                "SystemStreamBLoop_Far": { "start": 98828, "end": 98832, "type": "Code" }
+            }
+        },
+        "opening_scenes": {
+            "scene": "opening",
+            "parts": {
+                "OpeningSceneASetup": { "start": 99781, "end": 101605, "type": "Code" },
                 "Bank03NoOp": { "start": 101605, "end": 101608, "type": "Code" },
-                "CgramHdmaReset": { "start": 101608, "end": 101725, "type": "Code" },
+                "CgramHdmaReset": { "start": 101608, "end": 101639, "type": "Code" }
+            }
+        },
+        "ending_scenes": {
+            "scene": "ending",
+            "parts": {
+                "Bank03Scene1Main": { "start": 101639, "end": 101725, "type": "Code" },
                 "data_038D5D": { "start": 101725, "end": 101731, "type": "Byte" },
-                "EndingMain": { "start": 101731, "end": 105398, "type": "Code" },
+                "EndingMain": { "start": 101731, "end": 104909, "type": "Code" }
+            }
+        },
+        "opening_gradient_hdma": {
+            "scene": "opening",
+            "parts": {
+                "HdmaStartBg3Scroll": { "start": 104909, "end": 105103, "type": "Code" }
+            }
+        },
+        "ending_screen": {
+            "scene": "ending",
+            "parts": {
+                "EndingScreenSetup": { "start": 105103, "end": 105398, "type": "Code" },
                 "data_039BB6": { "start": 105398, "end": 105411, "type": "Byte" },
                 "TitleMapUpload5100": { "start": 105411, "end": 105971, "type": "Code" }
             }
         },
-        "bank03_data_9df3": {
-            "scene": "engine",
+        "window_shape_data": {
+            "scene": "text",
             "parts": {
                 "data_039DF3": { "start": 105971, "end": 106496, "type": "Byte" },
                 "balloon_styles": { "start": 106496, "end": 106504, "type": "Byte" },
                 "data_03A008": { "start": 106504, "end": 107008, "type": "Byte" },
-                "window_shape_lists": { "start": 107008, "end": 110592, "type": "Word" },
+                "window_shape_lists": { "start": 107008, "end": 110592, "type": "Word" }
+            }
+        },
+        "scene_tables": {
+            "scene": "ending",
+            "parts": {
                 "ending_band_init": { "start": 110592, "end": 110624, "type": "Byte" },
                 "opening_script": { "start": 110624, "end": 110867, "type": "Byte" },
                 "bank03_scene1_color_script": { "start": 110867, "end": 110991, "type": "Byte" },
@@ -833,8 +859,8 @@
                 "ending_oam_script": { "start": 112077, "end": 112640, "type": "Byte" }
             }
         },
-        "bank03_slots_b800": {
-            "scene": "engine",
+        "battle_status_display": {
+            "scene": "battle",
             "parts": {
                 "BattleStatusFarJump": { "start": 112640, "end": 112643, "type": "Code" },
                 "StatusIconsReset_Far": { "start": 112643, "end": 112701, "type": "Code" },
@@ -843,6 +869,19 @@
                 "StatusIconsInit": { "start": 113024, "end": 113339, "type": "Code" },
                 "popup_bounce_offsets": { "start": 113339, "end": 113355, "type": "Byte" },
                 "NumberPopupAdd": { "start": 113355, "end": 113783, "type": "Code" }
+            }
+        },
+        "ending_text": {
+            "scene": "ending",
+            "parts": {
+                "ending_text_data": { "start": 127168, "end": 129216, "type": "Byte" }
+            }
+        },
+        "ending_tiles": {
+            "scene": "ending",
+            "parts": {
+                "title_data_fde0": { "start": 130528, "end": 130976, "type": "Byte" },
+                "title_zero_ffa0": { "start": 130976, "end": 131072, "type": "Byte" }
             }
         },
         "audio_service": {
@@ -4150,29 +4189,24 @@
         }
     },
     "title": {
-        "title_gap_block": {
+        "title_screen": {
+            "scene": "title_screen",
+            "parts": {
+                "TitleStart": { "start": 98832, "end": 99026, "type": "Code" },
+                "data_0382D2": { "start": 99026, "end": 99065, "type": "Byte" },
+                "TitleChoiceSet81": { "start": 99065, "end": 99781, "type": "Code" }
+            }
+        },
+        "title_unread_table": {
             "scene": "title_screen",
             "parts": {
                 "title_gap_bcb7": { "start": 113847, "end": 114688, "type": "Byte" }
             }
         },
-        "title_dc80_block": {
+        "title_palettes": {
             "scene": "title_screen",
             "parts": {
                 "title_data_dc80": { "start": 121984, "end": 122112, "type": "Byte" }
-            }
-        },
-        "title_f0c0_block": {
-            "scene": "title_screen",
-            "parts": {
-                "ending_text_data": { "start": 127168, "end": 129216, "type": "Byte" }
-            }
-        },
-        "title_fde0_block": {
-            "scene": "title_screen",
-            "parts": {
-                "title_data_fde0": { "start": 130528, "end": 130976, "type": "Byte" },
-                "title_zero_ffa0": { "start": 130976, "end": 131072, "type": "Byte" }
             }
         }
     }
