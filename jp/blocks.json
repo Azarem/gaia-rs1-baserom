@@ -366,15 +366,15 @@
             "parts": {
                 "TitleFarJump_WindowHdma": { "start": 98304, "end": 98828, "type": "Code" },
                 "sub_009842_Far": { "start": 98828, "end": 98832, "type": "Code" },
-                "code_018210": { "start": 98832, "end": 99026, "type": "Code" },
+                "TitleStart": { "start": 98832, "end": 99026, "type": "Code" },
                 "data_0382D2": { "start": 99026, "end": 99065, "type": "Byte" },
                 "code_0182F9": { "start": 99065, "end": 101605, "type": "Code" },
                 "sub_038CE5": { "start": 101605, "end": 101608, "type": "Code" },
-                "code_018CE8": { "start": 101608, "end": 101725, "type": "Code" },
+                "CgramHdmaReset": { "start": 101608, "end": 101725, "type": "Code" },
                 "data_038D5D": { "start": 101725, "end": 101731, "type": "Byte" },
                 "sub_038D63": { "start": 101731, "end": 105398, "type": "Code" },
                 "data_039BB6": { "start": 105398, "end": 105411, "type": "Byte" },
-                "code_019BC3": { "start": 105411, "end": 105971, "type": "Code" }
+                "TitleMapUpload5100": { "start": 105411, "end": 105971, "type": "Code" }
             }
         },
         "bank03_data_9df3": {
