@@ -1,6 +1,6 @@
 # Name mapping: rs1-baserom to this repository
 
-This page maps every name of the original research repository (rs1-baserom) to its current name here and to a proposed new name. It belongs to [the mapping audit plan](mapping-audit-plan.md). **Applied so far (2026-12-22):** phase 4 started: the handlers of the text, field and path command tables, the bank $02 runtime routines, and the first part of the display engine (palettes, BG2 scroll, map buffer, sprite buffers and the `_Far` stubs), then the sprite frame, canvas and object routines (`r4-sprites.json`), see the specs `plans/mapping/specs/r4-*.json`. Before that: the text commands and sub-commands (sections 1, 2 and 4), the text labels (`text_000` to `text_3FE`, the number of the stream), and the false labels `binary_`, `FUN_` and `BankNN_Thunk_` (section 10, column "Label now"). Everything else is still a proposal.
+This page maps every name of the original research repository (rs1-baserom) to its current name here and to a proposed new name. It belongs to [the mapping audit plan](mapping-audit-plan.md). **Applied so far (2026-12-22):** phase 4 started: the handlers of the text, field and path command tables, the bank $02 runtime routines, and the first part of the display engine (palettes, BG2 scroll, map buffer, sprite buffers and the `_Far` stubs), then the sprite frame, canvas and object routines (`r4-sprites.json`), then the window, map buffer and palette fade routines (`r4-windows.json`), see the specs `plans/mapping/specs/r4-*.json`. Before that: the text commands and sub-commands (sections 1, 2 and 4), the text labels (`text_000` to `text_3FE`, the number of the stream), and the false labels `binary_`, `FUN_` and `BankNN_Thunk_` (section 10, column "Label now"). Everything else is still a proposal.
 
 How sure a proposed name is:
 
@@ -680,7 +680,7 @@ Variables that the code uses all the time and that have no name yet:
 
 **Correction (phase 4):** the routines the original called "tile row" (`TileRowShiftBuffer`, `TileRowSaveBackup`, `TileRowRestoreBackup` and the A/B variants) work on 32-byte palettes in the palette shadow at $7F:81F4, and `AllocDisplaySlot`, `MarkSlotUsed` and `QueueSlotUpload` allocate, free and upload those palettes. `MarkSlotUsed` frees a palette, the opposite of its name. They are now `Palette*`.
 
-1144 rows: all named routines of the original, the text command handlers, and the unnamed routines that now have evidence. 445 read, 169 derived, 152 probable, 330 kept, 48 open.
+1144 rows: all named routines of the original, the text command handlers, and the unnamed routines that now have evidence. 455 read, 169 derived, 152 probable, 330 kept, 38 open.
 
 Two rules make most of the bank $02 and $09 names. A stub that only calls another routine takes the name of its target plus `_Entry` (bank $09) or `_Far` (other banks). The prefix `FUN_00` in the original is wrong: the code is not in bank $00.
 
@@ -1415,16 +1415,16 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 | $C966 | `Bank02_Thunk_C966` | `MemReplaceByte_Far` | `MemReplaceByte_Far` | open |
 | $CB8C | `Bank02_Thunk_CB8C` | `RandomBelow_Far` | `RandomBelow_Far` | open |
 | $D153 | `Bank02_Routine_D153` |  | `LoadBattleGraphicsList` | probable |
-| $D832 | `FUN_00d832` | `sub_02D832` | `sub_02D832` | open |
-| $D8F2 | `FUN_00d8f2` | `sub_02D8F2` | `sub_02D8F2` | open |
-| $DAD8 | `FUN_00dad8` | `sub_02DAD8` | `sub_02DAD8` | open |
-| $DB73 | `FUN_00db73` | `sub_02DB73` | `sub_02DB73` | open |
-| $DC04 | `FUN_00dc04` | `sub_02DC04` | `sub_02DC04` | open |
-| $DD07 | `Bank02_Thunk_DD07` | `sub_02DD0B_Far` | `sub_02DD0B_Far` | open |
-| $DD82 | `Bank02_Thunk_DD82` | `sub_02DD86_Far` | `sub_02DD86_Far` | open |
-| $E24E | `Bank02_Thunk_E24E` | `sub_02E252_Far` | `sub_02E252_Far` | open |
-| $E2CA | `Bank02_Thunk_E2CA` | `sub_02E2CE_Far` | `sub_02E2CE_Far` | open |
-| $E3F6 | `Bank02_Thunk_E3F6` | `sub_02E3FA_Far` | `sub_02E3FA_Far` | open |
+| $D832 | `FUN_00d832` | `WindowDissolveStep` | `WindowDissolveStep` | read |
+| $D8F2 | `FUN_00d8f2` | `WindowFreeImage` | `WindowFreeImage` | read |
+| $DAD8 | `FUN_00dad8` | `PaletteColorAdjust` | `PaletteColorAdjust` | read |
+| $DB73 | `FUN_00db73` | `PaletteFadeStep` | `PaletteFadeStep` | read |
+| $DC04 | `FUN_00dc04` | `ObjectPaletteFadeStep` | `ObjectPaletteFadeStep` | read |
+| $DD07 | `Bank02_Thunk_DD07` | `WindowObjectOpen_Far` | `WindowObjectOpen_Far` | read |
+| $DD82 | `Bank02_Thunk_DD82` | `WindowObjectClose_Far` | `WindowObjectClose_Far` | read |
+| $E24E | `Bank02_Thunk_E24E` | `WindowWriteMap_Far` | `WindowWriteMap_Far` | read |
+| $E2CA | `Bank02_Thunk_E2CA` | `MapBufferBounds_Far` | `MapBufferBounds_Far` | read |
+| $E3F6 | `Bank02_Thunk_E3F6` | `WindowGetBounds_Far` | `WindowGetBounds_Far` | read |
 | $E41A | `FUN_00e41a` | `Bg2ScrollSync` | `Bg2ScrollSync` | read |
 | $E435 | `FUN_00e435` | `Bg2ScrollReset` | `Bg2ScrollReset` | read |
 | $E44E | `FUN_00e44e` | `Bg2ScrollAddY` | `Bg2ScrollAddY` | read |

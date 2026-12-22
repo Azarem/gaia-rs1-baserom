@@ -329,10 +329,10 @@
                 "MapLayerInit": { "start": 84994, "end": 85177, "type": "Code" },
                 "MapLayerFree": { "start": 85177, "end": 85212, "type": "Code" },
                 "BitReverse8_Alt": { "start": 85212, "end": 87481, "type": "Code" },
-                "sub_02D5B9": { "start": 87481, "end": 87632, "type": "Code" },
-                "code_015650": { "start": 87632, "end": 88336, "type": "Code" },
-                "data_02D910": { "start": 88336, "end": 88792, "type": "Byte" },
-                "sub_02DAD8": { "start": 88792, "end": 91963, "type": "Code" },
+                "CountMaskTiles": { "start": 87481, "end": 87632, "type": "Code" },
+                "PaletteLoadBank15": { "start": 87632, "end": 88336, "type": "Code" },
+                "palette_fade_steps": { "start": 88336, "end": 88792, "type": "Byte" },
+                "PaletteColorAdjust": { "start": 88792, "end": 91963, "type": "Code" },
                 "WindowRowClearTiles": { "start": 91963, "end": 92048, "type": "Code" },
                 "WindowScrollDown": { "start": 92048, "end": 92444, "type": "Code" }
             }
