@@ -170,12 +170,12 @@
             "scene": "text",
             "parts": {
                 "NpcPath_RunAll": { "start": 50052, "end": 50180, "type": "Code" },
-                "data_01C404": { "start": 50180, "end": 50212, "type": "&Code" },
+                "npc_path_handlers": { "start": 50180, "end": 50212, "type": "&Code" },
                 "NpcPath_Skip": { "start": 50212, "end": 51095, "type": "Code" },
                 "NpcPath_Random": { "start": 51095, "end": 52278, "type": "Code" },
-                "sub_01CC36": { "start": 52278, "end": 52938, "type": "Code" },
-                "code_00CECA": { "start": 52938, "end": 53948, "type": "Code" },
-                "sub_01D2BC": { "start": 53948, "end": 53980, "type": "Code" }
+                "NpcTryStepTowardKeepGap": { "start": 52278, "end": 52938, "type": "Code" },
+                "NpcsPlaceOnMap": { "start": 52938, "end": 53948, "type": "Code" },
+                "OamBufferZero": { "start": 53948, "end": 53980, "type": "Code" }
             }
         },
         "module_01_D2DC": {
