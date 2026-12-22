@@ -33,7 +33,7 @@
         "blocks": "node --env-file-if-exists=.env.local src/index.ts blocks"
     },
     "dependencies": {
-        "@gaialabs/core": "1.0.10"
+        "@gaialabs/core": "1.0.11"
     },
     "devDependencies": {
         "@types/node": "^20.19.29",

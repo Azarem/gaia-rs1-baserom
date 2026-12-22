@@ -1,3 +1,1 @@
-{
-    "bank0c_graphics_8000": "Bank $0C lower half, $0C:8000-$0C:BFFF: 16 KB of tile-like 4bpp graphics data (entropy 6.16 bits/byte, 22.1% zero bytes); readers (2026-12-22): Bank09_QueueBank03TileTransfer queues a DMA of $400 bytes from $0C:8000 + n*$400 to VRAM (called by Bank09_BuildTileBlockPattern), and Bank09_QueueTileGraphicsUpload queues $7E0 bytes from $0C:8020 + n*$400, n read from the $1E:BE68 table; the battle on Bayre Plateau read $0C:8020-$0C:A7FF this way ($09:D328, Bank09_FlushTransferQueueB). The two strides overlap, so the unit size is not settled; not cut yet.\nrs1-baserom region `bank0c_graphics_8000` (graphics, partial): 0x060000..0x064000."
-}
+{}

@@ -1,4 +1,1 @@
-{
-    "bank16_tilemap_streams": "Bank $16 tilemap/display-list bytecode streams. $01:9978 builds a 24-bit pointer at $85 in bank $16 or $17 from the sign of $15E6/$15E4, then $01:99CB walks the stream through the 16-word handler table at $01:9950-$01:996F. Whole-bank data partial; stream boundaries and bank extent unpinned.\nrs1-baserom region `bank16_tilemap_streams` (data, partial): 0x0B0000..0x0B8000.",
-    "bank17_tilemap_streams": "Bank $17 tilemap/display-list bytecode streams, the second source selected by $01:9978 when $15E6/$15E4 sign is negative; walked by $01:99CB through the $01:9950 handler table. Whole-bank data partial; stream boundaries and bank extent unpinned.\nrs1-baserom region `bank17_tilemap_streams` (data, partial): 0x0B8000..0x0C0000."
-}
+{}

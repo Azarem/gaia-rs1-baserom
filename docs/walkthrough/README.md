@@ -12,7 +12,7 @@ This suite exists so that Mesen2 can be driven through the game by scripted MCP 
 | --- | --- | --- |
 | [GF] | Fox73, *Romancing SaGa Guide and Walkthrough (SNES)*, v1.2.1, 2022-02-20, [GameFAQs 78029](https://gamefaqs.gamespot.com/snes/588632-romancing-saga/faqs/78029). Read in full on 2026-12-22 (all 13 content pages; the pictures were not copied). | Everything not tagged otherwise |
 | [RAM] | [`docs/ram/ram-map.md`](../ram/ram-map.md) and the rs1-baserom runbook it comes from | Addresses to watch, unlock bits |
-| [ROM] | This package's `extracted/system` (`chunk_0C8000`, `chunk_0E2E22`) | Japanese names, name-table ids, map words |
+| [ROM] | This package's `extracted/system` (`world_map_tables`, `name_tables`) | Japanese names, name-table ids, map words |
 
 [GF] credits other people for parts of what it says: SchlossRitter (party size advice, armour data), Topazlight (scroll, Aquamarine and Galahad details), AlyceAmbrosia (chalice counter), TheSpelunker (Flame Tyrant summon against Strife), Vault_Zero (petrifying Saruin), alcahest_g (WonderSwan Color content). Its battle-count table comes from a Japanese wiki, and it says it could not fully verify it.
 

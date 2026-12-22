@@ -1,4 +1,1 @@
-{
-    "bank11_tiles_e760": "$11:E760-$11:E8FF (13 tiles) between battle_sprite_special and the bit-7 field sprite sheet; no reader found.",
-    "bank11_tiles_f100": "$11:F100-$11:FFFF (120 4bpp tiles, sprite-like) after the bit-7 field sprite sheet; no reader found (perhaps a larger bit-7 sheet)."
-}
+{}

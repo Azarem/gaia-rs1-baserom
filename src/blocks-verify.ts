@@ -122,7 +122,7 @@ function closureGaps(tree: AsmTree): Set<string> {
  * `binarySplits` (new label -> the Binary part it was cut from): labels a `split-part` of raw data creates on purpose.
  * They may appear and their source part's hex text may shorten, but only if the rebuilt ROM stays byte-identical.
  */
-export async function verifyRegroup(projectRoot: string, db: DbGameRomModule, before: Snapshot, after: Snapshot, binarySplits: ReadonlyMap<string, string> = new Map(), retyped: ReadonlySet<string> = new Set(), labelsMayAppear = false, toFiles: ReadonlySet<string> = new Set()): Promise<VerifyReport> {
+export async function verifyRegroup(projectRoot: string, db: DbGameRomModule, before: Snapshot, after: Snapshot, binarySplits: ReadonlyMap<string, string> = new Map(), retyped: ReadonlySet<string> = new Set(), labelsMayAppear = false, toFiles: ReadonlySet<string> = new Set(), joined: ReadonlySet<string> = new Set()): Promise<VerifyReport> {
     const report: VerifyReport = { errors: [], warnings: [], info: [], beforeLabels: new Set() };
     const scratch = mkdtempSync(join(tmpdir(), 'gaia-blocks-'));
     try {
@@ -143,7 +143,7 @@ export async function verifyRegroup(projectRoot: string, db: DbGameRomModule, be
         }
 
         // ---------------------------------------------------------------- rebuild
-        if (a.failure) report.errors.push(`rebuild with the new blocks failed: ${a.failure.split(/\r?\n/)[0]}`);
+        if (a.failure) report.errors.push(`rebuild with the new blocks failed: ${a.failure.split(/\r?\n/).slice(0, 4).join(" / ")}`);
         else if (b.rom && a.rom) {
             const same = a.rom.sha1 === b.rom.sha1;
             report.info.push(`rebuild: OK, ${a.rom.size} bytes, SHA-1 ${a.rom.sha1.slice(0, 12)}... (${same ? 'identical to the current build' : `current build ${b.rom.sha1.slice(0, 12)}..., ${b.rom.size} bytes`})`);
@@ -154,7 +154,11 @@ export async function verifyRegroup(projectRoot: string, db: DbGameRomModule, be
 
         // ---------------------------------------------------------------- label sets and text
         for (const [label, files] of a.tree.duplicates) report.errors.push(`label '${label}' is defined in ${files.join(' and ')} after the change`);
-        const lost = [...b.tree.labels.keys()].filter(l => !a.tree.labels.has(l) && !(toFiles.has(l) && a.assets.has(l)));
+        // a generated label may change its prefix when a retype makes its address a pointer target (`loc_008AD0` ->
+        // `code_008AD0`): the same address, so the same label
+        const GEN = /^(?:loc|code|sub)_([0-9A-F]{6})$/;
+        const renamedGen = (l: string, tree: AsmTree) => { const m = GEN.exec(l); return !!m && labelsMayAppear && ['loc', 'code', 'sub'].some(k => tree.labels.has(`${k}_${m[1]}`)); };
+        const lost = [...b.tree.labels.keys()].filter(l => !a.tree.labels.has(l) && !(toFiles.has(l) && a.assets.has(l)) && !joined.has(l) && !renamedGen(l, a.tree));
         if (toFiles.size) report.info.push(`files: ${toFiles.size} part(s) became files, ${[...toFiles].filter(l => a.assets.has(l)).length} found as assets; checked by the byte-identical rebuild`);
         const gained = [...a.tree.labels.keys()].filter(l => !b.tree.labels.has(l) && !binarySplits.has(l));
         const splitSources = new Set([...binarySplits.values(), ...retyped]);
@@ -192,7 +196,9 @@ export async function verifyRegroup(projectRoot: string, db: DbGameRomModule, be
             }
             return m;
         };
-        const tb = textOf(b.tree), ta = textOf(a.tree);
+        const genKey = (m: Map<string, string>) => labelsMayAppear ? new Map([...m].map(([k, v]) => [k.replace(GEN, 'gen_$1'), v.replace(/\b(?:loc|code|sub)_([0-9A-F]{6})\b/g, 'gen_$1')])) : m;
+        const tb = genKey(textOf(b.tree)), ta = genKey(textOf(a.tree));
+        if (labelsMayAppear) for (const [l, u] of [...unitOf]) unitOf.set(l.replace(GEN, 'gen_$1'), u);
         // A Binary split gives the bytes at the cut a label, so a reference that read `source+N` now reads `name` (or
         // `name+M`): write such references back in the old form before comparing.
         const partStart = new Map<string, number>();
@@ -211,8 +217,73 @@ export async function verifyRegroup(projectRoot: string, db: DbGameRomModule, be
         if (splitBack.length) for (const [label, text] of ta) ta.set(label, unsplit(text));
         // LoROM: $BB:AAAA (AAAA >= $8000) is file offset (BB & $7F) * $8000 + AAAA - $8000
         const loRom = (v: number) => (v & 0xFFFF) >= 0x8000 ? ((v >> 16) & 0x7F) * 0x8000 + (v & 0xFFFF) - 0x8000 : -1;
-        if (rawAt.size) for (const [label, text] of tb) tb.set(label, text.replace(/\$@([0-9A-F]{6})\b/g, (m, h) => rawAt.has(loRom(parseInt(h, 16))) ? `$@${rawAt.get(loRom(parseInt(h, 16)))}` : m));
+        // (a field of the labelled data, `$@03F0C1` = label + 1: a few bytes back)
+        // the nearest cut at or before it in the same bank: the new text names that part plus the distance
+        const cutsAt = [...rawAt.keys()].filter(o => o >= 0).sort((x, y) => x - y);
+        const rawLong = (o: number) => {
+            let at = -1;
+            for (const c of cutsAt) { if (c > o) break; at = c; }
+            if (at < 0 || (at >> 15) !== (o >> 15)) return null;
+            const [src, d] = rawAt.get(at)!.split('+');
+            return `${src}+${(parseInt(d, 16) + o - at).toString(16).toUpperCase()}`;
+        };
+        // (both sides: the new text may keep a raw address far from the cut)
+        if (rawAt.size) for (const m of [tb, ta]) for (const [label, text] of m) m.set(label, text.replace(/\$@([0-9A-F]{6})\b/g, (m, h) => { const r = loRom(parseInt(h, 16)) >= 0 ? rawLong(loRom(parseInt(h, 16))) : null; return r ? `$@${r}` : m; }));
+        // the same for a raw 2-byte address (`LDA $C800, X` with the data bank set at run time): the bank is not in the
+        // text, so it is matched by its offset within a bank, and only when exactly one new label has that offset
+        // (the byte-identical rebuild checks the rest)
+        if (rawAt.size) {
+            const byInBank = new Map<number, string[]>();
+            for (const [o, ref] of rawAt) if (o >= 0) byInBank.set(o % 0x8000, [...(byInBank.get(o % 0x8000) ?? []), ref]);
+            for (const [label, text] of tb) tb.set(label, text.replace(/\$([0-9A-F]{4})\b/g, (m, h) => {
+                const v = parseInt(h, 16);
+                if (v < 0x8000) return m;
+                // a field of the labelled data (`$C801` = label + 1): look a few bytes back
+                for (let k = 0; k < 4; k++) {
+                    const refs = byInBank.get(v - 0x8000 - k);
+                    if (!refs) continue;
+                    if (refs.length !== 1) return m;
+                    const [src, d] = refs[0].split('+');
+                    return `$&${src}+${(parseInt(d, 16) + k).toString(16).toUpperCase()}`;
+                }
+                return m;
+            }));
+        }
+        // A 2-byte operand that the extractor reads as a reference to a part (`AND #$&bank05_audio+3000`) may read as a
+        // number after a cut or a move between blocks, or the other way: compare both sides with references to parts
+        // written as the raw address (the byte-identical rebuild checks the bytes).
+        const blockOfPart = (s: Snapshot) => { const m = new Map<string, string>(); for (const g of Object.values(s.blocks)) for (const [bn, blk] of Object.entries(g as Record<string, any>)) for (const [n, q] of Object.entries<any>(blk.parts)) m.set(n, bn + ':' + q.start + ':' + q.end); return m; };
+        const pb = blockOfPart(before), pa = blockOfPart(after);
+        const regrouped = [...pa].some(([n, v]) => pb.has(n) && pb.get(n) !== v) || pa.size !== pb.size;
+        if (binarySplits.size || regrouped) {
+            const raw = (s: string) => s.replace(/\$&([A-Za-z_][A-Za-z0-9_]*)(?:\+([0-9A-F]+))?/g, (m, n, off) => {
+                // a part start, or a generated label whose name ends in its file offset (`loc_000194`)
+                const at = partStart.get(n) ?? (/_([0-9A-F]{6})$/.test(n) ? parseInt(n.slice(-6), 16) : undefined);
+                if (at === undefined) return m;
+                const o = at + (off ? parseInt(off, 16) : 0);
+                return `$${(0x8000 + (o % 0x8000)).toString(16).toUpperCase()}`;
+            });
+            // the RAM/register names (jp/mnemonics.json) that a block defines depend on what else is in the block: write
+            // `$party_record0_name_lo` back as `$0000`
+            const value = new Map<string, number>();
+            for (const [o, n] of Object.entries(db.mnemonics ?? {})) { const [base, off] = String(n).split(/(?=[+-])/); value.set(base, +o - (off ? parseInt(off, 16) * (off[0] === '-' ? -1 : 1) : 0)); }
+            const unname = (s: string) => s.replace(/\$([A-Za-z_][A-Za-z0-9_]*)(?:\+([0-9A-F]+))?/g, (m, n, off) => {
+                const v = value.get(n);
+                return v === undefined ? m : `$${(v + (off ? parseInt(off, 16) : 0)).toString(16).toUpperCase().padStart(4, '0')}`;
+            });
+            for (const [label, text] of tb) tb.set(label, unname(raw(text)));
+            for (const [label, text] of ta) ta.set(label, unname(raw(text)));
+        }
         // a unit that was cut or retyped, or that a new label now cuts (labels: "new"), may read differently in all its labels
+        // A part that became a file is a label the extractor may now use for a long address it printed raw before
+        // (`$@03D79A` -> `$@title_map_d400+39A`): write long references to parts and files as raw addresses on both sides
+        if (toFiles.size) {
+            const startOf = new Map<string, number>(partStart);
+            for (const s of [before, after]) for (const g of Object.values(s.files ?? {})) for (const sc of Object.values(g as Record<string, any>)) for (const [n, q] of Object.entries<any>(sc)) if (!startOf.has(n)) startOf.set(n, q.start);
+            const cpu = (o: number) => (((o >> 15) << 16) | (0x8000 + (o & 0x7FFF))).toString(16).toUpperCase().padStart(6, '0');
+            const rawLongRefs = (t: string) => t.replace(/\$@(?:[A-Za-z_]\w*\.)?([A-Za-z_]\w*)(?:\+([0-9A-F]+))?/g, (m, n, off) => { const at = startOf.get(n); return at === undefined ? m : `$@${cpu(at + (off ? parseInt(off, 16) : 0))}`; });
+            for (const m of [tb, ta]) for (const [label, text] of m) m.set(label, rawLongRefs(text));
+        }
         const changedUnits = new Set<string>([...splitSources].map(l => unitOf.get(l) ?? l));
         if (labelsMayAppear && retyped.size) for (const l of gained) changedUnits.add(unitOf.get(l) ?? l);
         // the same by location: a generated label (`name_0E97D8`) inside such a part, found by its file-offset suffix

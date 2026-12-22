@@ -4,7 +4,7 @@ The guide uses the English patch's names. The ROM is Japanese. Tables here come 
 
 ## Places on the region maps
 
-`Address` and `Bit` say when the place is open. `Map word` is the last field of the place's `town-block` record in `chunk_0C8000`. For Crystal City it is `$0C7F`, which the rs1 runbook confirmed as the word the game dispatches when the place is picked. It is **not** always the value later seen in `$7E:1009`: the party stood in Crystal City with `$0612` there.
+`Address` and `Bit` say when the place is open. `Map word` is the last field of the place's `town-block` record in `world_map_tables`. For Crystal City it is `$0C7F`, which the rs1 runbook confirmed as the word the game dispatches when the place is picked. It is **not** always the value later seen in `$7E:1009`: the party stood in Crystal City with `$0612` there.
 
 | Region | Place | Japanese | Address | Bit | Map word |
 | --- | --- | --- | --- | --- | --- |

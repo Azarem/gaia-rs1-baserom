@@ -48,6 +48,12 @@
  *       the text is left alone and a warning says so: rename the label with `npm run names` first (it rewrites the block
  *       key too). A file under baserom/ named after the block must be renamed by hand. Re-appliable.
  *
+ *   { "op": "file-tail", "file": "world_map_jelton", "at": 828176, "name": "world_map_unused", "type": "Byte",
+ *     "block": "world_map_unused_block", "group": "world_map", "scene": "world_tables" }
+ *       Ends a files.json file at `at` and makes the bytes from `at` to its old end a part (`name`, `type`) of a new
+ *       block (`block`, in `group`/`scene`). For a file whose format says where it ends (a compressed stream) and that
+ *       was cut up to the next known start. The rebuilt ROM must stay byte-identical. Re-appliable.
+ *
  *   { "op": "set", "blocks": ["a", "b"], "scene": "engine", "group": "system", "order": 3, "movable": true }
  *       Sets properties on one block (`"block"`) or several (`"blocks"`); `null` removes `scene`, `order` and `base`; `movable: false`
  *       removes the property. `base` (gaia-core): the 2-byte pointers of the block are read as offsets from the block's
@@ -96,9 +102,11 @@ const ALLOWED: Record<string, string[]> = {
     'merge': ['op', 'blocks', 'into', 'group', 'scene', 'order', 'movable', 'notes', 'createGroup', 'row', 'note'],
     'move-part': ['op', 'part', 'parts', 'from', 'to', 'create', 'row', 'note'],
     'split-part': ['op', 'part', 'at', 'name', 'to', 'create', 'row', 'note'],
+    'join-parts': ['op', 'part', 'with', 'type', 'row', 'note'],
     'type': ['op', 'part', 'type', 'labels', 'row', 'note'],
     'rename': ['op', 'block', 'to', 'row', 'note'],
-    'to-file': ['op', 'part', 'type', 'group', 'scene', 'row', 'note'],
+    'to-file': ['op', 'part', 'with', 'type', 'group', 'scene', 'row', 'note'],
+    'file-tail': ['op', 'file', 'at', 'name', 'type', 'block', 'group', 'scene', 'createGroup', 'row', 'note'],
     'set': ['op', 'block', 'blocks', 'scene', 'group', 'order', 'movable', 'base', 'createGroup', 'row', 'note'],
 };
 
@@ -118,6 +126,8 @@ interface Work {
     files: Record<string, Record<string, Record<string, any>>>;
     /** Parts a `to-file` operation turned into files: their labels become file names. */
     toFiles: Set<string>;
+    /** Parts a `join-parts` operation folded into the part before: their labels may disappear. */
+    joined: Set<string>;
     sortedGroups: Set<string>;
     log: string[];
     changed: boolean;
@@ -487,6 +497,34 @@ function opType(w: Work, spec: Raw, where: string, errors: string[]): void {
     w.changed = true;
 }
 
+/** Takes a Binary part out of its block for a file; a block keeps one contiguous range, so the parts after the hole
+ *  become a block of their own. */
+function takePart(w: Work, part: string, where: string, errors: string[]): { start: number; end: number; group: string } | null {
+    const owner = partOwner(w).get(part);
+    if (owner === undefined) { errors.push(`${where}: part '${part}' does not exist`); return null; }
+    const g = groupOf(w, owner)!;
+    const block = w.blocks[g][owner];
+    const p = block.parts[part];
+    if (p.type !== 'Binary') { errors.push(`${where}: part '${part}' is ${p.type}; only a Binary part becomes a file`); return null; }
+    delete block.parts[part];
+    if (Object.keys(block.parts).length === 0) { delete w.blocks[g][owner]; w.log.push(`  block    ${owner} is now empty and removed`); }
+    else {
+        // a block keeps one contiguous range (pinnedLayout places it whole): the parts after the hole become a block of their own
+        const after = Object.entries<any>(block.parts).filter(([, q]) => q.start >= p.end).sort((x, y) => x[1].start - y[1].start);
+        const before = Object.values<any>(block.parts).some(q => q.end <= p.start);
+        if (after.length && before) {
+            const name = `chunk_${after[0][1].start.toString(16).toUpperCase().padStart(6, '0')}`;
+            if (groupOf(w, name) !== null || partOwner(w).has(name)) { errors.push(`${where}: '${name}' (for the parts after the hole) already exists`); return null; }
+            const { parts: _, ...props } = block;
+            w.blocks[g][name] = { ...structuredClone(props), parts: Object.fromEntries(after) };
+            for (const [n] of after) delete block.parts[n];
+            w.log.push(`  block    ${name} takes the ${after.length} part(s) after the hole`);
+        }
+    }
+    w.touched.add(g);
+    return { start: p.start, end: p.end, group: g };
+}
+
 function opToFile(w: Work, spec: Raw, where: string, errors: string[], fileNames: Set<string>, fileTypes: Record<string, unknown>): void {
     const part = spec.part, type = spec.type;
     const group = (spec.group ?? 'system') as string, scene = (spec.scene ?? '') as string;
@@ -498,32 +536,52 @@ function opToFile(w: Work, spec: Raw, where: string, errors: string[], fileNames
         if (existing[part].type === type) { w.log.push(`  =to-file  ${part} ${type} (already)`); return; }
         errors.push(`${where}: '${part}' is already a file of type ${existing[part].type}`); return;
     }
-    const owner = partOwner(w).get(part);
-    if (owner === undefined) { errors.push(`${where}: part '${part}' does not exist`); return; }
-    const g = groupOf(w, owner)!;
-    const block = w.blocks[g][owner];
-    const p = block.parts[part];
-    if (p.type !== 'Binary') { errors.push(`${where}: part '${part}' is ${p.type}; only a Binary part becomes a file`); return; }
-    delete block.parts[part];
-    if (Object.keys(block.parts).length === 0) { delete w.blocks[g][owner]; w.log.push(`  block    ${owner} is now empty and removed`); }
-    else {
-        // a block keeps one contiguous range (pinnedLayout places it whole): the parts after the hole become a block of their own
-        const after = Object.entries<any>(block.parts).filter(([, q]) => q.start >= p.end).sort((x, y) => x[1].start - y[1].start);
-        const before = Object.values<any>(block.parts).some(q => q.end <= p.start);
-        if (after.length && before) {
-            const name = `chunk_${after[0][1].start.toString(16).toUpperCase().padStart(6, '0')}`;
-            if (groupOf(w, name) !== null || partOwner(w).has(name)) { errors.push(`${where}: '${name}' (for the parts after the hole) already exists`); return; }
-            const { parts: _, ...props } = block;
-            w.blocks[g][name] = { ...structuredClone(props), parts: Object.fromEntries(after) };
-            for (const [n] of after) delete block.parts[n];
-            w.log.push(`  block    ${name} takes the ${after.length} part(s) after the hole`);
-        }
+    const p = takePart(w, part, where, errors);
+    if (!p) return;
+    // `with`: the part right after it in the next bank (a file the ROM lays across a bank boundary)
+    let end = p.end, crossPage = false;
+    if (spec.with !== undefined) {
+        if (typeof spec.with !== 'string') { errors.push(`${where}: 'with' must be a part name`); return; }
+        const owner2 = partOwner(w).get(spec.with);
+        if (owner2 === undefined) { errors.push(`${where}: part '${spec.with}' does not exist`); return; }
+        const q2 = w.blocks[groupOf(w, owner2)!][owner2].parts[spec.with];
+        if (q2.start !== p.end) { errors.push(`${where}: '${spec.with}' (${q2.start}) does not start where '${part}' ends (${p.end})`); return; }
+        const q = takePart(w, spec.with, where, errors);
+        if (!q) return;
+        end = q.end; crossPage = (p.start >> 15) !== ((end - 1) >> 15);
+        w.joined.add(spec.with);
     }
-    ((w.files[group] ??= {})[scene] ??= {})[part] = { start: p.start, end: p.end, type };
+    ((w.files[group] ??= {})[scene] ??= {})[part] = { start: p.start, end, type, ...(crossPage ? { crossPage: true } : {}) };
     fileNames.add(part);
     w.toFiles.add(part);
-    w.log.push(`  to-file  ${part} (${p.start}..${p.end}) -> files.json ${group}/${scene || '-'} ${type}`);
-    w.touched.add(g);
+    w.log.push(`  to-file  ${part} (${p.start}..${end}) -> files.json ${group}/${scene || '-'} ${type}${crossPage ? ' crossPage' : ''}`);
+    w.changed = true;
+}
+
+function opFileTail(w: Work, spec: Raw, where: string, errors: string[], fileNames: ReadonlySet<string>): void {
+    const { file, at, name, type, block } = spec as Record<string, any>;
+    const group = spec.group as string, scene = (spec.scene ?? null) as string | null;
+    if (typeof file !== 'string') { errors.push(`${where}: 'file' must be a file name of files.json`); return; }
+    if (typeof at !== 'number' || !Number.isInteger(at)) { errors.push(`${where}: 'at' must be an integer file offset`); return; }
+    if (typeof name !== 'string' || !IDENT.test(name) || typeof block !== 'string' || !IDENT.test(block)) { errors.push(`${where}: 'name' and 'block' must be valid identifiers`); return; }
+    if (typeof type !== 'string') { errors.push(`${where}: 'type' must be a part type`); return; }
+    if (typeof group !== 'string') { errors.push(`${where}: 'group' must be a group of blocks.json`); return; }
+    const entry = Object.values(w.files).flatMap(g => Object.values(g)).find(sc => file in sc)?.[file];
+    if (!entry) { errors.push(`${where}: file '${file}' does not exist`); return; }
+    const owner = partOwner(w).get(name);
+    if (owner !== undefined) {
+        const q = w.blocks[groupOf(w, owner)!][owner].parts[name];
+        if (owner === block && q.start === at && entry.end === at) { w.log.push(`  =file-tail ${file} at ${at} (already done)`); return; }
+        errors.push(`${where}: '${name}' is already a part`); return;
+    }
+    if (!(at > entry.start && at < entry.end)) { errors.push(`${where}: 'at' (${at}) must lie strictly inside file '${file}' (${entry.start}..${entry.end})`); return; }
+    if (groupOf(w, block) !== null || fileNames.has(block) || fileNames.has(name)) { errors.push(`${where}: '${block}' or '${name}' is already a block or file name`); return; }
+    if (!ensureGroup(w, group, spec.createGroup === true, where, errors)) return;
+    w.blocks[group][block] = { ...(scene ? { scene } : {}), parts: { [name]: { start: at, end: entry.end, type } } };
+    w.log.push(`  file-tail ${file} (${entry.start}..${at}) + ${name} (${at}..${entry.end}) in new block ${group}/${block}`);
+    entry.end = at;
+    w.binarySplits.set(name, file);
+    w.touched.add(group);
     w.changed = true;
 }
 
@@ -560,6 +618,34 @@ function opSplitPart(w: Work, spec: Raw, where: string, errors: string[], warnin
         w.log.push(`  split    ${part} (${p.start}..${at}) + ${name} (${at}..${second.end}) in ${owner}`);
     }
     if (spec.to !== undefined) opMovePart(w, { op: 'move-part', part: name, to: spec.to, ...(spec.create !== undefined ? { create: spec.create } : {}) }, where, errors, warnings, fileNames);
+}
+
+/**
+ *   { "op": "join-parts", "part": "binary_009A07", "with": "code_00A08D", "type": "Code" }
+ *       Folds the part `with` (which must start where `part` ends, in the same block) into `part`, and optionally retypes
+ *       the result. For a cut in the wrong place (an instruction that runs over the end of a part). The label of `with`
+ *       may disappear; the check is that the rebuilt ROM stays byte-identical. Not re-appliable.
+ */
+function opJoinParts(w: Work, spec: Raw, where: string, errors: string[]): void {
+    const part = spec.part, other = spec.with;
+    if (typeof part !== 'string' || typeof other !== 'string') { errors.push(`${where}: 'part' and 'with' must be part names`); return; }
+    const owners = partOwner(w);
+    const owner = owners.get(part);
+    if (owner === undefined) { errors.push(`${where}: part '${part}' does not exist`); return; }
+    if (owners.get(other) !== owner) { errors.push(`${where}: '${other}' is not a part of block '${owner}'`); return; }
+    const group = groupOf(w, owner)!;
+    const block = w.blocks[group][owner];
+    const p = block.parts[part], q = block.parts[other];
+    if (q.start !== p.end) { errors.push(`${where}: '${other}' (${q.start}) does not start where '${part}' ends (${p.end})`); return; }
+    p.end = q.end;
+    delete block.parts[other];
+    if (typeof spec.type === 'string') p.type = spec.type;
+    w.retyped.add(part);
+    w.joined.add(other);
+    w.labelsMayAppear = true;
+    w.touched.add(group);
+    w.changed = true;
+    w.log.push(`  join     ${part} + ${other} -> ${part} (${p.start}..${p.end}) ${p.type}`);
 }
 
 // ---------------------------------------------------------------------------------------------------------------- command
@@ -608,6 +694,7 @@ export async function applyBlocks(projectRoot: string, specPath: string, options
         touched: new Set(),
         files: structuredClone(currentFiles),
         toFiles: new Set(),
+        joined: new Set(),
         sortedGroups: new Set(Object.entries(current).filter(([, m]) => isSorted(m)).map(([g]) => g)),
         log: [],
         changed: false,
@@ -626,8 +713,10 @@ export async function applyBlocks(projectRoot: string, specPath: string, options
             case 'merge': opMerge(w, spec, where, errors, warnings, fileNames); break;
             case 'move-part': opMovePart(w, spec, where, errors, warnings, fileNames); break;
             case 'split-part': opSplitPart(w, spec, where, errors, warnings, fileNames); break;
+            case 'join-parts': opJoinParts(w, spec, where, errors); break;
             case 'type': opType(w, spec, where, errors); break;
             case 'to-file': opToFile(w, spec, where, errors, fileNames, fileTypes); break;
+            case 'file-tail': opFileTail(w, spec, where, errors, fileNames); break;
         }
     });
     console.log(`Blocks: ${raw.length} operation(s)`);
@@ -659,7 +748,7 @@ export async function applyBlocks(projectRoot: string, specPath: string, options
 
     // ------------------------------------------------------------------ verification (scratch extract + rebuild, before and after)
     const snap = (blocks: BlocksFile, transforms: Record<string, any>, notes: Map<string, string>, files: Snapshot['files']): Snapshot => ({ blocks, transforms, blockNotes: Object.fromEntries(notes), files });
-    const verify = await verifyRegroup(projectRoot, db, snap(current, currentTransforms, noteText, currentFiles), snap(w.blocks, w.transforms, w.notes, w.files), w.binarySplits, w.retyped, w.labelsMayAppear, w.toFiles);
+    const verify = await verifyRegroup(projectRoot, db, snap(current, currentTransforms, noteText, currentFiles), snap(w.blocks, w.transforms, w.notes, w.files), w.binarySplits, w.retyped, w.labelsMayAppear, w.toFiles, w.joined);
     for (const e of verify.errors) errors.push(e);
     for (const x of verify.warnings) warnings.push(x);
     for (const l of verify.info) console.log(`  verify   ${l}`);

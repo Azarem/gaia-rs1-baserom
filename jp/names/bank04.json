@@ -1,5 +1,6 @@
 {
-    "262144": "bank08_audio",
+    "262144": "audio_samples_12_cont",
+    "294912": "audio_samples_1a_cont",
     "311296": "Bank09_Thunk_C000",
     "311300": "Bank09_InitTileRowBuffer",
     "311351": "Bank09_TileRowUpload_819C",

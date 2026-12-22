@@ -1,4 +1,56 @@
 {
+  "world-map-region": {
+    "types": [ "&Binary", "Byte", "Byte" ]
+  },
+  "map-entrance": {
+    "types": [ "Word", "Word" ]
+  },
+  "tileset": {
+    "types": [ "Word", "Word", "Word", "Word", "Word", "Word", "Word", "Word", "Word", "Word", "Word", "Word", "Word", "Word", "Word", "Word", "Word", "Word", "Word", "Word", "Word", "Word", "Word", "Word" ]
+  },
+  "audio-pointer": {
+    "types": [ "Word", "Byte" ]
+  },
+  "map-header": {
+    "types": [ "&Binary", "&Binary", "Byte", "Byte", "Byte", "Byte", "Byte", "Byte", "Byte" ]
+  },
+  "map-colour": {
+    "types": [ "Byte", "Byte", "Byte" ]
+  },
+  "map-byte": {
+    "types": [ "Byte" ]
+  },
+  "map-colour-bytes": {
+    "types": [ "Byte", "map-byte[@0]" ]
+  },
+  "map-tile": {
+    "types": [ "Byte", "Byte" ]
+  },
+  "map-tiles": {
+    "types": [ "Byte", "map-tile[@0]" ]
+  },
+  "map-object": {
+    "discriminator": 0,
+    "delimiter": 255,
+    "types": [ "Byte", "Byte", "Byte", "Byte", "Byte", "Byte", "Byte", "Byte", "Byte", "map-byte[@8]" ]
+  },
+  "map-object-copy": {
+    "parent": "map-object",
+    "discriminator": 254,
+    "types": [ "Byte", "Byte", "Byte" ]
+  },
+  "map-event-pair": {
+    "types": [ "Byte", "Byte" ]
+  },
+  "map-trigger": {
+    "types": [ "Byte", "Byte", "Byte" ]
+  },
+  "map-triggers": {
+    "types": [ "Byte", "map-trigger[@0]" ]
+  },
+  "map-e6-pair": {
+    "types": [ "Byte", "Byte" ]
+  },
     "battle_sprite_record": {
         "types": [
             "@Binary",

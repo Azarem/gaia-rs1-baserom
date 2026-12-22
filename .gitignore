@@ -4,6 +4,8 @@ extracted/**/*.bin
 extracted/**/*.bgm
 extracted/**/*.sfx
 extracted/**/*.pal
+extracted/**/*.seq
+extracted/**/*.smp
 rebuilt
 artifacts
 package-lock.json

@@ -1,4 +1,1 @@
-{
-    "bank06_audio": "Bank $06 SPC700 audio data. $04:C800 entries 39-44 (6 triples) target CPU $06:81DD-$06:9ACD and $04:C8C0 entries 0-7 (8 triples) target $06:9CA9-$06:FF78; block boundaries and bank head/tail are unpinned, whole bank partial.\nrs1-baserom region `bank06_audio` (audio, partial): 0x030000..0x038000.",
-    "bank07_audio": "Bank $07 SPC700 audio data. $04:C8C0 entries 8-18 (11 triples) target CPU $07:8C97-$07:F9B9; block boundaries and bank head/tail are unpinned, whole bank partial.\nrs1-baserom region `bank07_audio` (audio, partial): 0x038000..0x040000."
-}
+{}
