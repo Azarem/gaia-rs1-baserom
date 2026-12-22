@@ -1,6 +1,6 @@
 # Name mapping: rs1-baserom to this repository
 
-This page maps every name of the original research repository (rs1-baserom) to its current name here and to a proposed new name. It belongs to [the mapping audit plan](mapping-audit-plan.md). **Applied so far (2026-12-22):** the text commands and sub-commands (sections 1, 2 and 4), the text labels (`text_000` to `text_3FE`, the number of the stream), and the false labels `binary_`, `FUN_` and `BankNN_Thunk_` (section 10, column "Label now"). Everything else is still a proposal.
+This page maps every name of the original research repository (rs1-baserom) to its current name here and to a proposed new name. It belongs to [the mapping audit plan](mapping-audit-plan.md). **Applied so far (2026-12-22):** phase 4 started: the handlers of the text, field and path command tables and the bank $02 runtime routines, see the specs `plans/mapping/specs/r4-*.json`. Before that: the text commands and sub-commands (sections 1, 2 and 4), the text labels (`text_000` to `text_3FE`, the number of the stream), and the false labels `binary_`, `FUN_` and `BankNN_Thunk_` (section 10, column "Label now"). Everything else is still a proposal.
 
 How sure a proposed name is:
 
@@ -488,6 +488,10 @@ These names are made by rule, so the rule is the mapping.
 | `event_script_XXXXXX` | 695 | `event_NN_<label>` | The script number of the entry, then what the routine does |
 | `code_XXXXXX`, `loc_XXXXXX` |  | Name entry points only | Local branch targets stay numbered |
 
+### RAM names that were removed
+
+`jp/mnemonics.json` named the addresses $0000 to $01FF as fields of party records 0 to 3 (`party_record0_strength` and so on). 528 of 533 uses were indexed, mostly into display object records at $7E:81D2, so the names were wrong there. They were removed; the party record becomes a struct in phase 7.
+
 ## 9. RAM
 
 The guide asks for camelCase. The four party records repeat the same fields every $80 bytes, and most code reads them with an index. So one field name per offset is enough: `partyStrength` at record 0, with `+$80` for the next member.
@@ -747,9 +751,9 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 | $A16B | `Bank00_Routine_A16B` |  | `NextTextByte` | read |
 | $A176 | `Bank00_Routine_A176` |  | `TextCmd_FieldCommand` | derived |
 | $A190 | `Bank00_Routine_A190` |  | `TextCmd_Goto` | derived |
-| $A223 | `Bank00_Routine_A223` | `code_002223` | `TextSys_Nop` | derived |
+| $A223 | `Bank00_Routine_A223` | `TextSys_Nop` | `TextSys_Nop` | derived |
 | $A227 | `Bank00_Routine_A227` |  | `TextCmd_Sys` | derived |
-| $A32C | `Bank00_Routine_A32C` | `code_00232C` | `TextSys_SceneOpening` | derived |
+| $A32C | `Bank00_Routine_A32C` | `TextSys_Bank03Scene1` | `TextSys_SceneOpening` | derived |
 | $A330 | `Bank00_Routine_A330` |  | `TextSys_SceneEnding` | derived |
 | $A334 | `Bank00_Routine_A334` |  | `UploadTextTilemap` | read |
 | $A3C6 | `Bank00_Routine_A3C6` |  | `ReadTextByte` | read |
@@ -856,7 +860,7 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 | $B8B7 | `Bank00_Routine_B8B7` |  | `TextCmd_CallFlag` | derived |
 | $B91E | `Bank00_Routine_B91E` |  | `TextCmd_Choice` | derived |
 | $B925 | `Bank00_Routine_B925` |  | `ChoiceToOffset` | read |
-| $B938 | `Bank00_Routine_B938` | `code_003938` | `TextCmd_MenuValue` | derived |
+| $B938 | `Bank00_Routine_B938` | `TextCmd_MenuScroll` | `TextCmd_MenuValue` | derived |
 | $B990 | `Bank00_Routine_B990` |  | `TextCmd_MenuNoCancel` | derived |
 | $B9A9 | `Bank00_Routine_B9A9` |  | `TextCmd_Menu` | derived |
 | $B9BB | `Bank00_Routine_B9BB` |  | `TextSys_MenuAtTop` | derived |
@@ -894,7 +898,7 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 | $C2BD | `Bank00_Routine_C2BD` |  | `TextSys_LeaveSlot` | derived |
 | $C2CB | `Bank00_Routine_C2CB` |  | `TextSys_Leave` | derived |
 | $C378 | `Bank00_Routine_C378` |  | `TextSys_Join` | derived |
-| $C3F2 | `Bank00_Routine_C3F2` | `code_0043F2` | `TextSys_ResetRoster` | derived |
+| $C3F2 | `Bank00_Routine_C3F2` | `TextSys_ResetRoster` | `TextSys_ResetRoster` | derived |
 | $C412 | `Bank00_Routine_C412` |  | `BuildCharacterRecord` | read |
 | $C500 | `Bank00_Routine_C500` |  | `TextSys_SaveFaces` | derived |
 | $C549 | `Bank00_Routine_C549` |  | `TextSys_DrawCharacter` | derived |
@@ -949,7 +953,7 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 | $CE57 | `Bank00_Routine_CE57` |  | `TextSys_TechList` | derived |
 | $CEF7 | `Bank00_Routine_CEF7` |  | `WeaponTechniqueMenu` | read |
 | $D15B | `Bank00_Routine_D15B` |  | `TextSys_PickTarget` | derived |
-| $D1A8 | `Bank00_Routine_D1A8` | `code_0051A8` | `TextSys_BattleMenu` | derived |
+| $D1A8 | `Bank00_Routine_D1A8` | `TextSys_BattleMenu` | `TextSys_BattleMenu` | derived |
 | $D474 | `Bank00_Routine_D474` |  | `BattleSpellMenu` | read |
 | $D56F | `Bank00_Routine_D56F` |  | `TextSys_SpellPageReset` | derived |
 | $D579 | `Bank00_Routine_D579` |  | `TextSys_SpellList` | derived |
@@ -1089,21 +1093,21 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 | $B6DD | `Bank01_Routine_B6DD` |  | `StartFadeOut` | read |
 | $B6EE | `Bank01_Routine_B6EE` |  | `StartFadeIn` | read |
 | $B716 | `Bank01_Routine_B716` |  | `FadeOutNow` | read |
-| $B78D | `Bank01_Routine_B78D` | `code_00B78D` | `SetSubtractTint` | probable |
+| $B78D | `Bank01_Routine_B78D` | `Field_TintSubNow` | `SetSubtractTint` | probable |
 | $B9A2 | `Bank01_Routine_B9A2` | `code_00B9A2` | `RestoreColourMath` | read |
-| $BAD6 | `Bank01_Routine_BAD6` | `code_00BAD6` | `LoadMap` | read |
+| $BAD6 | `Bank01_Routine_BAD6` | `FieldCmd_Map` | `LoadMap` | read |
 | $BAF1 | `Bank01_Routine_BAF1` |  | `LoadMapRecord` | read |
 | $BDC5 | `Bank01_Routine_BDC5` |  | `SetFieldBgMode` | read |
 | $BDD9 | `Bank01_Routine_BDD9` |  | `SetMapColourMath` | read |
 | $BEAC | `Bank01_Routine_BEAC` | `code_00BEAC` | `RunFieldCommand` | read |
-| $C056 | `Bank01_Routine_C056` | `code_00C056` | `ChangeVehicle` | probable |
+| $C056 | `Bank01_Routine_C056` | `FieldSub_Vehicle` | `ChangeVehicle` | probable |
 | $C07D | `Bank01_Routine_C07D` |  | `StepPartyForward` | read |
-| $C0C4 | `Bank01_Routine_C0C4` | `code_00C0C4` | `RunObjectTextScript` | probable |
+| $C0C4 | `Bank01_Routine_C0C4` | `FieldCmd_Kind0to3` | `RunObjectTextScript` | probable |
 | $C1AD | `Bank01_Routine_C1AD` |  | `ChangeFieldScene` | probable |
-| $C384 | `Bank01_Routine_C384` | `code_00C384` | `UpdateNpcs` | read |
+| $C384 | `Bank01_Routine_C384` | `NpcPath_RunAll` | `UpdateNpcs` | read |
 | $C38D | (not in the original index) |  | `UpdateNextNpc` | read |
 | $C3DB | `Bank01_Routine_C3DB` |  | `RunNpcPathCommand` | read |
-| $C797 | `Bank01_Routine_C797` | `code_00C797` | `NpcPath_Random` | read |
+| $C797 | `Bank01_Routine_C797` | `NpcPath_Random` | `NpcPath_Random` | read |
 | $C81D | `Bank01_Routine_C81D` |  | `NpcPath_Chase` | read |
 | $C979 | `Bank01_Routine_C979` |  | `NpcPath_Patrol` | read |
 | $CA8B | `Bank01_Routine_CA8B` |  | `NpcGlideAllowsUp` | probable |
@@ -1149,9 +1153,9 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 | $8040 | `Bank02_Thunk_8040` | `sub_02AB07_Far` | `sub_02AB07_Far` | open |
 | $8044 | `Bank02_Thunk_8044` | `sub_02C2B3_Far` | `sub_02C2B3_Far` | open |
 | $8048 | `Bank02_Thunk_8048` | `sub_02AC5E_Far` | `sub_02AC5E_Far` | open |
-| $8182 | `Bank02_Thunk_8182` | `sub_028186_Far` | `AdvanceScriptPointer_Far` | probable |
+| $8182 | `Bank02_Thunk_8182` | `HeapAlloc_Far` | `AdvanceScriptPointer_Far` | probable |
 | $8186 | `Bank02_Routine_8186` |  | `AdvanceScriptPointer` | probable |
-| $81AE | `Bank02_Thunk_81AE` | `sub_0281B2_Far` | `sub_0281B2_Far` | open |
+| $81AE | `Bank02_Thunk_81AE` | `HeapFree_Far` | `HeapFree_Far` | open |
 | $895C | `Bank02_DisplayObject_PushByte` | same | `PushByte` | kept |
 | $8984 | `Bank02_DisplayObject_PopByte` | same | `PopByte` | kept |
 | $89A5 | `Bank02_DisplayObject_PushWord` | same | `PushWord` | kept |
@@ -1340,7 +1344,7 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 | $BBB2 | `FUN_00bbb2` | `sub_02BBB2` | `sub_02BBB2` | open |
 | $BBF6 | `FUN_00bbf6` | `sub_02BBF6` | `sub_02BBF6` | open |
 | $BCC0 | `Bank02_IrqFrameHandler` | same | `IrqFrameHandler` | read |
-| $BCFE | `Bank02_Thunk_BCFE` | `sub_02BD02_Far` | `sub_02BD02_Far` | open |
+| $BCFE | `Bank02_Thunk_BCFE` | `WaitIrqFrame_Far` | `WaitIrqFrame_Far` | open |
 | $BED8 | `Bank02_EventRankReader` | same | `RunBattleByRank` | probable |
 | $C390 | `FUN_00c390` | `sub_02C390` | `sub_02C390` | open |
 | $C3B7 | `Bank02_FarCall_D40A` | same | `InitSpriteWindowPool_Far` | kept |
@@ -1361,7 +1365,7 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 | $C407 | `Bank02_FarCall_DB90` | same | `FreeSpriteRecord_Far` | kept |
 | $C411 | `FUN_00c411` | `AllocSpriteRecord_Far` | `AllocSpriteRecord_Far` | kept |
 | $C455 | `Bank02_Thunk_C455` | `sub_02C459_Far` | `sub_02C459_Far` | open |
-| $C4C0 | `Bank02_Thunk_C4C0` | `sub_02C4C4_Far` | `sub_02C4C4_Far` | open |
+| $C4C0 | `Bank02_Thunk_C4C0` | `FindFreeRecord_Far` | `FindFreeRecord_Far` | open |
 | $C4FC | `FUN_00c4fc` | `TileRowRestoreBackup_Far` | `TileRowRestoreBackup_Far` | kept |
 | $C501 | `Bank02_FarCall_DDA1` | same | `InitSpriteOrderTable_Far` | kept |
 | $C50B | `Bank02_FarCall_DE09` | same | `AllocDisplaySlot_Far` | kept |
@@ -1397,17 +1401,17 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 | $C5C4 | `FUN_00c5c4` | `TwoPhasePaletteOpBFirstPass_Far` | `TwoPhasePaletteOpBFirstPass_Far` | kept |
 | $C63B | `Bank02_Thunk_C63B` | `SquareRoot16_Far` | `SquareRoot16_Far` | read |
 | $C63F | `Bank02_IntegerSqrt16` | same | `SquareRoot16` | read |
-| $C6A1 | `Bank02_Thunk_C6A1` | `sub_02C6A5_Far` | `sub_02C6A5_Far` | open |
+| $C6A1 | `Bank02_Thunk_C6A1` | `BitMask16_Far` | `BitMask16_Far` | open |
 | $C6C3 | `Bank02_Thunk_C6C3` | `HighestBit16_Far` | `HighestBit16_Far` | read |
 | $C6C7 | `Bank02_HighBitIndex16` | same | `HighestBit16` | read |
-| $C785 | `Bank02_Thunk_C785` | `sub_02C789_Far` | `AddToNodeField_Far` | probable |
+| $C785 | `Bank02_Thunk_C785` | `MemFill_Far` | `AddToNodeField_Far` | probable |
 | $C789 | `Bank02_Routine_C789` |  | `AddToNodeField` | probable |
-| $C7A6 | `Bank02_Thunk_C7A6` | `sub_02C7AA_Far` | `sub_02C7AA_Far` | open |
-| $C7C7 | `Bank02_Thunk_C7C7` | `sub_02C7CB_Far` | `sub_02C7CB_Far` | open |
-| $C7E8 | `Bank02_Thunk_C7E8` | `sub_02C7EC_Far` | `sub_02C7EC_Far` | open |
+| $C7A6 | `Bank02_Thunk_C7A6` | `MemFindByte_Far` | `MemFindByte_Far` | open |
+| $C7C7 | `Bank02_Thunk_C7C7` | `MemSkipByte_Far` | `MemSkipByte_Far` | open |
+| $C7E8 | `Bank02_Thunk_C7E8` | `MemCopy_Far` | `MemCopy_Far` | open |
 | $C865 | `FUN_00c865` | `sub_02C865` | `sub_02C865` | open |
-| $C966 | `Bank02_Thunk_C966` | `sub_02C96A_Far` | `sub_02C96A_Far` | open |
-| $CB8C | `Bank02_Thunk_CB8C` | `sub_02CB90_Far` | `sub_02CB90_Far` | open |
+| $C966 | `Bank02_Thunk_C966` | `MemReplaceByte_Far` | `MemReplaceByte_Far` | open |
+| $CB8C | `Bank02_Thunk_CB8C` | `RandomBelow_Far` | `RandomBelow_Far` | open |
 | $D153 | `Bank02_Routine_D153` |  | `LoadBattleGraphicsList` | probable |
 | $D832 | `FUN_00d832` | `sub_02D832` | `sub_02D832` | open |
 | $D8F2 | `FUN_00d8f2` | `sub_02D8F2` | `sub_02D8F2` | open |

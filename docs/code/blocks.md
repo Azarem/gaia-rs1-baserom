@@ -10,11 +10,11 @@ Each block is one file, `extracted/system/<block>.asm` (assets are in `jp/files.
 | --- | --- | --- | --- | --- | --- |
 | `engine_core` | $00:8000-$00:B937 | 14648 | 40 (23 code) | 409 | boot, reset, NMI, IRQ, the VRAM DMA service and the shared bank-0 helpers (157 outside users). |
 | `module_00_B938` | $00:B938-$00:C707 | 3536 | 3 (2 code) | 162 |  |
-| `module_00_C708` | $00:C708-$00:DD7B | 5748 | 6 (3 code) | 229 | party-record readers among them (code_0051A8). |
+| `module_00_C708` | $00:C708-$00:DD7B | 5748 | 6 (3 code) | 229 | party-record readers among them (TextSys_BattleMenu). |
 | `event_interpreter` | $00:DD7C-$00:E5D4 | 2137 | 7 (4 code) | 4 | EventExecute_Dispatch and the EventOp_* handlers. |
 | `map_screen` | $00:E5D5-$00:FFAF | 6619 | 2 (1 code) | 23 | MapScreen_Load and the country/town name writers. |
 | `bank01_entry` | $01:8000-$01:A8FB | 10492 | 34 (17 code) | 103 | bank $01 entry thunks and the code reached from them. |
-| `field_map` | $01:A8FC-$01:C383 | 6792 | 34 (17 code) | 121 | code_00BAD6 (loads the map in $15F0) and the map/event script reader at $01:BC24. |
+| `field_map` | $01:A8FC-$01:C383 | 6792 | 34 (17 code) | 121 | FieldCmd_Map (loads the map in $15F0) and the map/event script reader at $01:BC24. |
 | `command_pool_reader` | $01:C384-$01:D2DB | 3928 | 6 (3 code) | 43 | the command pool readers (rs1 RUNBOOK 5.24.9), $01:C384-$01:D2DB. |
 | `module_01_D2DC` | $01:D2DC-$01:D835 | 1370 | 5 (3 code) | 6 | reads the field-map word (rs1 RUNBOOK 5.26). |
 | `module_01_D836` | $01:D836-$01:EF78 | 5955 | 2 (1 code) | 15 |  |

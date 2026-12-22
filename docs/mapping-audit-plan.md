@@ -1,6 +1,6 @@
 # Mapping audit plan
 
-Written 2026-12-22 for Bryan. Status: **phases 0 to 3 are done (2026-12-22), phase 4 is next.** Nothing is committed. The findings below describe the state before phase 1.
+Written 2026-12-22 for Bryan. Status: **phases 0 to 3 are done (2026-12-22), phase 4 is under way.** Nothing is committed. The findings below describe the state before phase 1.
 
 Goal: someone who opens `extracted/` for the first time can tell what each file, routine, text command and variable does. After that, the documentation pass can describe the game instead of decoding names.
 
@@ -236,7 +236,7 @@ One kind of change per step. Each step keeps its spec in `plans/mapping/specs/`.
 | 1. Correct decoding. **Done** | `subTypes`, `halt`, the $01:AE35 width, the `[FE]` glyph, `OP4A` with a counted operand, `OP1C` without operands (its table prints as GOTO entries) | Text labels went from 2,595 to 1,021, the real number of streams. The unused commands have 0 uses. **Not yet done:** compare a sample on screen |
 | 2. Text command names. **Done** | Name mapping 1, 2 and 4. Labels `text_000` to `text_3FE` | No `OP`, `SW` or `ENT` left in `extracted/` |
 | 3. False labels. **Done** | 490 labels: `binary_`, `FUN_` and `BankNN_Thunk_`. A stub has the name of the routine it really calls. Unread code is `sub_` and data is `data_`, with bank and address | No `binary_`, `FUN_` or `BankNN_Thunk_` name left |
-| 4. Read the rest | Bank $02 from $AB07, the 458 generic routines, the `_A`/`_B` pairs. Update the name mapping | Every block has a subject; the unread rest is listed |
+| 4. Read the rest. **Started** (226 table handlers, 32 bank $02 runtime names, 80 wrong RAM names removed) | Bank $02 from $AB07, the 458 generic routines, the `_A`/`_B` pairs. Update the name mapping | Every block has a subject; the unread rest is listed |
 | 5. Split and name blocks | The table above, one bank per step. Then `docs/code/blocks.md` new | No block is named after an address |
 | 6. Routine and RAM names | Name mapping 9 and 10, one block at a time | The most used 100 addresses have names |
 | 7. Structs | Event and display object families, name mapping 5 and 6 | No bare width number, no code in an operator that has a name |
