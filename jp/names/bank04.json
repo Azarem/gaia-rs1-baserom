@@ -302,5 +302,8 @@
     "324928": "Bank09_GetObjectField0C",
     "324957": "Bank09_BattleUnit0GetField0A_Entry",
     "324961": "Bank09_BattleUnit0GetField0A",
-    "324987": "data_09F57B"
+    "324987": "data_09F57B",
+    "326912": "face_sprite_mask",
+    "326921": "face_sprite_offsets",
+    "327072": "view_palette_index"
 }
