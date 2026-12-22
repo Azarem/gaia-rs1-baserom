@@ -25,7 +25,7 @@
                 "Bank00_SecondJumps": { "start": 6144, "end": 6153, "type": "Code" },
                 "sub_009300_Far": { "start": 6153, "end": 6156, "type": "Code" },
                 "RunTextStream_Far": { "start": 6156, "end": 6162, "type": "Code" },
-                "sub_00CAC5_Far": { "start": 6162, "end": 6171, "type": "Code" },
+                "UploadFontUpper4bpp_Far": { "start": 6162, "end": 6171, "type": "Code" },
                 "code_00181B": { "start": 6171, "end": 6174, "type": "Code" },
                 "FarJumpStub_9415_Far": { "start": 6174, "end": 6183, "type": "Code" },
                 "code_001827": { "start": 6183, "end": 6189, "type": "Code" },
@@ -56,11 +56,11 @@
         "module_00_C708": {
             "scene": "engine",
             "parts": {
-                "code_004708": { "start": 18184, "end": 20902, "type": "Code" },
+                "TextLayerClear": { "start": 18184, "end": 20902, "type": "Code" },
                 "sub_00D1D4_Far": { "start": 20902, "end": 20904, "type": "Code" },
                 "TextSys_BattleMenu": { "start": 20904, "end": 23857, "type": "Code" },
                 "data_00DD31": { "start": 23857, "end": 23860, "type": "Byte" },
-                "code_005D34": { "start": 23860, "end": 23904, "type": "Code" },
+                "PlaySound80": { "start": 23860, "end": 23904, "type": "Code" },
                 "data_00DD60": { "start": 23904, "end": 23932, "type": "Byte" }
             }
         },
