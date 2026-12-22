@@ -27,13 +27,13 @@ Every bank-2 source is a 5-byte far-call stub: `22 lo hi 09 60` (`JSL $09:xxxx; 
 | `$02:C3DA` | `Bank02_DisplayObject_MoveRight` | `$09:D8E9` | `$09:D8ED-$09:D90F` (`Bank09_Class7MoveRight`) | Class-7 MoveRight: adds the masked argument to `X+$06`, then calls `$D733`/`$D7EC`. |
 | `$02:C3DF` | `Bank02_DisplayObject_MoveLeft` | `$09:D910` | `$09:D914-$09:D936` (`Bank09_Class7MoveLeft`) | Class-7 MoveLeft: subtracts the masked argument from `X+$04`, then calls `$D733`/`$D7EC`. |
 | `$02:C3E4` | `Bank02_DisplayObject_MoveDown` | `$09:D937` | `$09:D93B-$09:D95D` (`Bank09_Class7MoveDown`) | Class-7 MoveDown: adds the masked argument to `X+$04`, then calls `$D733`/`$D7EC`. |
-| `$02:C3FD` | `FUN_00eecd` | `$09:DBED` | `$09:DBF1-$09:DC14` (`Bank09_SetSpriteAttr`) | Sets record `+$09` to `A` when it differs and sets the `$7F:81F2` dirty flag. |
-| `$02:C402` | `FUN_00efb1` | `$09:DBCF` | `$09:DBD3-$09:DBEC` (`Bank09_CommitSpriteRecord`) | Commits the sprite record at `X` to the `$7F:81F0` OAM shadow table through `$D9FD`. |
-| `$02:C411` | `FUN_00e98f` | `$09:DB2C` | `$09:DB30-$09:DB53` (`Bank09_AllocSpriteRecord`) | Allocates a 16-byte sprite record from the `$7F:81EE` pool with type `A` through `$DAC6` and marks `+$0A` active. |
-| `$02:C4FC` | `Bank02_DisplayObject_QueueAnimation`, `FUN_00db73`, `FUN_00e69c`, `FUN_00ff5b` | `$09:E046` | `$09:E04A-$09:E070` (`Bank09_TileRowRestoreBackup`) | Existing tile-row helper: restores 32 bytes from handle+`$200`. |
-| `$02:C51F` | `Bank02_DisplayObject_Wait`, `FUN_00e622` | `$09:DF63` | `$09:DF67-$09:DFB4` (`Bank09_WaitTimerAlloc`) | Wait timing object: allocates a 4-byte record through `$D05A`, fills `+$05`, `+$02`, `+$0C`, `+$04`, `+$00`, then calls `$D0BC`. |
-| `$02:C524` | `Bank02_DisplayObject_QueueAnimation`, `FUN_00e65c`, `FUN_00ff0e` | `$09:DFB5` | `$09:DFB9-$09:DFF1` (`Bank09_TileRowShiftBuffer`) | Existing tile-row helper: shifts 30 bytes left through handle+`$02` and requeues. |
-| `$02:C52E` | `Bank02_DisplayObject_QueueAnimation`, `FUN_00db73`, `FUN_00e67f`, `FUN_00ff37` | `$09:E01C` | `$09:E020-$09:E045` (`Bank09_TileRowSaveBackup`) | Existing tile-row helper: saves 32 bytes to handle+`$200`. |
+| `$02:C3FD` | `sub_02EECD` | `$09:DBED` | `$09:DBF1-$09:DC14` (`Bank09_SetSpriteAttr`) | Sets record `+$09` to `A` when it differs and sets the `$7F:81F2` dirty flag. |
+| `$02:C402` | `sub_02EFB1` | `$09:DBCF` | `$09:DBD3-$09:DBEC` (`Bank09_CommitSpriteRecord`) | Commits the sprite record at `X` to the `$7F:81F0` OAM shadow table through `$D9FD`. |
+| `$02:C411` | `sub_02E98F` | `$09:DB2C` | `$09:DB30-$09:DB53` (`Bank09_AllocSpriteRecord`) | Allocates a 16-byte sprite record from the `$7F:81EE` pool with type `A` through `$DAC6` and marks `+$0A` active. |
+| `$02:C4FC` | `Bank02_DisplayObject_QueueAnimation`, `sub_02DB73`, `sub_02E69C`, `sub_02FF5B` | `$09:E046` | `$09:E04A-$09:E070` (`Bank09_TileRowRestoreBackup`) | Existing tile-row helper: restores 32 bytes from handle+`$200`. |
+| `$02:C51F` | `Bank02_DisplayObject_Wait`, `sub_02E622` | `$09:DF63` | `$09:DF67-$09:DFB4` (`Bank09_WaitTimerAlloc`) | Wait timing object: allocates a 4-byte record through `$D05A`, fills `+$05`, `+$02`, `+$0C`, `+$04`, `+$00`, then calls `$D0BC`. |
+| `$02:C524` | `Bank02_DisplayObject_QueueAnimation`, `sub_02E65C`, `sub_02FF0E` | `$09:DFB5` | `$09:DFB9-$09:DFF1` (`Bank09_TileRowShiftBuffer`) | Existing tile-row helper: shifts 30 bytes left through handle+`$02` and requeues. |
+| `$02:C52E` | `Bank02_DisplayObject_QueueAnimation`, `sub_02DB73`, `sub_02E67F`, `sub_02FF37` | `$09:E01C` | `$09:E020-$09:E045` (`Bank09_TileRowSaveBackup`) | Existing tile-row helper: saves 32 bytes to handle+`$200`. |
 | `$02:C53D` | `Bank02_DisplayObject_TwoPhasePaletteOp`, `Bank02_DisplayObject_TwoPhasePaletteOpB`, `Bank02_DisplayObject_DrawSprite`, `Bank02_DisplayObject_LinkSprite` | `$09:E373` | `$09:E377-$09:E3DC` (`Bank09_UploadDescriptorToVram`) | Computes VRAM `$AC40 + index*$20`, queues a 32-byte `$7F` DMA transfer through `$EED4`, then enqueues a wait record through `$DEAF`. |
 | `$02:C565` | `Bank02_DisplayObject_ToggleClass2Flag` | `$09:E47C` | `$09:E480-$09:E53F` (`Bank09_Class2Enter`) | Class-2 toggle/enter body: updates the record at X through `$E3DD` (`Bank09_QueueDescriptorUpload`), `$E323` (`Bank09_BuildDisplayObjectPair`), `$E9C2` (`Bank09_PaletteA`), `$DB30` (`Bank09_AllocSpriteRecord`), `$DFF6` (`Bank09_ComputeSlotIndex`), `$E6A8` (`Bank09_SetChildField`), `$CFC5` (`Bank09_TileIndexToOffset`) and `$E6CE` (`Bank09_SetChildFieldB`). |
 | `$02:C56F` | `Bank02_DisplayObject_PaletteB` | `$09:E976` | `$09:E97A-$09:E9BD` (`Bank09_PaletteB`) | Palette B body: selects offset `$30`/`$40` from `X+$01` bit 4, calls `$CE92`, `$E253` and `$E7AD`. |
@@ -57,7 +57,7 @@ Rows are sorted by bank-9 address. Thunk rows are 4-byte `JSR body; RTL` exports
 
 | Range | Bytes | Kind | Symbol | Role |
 | --- | ---: | --- | --- | --- |
-| `$09:D3E5-$09:D3E8` | 4 | Thunk | `Bank09_Thunk_D3E5` | `JSR $09:D3E9; RTL` -> `Bank09_WaitCounterDelta` |
+| `$09:D3E5-$09:D3E8` | 4 | Thunk | `WaitCounterDelta_Entry` | `JSR $09:D3E9; RTL` -> `Bank09_WaitCounterDelta` |
 | `$09:D3E9-$09:D409` | 33 | Body | `Bank09_WaitCounterDelta` | WaitOnAB02 helper; returns `A = $7F:81CC - $7F:81CE + 8`. |
 | `$09:D495-$09:D4B4` | 32 | Helper | `Bank09_AllocSpriteWindowRecord` | Allocates the 32-byte sprite-window record from `$7F:81E8` through `$02:C4C0` with `A=$0120`; writes type 7. |
 | `$09:D4B5-$09:D50F` | 91 | Helper | `Bank09_AllocNodeChain` | Allocates a node chain from the `$7F:81EC` free list, attaches sprite records through `$DB30`, and frees the chain through `$D510` on failure. |
@@ -65,70 +65,70 @@ Rows are sorted by bank-9 address. Thunk rows are 4-byte `JSR body; RTL` exports
 | `$09:D542-$09:D57E` | 61 | Helper | `Bank09_ComputeTilemapOffset` | Computes `((A*$20 + X)*2 + Y)` with the PPU multiplier and returns the tilemap offset in `X`. |
 | `$09:D57F-$09:D5AF` | 49 | Helper | `Bank09_ComputeRowFactor` | Rounds and halves the 16-bit argument, multiplies through `$4202`/`$4216`, and returns the row factor. |
 | `$09:D5B0-$09:D64F` | 160 | Helper | `Bank09_EmitTileRecordRect` | Emits a rectangle of tile records through `$D57F` and `$D4B5`. |
-| `$09:D650-$09:D653` | 4 | Thunk | `Bank09_Thunk_D650` | `JSR $09:D654; RTL` -> `Bank09_SpriteWindowOpen` |
+| `$09:D650-$09:D653` | 4 | Thunk | `SpriteWindowOpen_Entry` | `JSR $09:D654; RTL` -> `Bank09_SpriteWindowOpen` |
 | `$09:D654-$09:D6F6` | 163 | Body | `Bank09_SpriteWindowOpen` | OpenSpriteWindow setup; calls `$D495` (`Bank09_AllocSpriteWindowRecord`), `$D542` (`Bank09_ComputeTilemapOffset`), `$D5B0` (`Bank09_EmitTileRecordRect`) and bank-2 helpers. |
-| `$09:D6F7-$09:D6FA` | 4 | Thunk | `Bank09_Thunk_D6F7` | `JSR $09:D6FB; RTL` -> `Bank09_SpriteWindowClose` |
+| `$09:D6F7-$09:D6FA` | 4 | Thunk | `SpriteWindowClose_Entry` | `JSR $09:D6FB; RTL` -> `Bank09_SpriteWindowClose` |
 | `$09:D6FB-$09:D732` | 56 | Body | `Bank09_SpriteWindowClose` | CloseSpriteWindow teardown; calls `$D510` (`Bank09_FreeNodeChain`). |
 | `$09:D733-$09:D7EB` | 185 | Helper | `Bank09_RefreshChildPositions` | Refreshes child sprite positions and calls `$DBF1` per child. |
 | `$09:D7EC-$09:D80F` | 36 | Helper | `Bank09_CommitChildChain` | Commits the child chain through `$DBD3` per child. |
 | `$09:D810-$09:D827` | 24 | Helper | `Bank09_SignExtend8To16` | Sign-extends 8-bit `A` to 16-bit. |
-| `$09:D828-$09:D82B` | 4 | Thunk | `Bank09_Thunk_D828` | `JSR $09:D82C; RTL` -> `Bank09_SpriteWindowSetLayout` |
+| `$09:D828-$09:D82B` | 4 | Thunk | `SpriteWindowSetLayout_Entry` | `JSR $09:D82C; RTL` -> `Bank09_SpriteWindowSetLayout` |
 | `$09:D82C-$09:D8A0` | 117 | Body | `Bank09_SpriteWindowSetLayout` | WindowLayoutParams; calls `$D810` (`Bank09_SignExtend8To16`), `$D733` (`Bank09_RefreshChildPositions`), `$D7EC` (`Bank09_CommitChildChain`), `$F4CB` (`Bank09_GetTileBufferSlot`), `$F2E3` (`Bank09_ComputeObjectBounds`). |
-| `$09:D8A1-$09:D8A4` | 4 | Thunk | `Bank09_Thunk_D8A1` | `JSR $09:D8A5; RTL` -> `Bank09_SpriteWindowGetLayoutWord` |
+| `$09:D8A1-$09:D8A4` | 4 | Thunk | `SpriteWindowGetLayoutWord_Entry` | `JSR $09:D8A5; RTL` -> `Bank09_SpriteWindowGetLayoutWord` |
 | `$09:D8A5-$09:D8C1` | 29 | Body | `Bank09_SpriteWindowGetLayoutWord` | WindowLayoutParams helper; returns word `X+$18` in X. |
-| `$09:D8C2-$09:D8C5` | 4 | Thunk | `Bank09_Thunk_D8C2` | `JSR $09:D8C6; RTL` -> `Bank09_Class7MoveUp` |
+| `$09:D8C2-$09:D8C5` | 4 | Thunk | `Bank09_Class7MoveUp_Entry` | `JSR $09:D8C6; RTL` -> `Bank09_Class7MoveUp` |
 | `$09:D8C6-$09:D8E8` | 35 | Body | `Bank09_Class7MoveUp` | Class-7 MoveUp; adjusts `X+$06`, calls `$D733` (`Bank09_RefreshChildPositions`)/`$D7EC` (`Bank09_CommitChildChain`). |
-| `$09:D8E9-$09:D8EC` | 4 | Thunk | `Bank09_Thunk_D8E9` | `JSR $09:D8ED; RTL` -> `Bank09_Class7MoveRight` |
+| `$09:D8E9-$09:D8EC` | 4 | Thunk | `Bank09_Class7MoveRight_Entry` | `JSR $09:D8ED; RTL` -> `Bank09_Class7MoveRight` |
 | `$09:D8ED-$09:D90F` | 35 | Body | `Bank09_Class7MoveRight` | Class-7 MoveRight; adjusts `X+$06`, calls `$D733` (`Bank09_RefreshChildPositions`)/`$D7EC` (`Bank09_CommitChildChain`). |
-| `$09:D910-$09:D913` | 4 | Thunk | `Bank09_Thunk_D910` | `JSR $09:D914; RTL` -> `Bank09_Class7MoveLeft` |
+| `$09:D910-$09:D913` | 4 | Thunk | `Bank09_Class7MoveLeft_Entry` | `JSR $09:D914; RTL` -> `Bank09_Class7MoveLeft` |
 | `$09:D914-$09:D936` | 35 | Body | `Bank09_Class7MoveLeft` | Class-7 MoveLeft; adjusts `X+$04`, calls `$D733` (`Bank09_RefreshChildPositions`)/`$D7EC` (`Bank09_CommitChildChain`). |
-| `$09:D937-$09:D93A` | 4 | Thunk | `Bank09_Thunk_D937` | `JSR $09:D93B; RTL` -> `Bank09_Class7MoveDown` |
+| `$09:D937-$09:D93A` | 4 | Thunk | `Bank09_Class7MoveDown_Entry` | `JSR $09:D93B; RTL` -> `Bank09_Class7MoveDown` |
 | `$09:D93B-$09:D95D` | 35 | Body | `Bank09_Class7MoveDown` | Class-7 MoveDown; adjusts `X+$04`, calls `$D733` (`Bank09_RefreshChildPositions`)/`$D7EC` (`Bank09_CommitChildChain`). |
-| `$09:DB2C-$09:DB2F` | 4 | Thunk | `Bank09_Thunk_DB2C` | `JSR $09:DB30; RTL` -> `Bank09_AllocSpriteRecord` |
+| `$09:DB2C-$09:DB2F` | 4 | Thunk | `AllocSpriteRecord_Entry` | `JSR $09:DB30; RTL` -> `Bank09_AllocSpriteRecord` |
 | `$09:DB30-$09:DB53` | 36 | Body | `Bank09_AllocSpriteRecord` | Allocates a sprite record from the `$7F:81EE` pool with type `A` and marks `+$0A` active. |
-| `$09:DBCF-$09:DBD2` | 4 | Thunk | `Bank09_Thunk_DBCF` | `JSR $09:DBD3; RTL` -> `Bank09_CommitSpriteRecord` |
+| `$09:DBCF-$09:DBD2` | 4 | Thunk | `CommitSpriteRecord_Entry` | `JSR $09:DBD3; RTL` -> `Bank09_CommitSpriteRecord` |
 | `$09:DBD3-$09:DBEC` | 26 | Body | `Bank09_CommitSpriteRecord` | Commits the sprite record at `X` to the `$7F:81F0` OAM shadow table through `$D9FD` (`Bank09_UpdateOamShadow`). |
-| `$09:DBED-$09:DBF0` | 4 | Thunk | `Bank09_Thunk_DBED` | `JSR $09:DBF1; RTL` -> `Bank09_SetSpriteAttr` |
+| `$09:DBED-$09:DBF0` | 4 | Thunk | `SetSpriteAttr_Entry` | `JSR $09:DBF1; RTL` -> `Bank09_SetSpriteAttr` |
 | `$09:DBF1-$09:DC14` | 36 | Body | `Bank09_SetSpriteAttr` | Sets record `+$09` to `A` when it differs and sets the `$7F:81F2` dirty flag. |
-| `$09:DF63-$09:DF66` | 4 | Thunk | `Bank09_Thunk_DF63` | `JSR $09:DF67; RTL` -> `Bank09_WaitTimerAlloc` |
+| `$09:DF63-$09:DF66` | 4 | Thunk | `WaitTimerAlloc_Entry` | `JSR $09:DF67; RTL` -> `Bank09_WaitTimerAlloc` |
 | `$09:DF67-$09:DFB4` | 78 | Body | `Bank09_WaitTimerAlloc` | Wait timing object allocator; fills a 4-byte record and calls `$D0BC` (`Bank09_CommitTransferEntry`). |
-| `$09:DFB5-$09:DFB8` | 4 | Thunk | `Bank09_Thunk_DFB5` | `JSR $09:DFB9; RTL` -> `Bank09_TileRowShiftBuffer` |
+| `$09:DFB5-$09:DFB8` | 4 | Thunk | `TileRowShiftBuffer_Entry` | `JSR $09:DFB9; RTL` -> `Bank09_TileRowShiftBuffer` |
 | `$09:DFB9-$09:DFF1` | 57 | Body | `Bank09_TileRowShiftBuffer` | Existing tile-row shift helper; 30-byte shift via `$02:C7E8`. |
-| `$09:E01C-$09:E01F` | 4 | Thunk | `Bank09_Thunk_E01C` | `JSR $09:E020; RTL` -> `Bank09_TileRowSaveBackup` |
+| `$09:E01C-$09:E01F` | 4 | Thunk | `TileRowSaveBackup_Entry` | `JSR $09:E020; RTL` -> `Bank09_TileRowSaveBackup` |
 | `$09:E020-$09:E045` | 38 | Body | `Bank09_TileRowSaveBackup` | Existing tile-row save helper; 32 bytes to handle+`$200`. |
-| `$09:E046-$09:E049` | 4 | Thunk | `Bank09_Thunk_E046` | `JSR $09:E04A; RTL` -> `Bank09_TileRowRestoreBackup` |
+| `$09:E046-$09:E049` | 4 | Thunk | `TileRowRestoreBackup_Entry` | `JSR $09:E04A; RTL` -> `Bank09_TileRowRestoreBackup` |
 | `$09:E04A-$09:E070` | 39 | Body | `Bank09_TileRowRestoreBackup` | Existing tile-row restore helper; 32 bytes from handle+`$200`. |
-| `$09:E373-$09:E376` | 4 | Thunk | `Bank09_Thunk_E373` | `JSR $09:E377; RTL` -> `Bank09_UploadDescriptorToVram` |
+| `$09:E373-$09:E376` | 4 | Thunk | `UploadDescriptorToVram_Entry` | `JSR $09:E377; RTL` -> `Bank09_UploadDescriptorToVram` |
 | `$09:E377-$09:E3DC` | 102 | Body | `Bank09_UploadDescriptorToVram` | Uploads a 32-byte descriptor to VRAM `$AC40 + index*$20` through `$EED4` (`Bank09_TransferToVram`) and enqueues a wait record through `$DEAF` (`Bank09_QueueSlotUpload`). |
-| `$09:E47C-$09:E47F` | 4 | Thunk | `Bank09_Thunk_E47C` | `JSR $09:E480; RTL` -> `Bank09_Class2Enter` |
+| `$09:E47C-$09:E47F` | 4 | Thunk | `Bank09_Class2Enter_Entry` | `JSR $09:E480; RTL` -> `Bank09_Class2Enter` |
 | `$09:E480-$09:E53F` | 192 | Body | `Bank09_Class2Enter` | Class-2 toggle/enter body. |
-| `$09:E976-$09:E979` | 4 | Thunk | `Bank09_Thunk_E976` | `JSR $09:E97A; RTL` -> `Bank09_PaletteB` |
+| `$09:E976-$09:E979` | 4 | Thunk | `Bank09_PaletteB_Entry` | `JSR $09:E97A; RTL` -> `Bank09_PaletteB` |
 | `$09:E97A-$09:E9BD` | 68 | Body | `Bank09_PaletteB` | Palette B body; calls `$CE92` (`Bank09_FreeTilemapBlock`), `$E253` (`Bank09_BuildDisplayObject`), `$E7AD` (`Bank09_UpdateDisplayObject`). |
-| `$09:E9BE-$09:E9C1` | 4 | Thunk | `Bank09_Thunk_E9BE` | `JSR $09:E9C2; RTL` -> `Bank09_PaletteA` |
+| `$09:E9BE-$09:E9C1` | 4 | Thunk | `Bank09_PaletteA_Entry` | `JSR $09:E9C2; RTL` -> `Bank09_PaletteA` |
 | `$09:E9C2-$09:E9FE` | 61 | Body | `Bank09_PaletteA` | Palette A body; calls `$CE92` (`Bank09_FreeTilemapBlock`), `$E253` (`Bank09_BuildDisplayObject`). |
-| `$09:E9FF-$09:EA02` | 4 | Thunk | `Bank09_Thunk_E9FF` | `JSR $09:EA03; RTL` -> `Bank09_Class2AssignLinkIndex` |
+| `$09:E9FF-$09:EA02` | 4 | Thunk | `Bank09_Class2AssignLinkIndex_Entry` | `JSR $09:EA03; RTL` -> `Bank09_Class2AssignLinkIndex` |
 | `$09:EA03-$09:EA3B` | 57 | Body | `Bank09_Class2AssignLinkIndex` | Class-2 C579 body; calls `$F540` (`Bank09_GetObjectField0C`) and `$02:C6C3`. |
-| `$09:EA62-$09:EA65` | 4 | Thunk | `Bank09_Thunk_EA62` | `JSR $09:EA66; RTL` -> `Bank09_LinkSpriteFirstPass` |
+| `$09:EA62-$09:EA65` | 4 | Thunk | `LinkSpriteFirstPass_Entry` | `JSR $09:EA66; RTL` -> `Bank09_LinkSpriteFirstPass` |
 | `$09:EA66-$09:EAB2` | 77 | Body | `Bank09_LinkSpriteFirstPass` | LinkSprite first pass; calls `$EA03` (`Bank09_Class2AssignLinkIndex`), `$E9C2` (`Bank09_PaletteA`), `$E377` (`Bank09_UploadDescriptorToVram`). |
-| `$09:EAB3-$09:EAB6` | 4 | Thunk | `Bank09_Thunk_EAB3` | `JSR $09:EAB7; RTL` -> `Bank09_LinkSpriteSecondPass` |
+| `$09:EAB3-$09:EAB6` | 4 | Thunk | `LinkSpriteSecondPass_Entry` | `JSR $09:EAB7; RTL` -> `Bank09_LinkSpriteSecondPass` |
 | `$09:EAB7-$09:EAF0` | 58 | Body | `Bank09_LinkSpriteSecondPass` | LinkSprite/ToggleClass2Flag second pass; calls `$E7AD` (`Bank09_UpdateDisplayObject`), `$E9C2` (`Bank09_PaletteA`). |
-| `$09:EB41-$09:EB44` | 4 | Thunk | `Bank09_Thunk_EB41` | `JSR $09:EB45; RTL` -> `Bank09_Class2MoveUp` |
+| `$09:EB41-$09:EB44` | 4 | Thunk | `Bank09_Class2MoveUp_Entry` | `JSR $09:EB45; RTL` -> `Bank09_Class2MoveUp` |
 | `$09:EB45-$09:EB6A` | 38 | Body | `Bank09_Class2MoveUp` | Class-2 MoveUp; calls `$E571` (`Bank09_RenderChildSprites`)/`$E653` (`Bank09_CommitChildSprites`). |
-| `$09:EB6B-$09:EB6E` | 4 | Thunk | `Bank09_Thunk_EB6B` | `JSR $09:EB6F; RTL` -> `Bank09_Class2MoveRight` |
+| `$09:EB6B-$09:EB6E` | 4 | Thunk | `Bank09_Class2MoveRight_Entry` | `JSR $09:EB6F; RTL` -> `Bank09_Class2MoveRight` |
 | `$09:EB6F-$09:EB94` | 38 | Body | `Bank09_Class2MoveRight` | Class-2 MoveRight; calls `$E571` (`Bank09_RenderChildSprites`)/`$E653` (`Bank09_CommitChildSprites`). |
-| `$09:EB95-$09:EB98` | 4 | Thunk | `Bank09_Thunk_EB95` | `JSR $09:EB99; RTL` -> `Bank09_Class2MoveLeft` |
+| `$09:EB95-$09:EB98` | 4 | Thunk | `Bank09_Class2MoveLeft_Entry` | `JSR $09:EB99; RTL` -> `Bank09_Class2MoveLeft` |
 | `$09:EB99-$09:EBBE` | 38 | Body | `Bank09_Class2MoveLeft` | Class-2 MoveLeft; calls `$E571` (`Bank09_RenderChildSprites`)/`$E653` (`Bank09_CommitChildSprites`). |
-| `$09:EBBF-$09:EBC2` | 4 | Thunk | `Bank09_Thunk_EBBF` | `JSR $09:EBC3; RTL` -> `Bank09_Class2MoveDown` |
+| `$09:EBBF-$09:EBC2` | 4 | Thunk | `Bank09_Class2MoveDown_Entry` | `JSR $09:EBC3; RTL` -> `Bank09_Class2MoveDown` |
 | `$09:EBC3-$09:EBE8` | 38 | Body | `Bank09_Class2MoveDown` | Class-2 MoveDown; calls `$E571` (`Bank09_RenderChildSprites`)/`$E653` (`Bank09_CommitChildSprites`). |
-| `$09:ECD1-$09:ECD4` | 4 | Thunk | `Bank09_Thunk_ECD1` | `JSR $09:ECD5; RTL` -> `Bank09_AnimationTick` |
+| `$09:ECD1-$09:ECD4` | 4 | Thunk | `AnimationTick_Entry` | `JSR $09:ECD5; RTL` -> `Bank09_AnimationTick` |
 | `$09:ECD5-$09:EE61` | 397 | Body | `Bank09_AnimationTick` | AnimationTick; PPU multiply update and child sync. |
-| `$09:EE62-$09:EE65` | 4 | Thunk | `Bank09_Thunk_EE62` | `JSR $09:EE66; RTL` -> `Bank09_TwoPhasePaletteOpFirstPass` |
+| `$09:EE62-$09:EE65` | 4 | Thunk | `TwoPhasePaletteOpFirstPass_Entry` | `JSR $09:EE66; RTL` -> `Bank09_TwoPhasePaletteOpFirstPass` |
 | `$09:EE66-$09:EE9B` | 54 | Body | `Bank09_TwoPhasePaletteOpFirstPass` | TwoPhasePaletteOp first pass. |
-| `$09:EE9C-$09:EE9F` | 4 | Thunk | `Bank09_Thunk_EE9C` | `JSR $09:EEA0; RTL` -> `Bank09_TwoPhasePaletteOpBFirstPass` |
+| `$09:EE9C-$09:EE9F` | 4 | Thunk | `TwoPhasePaletteOpBFirstPass_Entry` | `JSR $09:EEA0; RTL` -> `Bank09_TwoPhasePaletteOpBFirstPass` |
 | `$09:EEA0-$09:EED3` | 52 | Body | `Bank09_TwoPhasePaletteOpBFirstPass` | TwoPhasePaletteOpB first pass. |
-| `$09:F513-$09:F516` | 4 | Thunk | `Bank09_Thunk_F513` | `JSR $09:F517; RTL` -> `Bank09_SpawnTableLookup` |
+| `$09:F513-$09:F516` | 4 | Thunk | `SpawnTableLookup_Entry` | `JSR $09:F517; RTL` -> `Bank09_SpawnTableLookup` |
 | `$09:F517-$09:F53B` | 37 | Body | `Bank09_SpawnTableLookup` | Spawn helper; `$7F:6F00` word-table lookup. |
-| `$09:F55D-$09:F560` | 4 | Thunk | `Bank09_Thunk_F55D` | `JSR $09:F561; RTL` -> `Bank09_BattleUnit0GetField0A` |
+| `$09:F55D-$09:F560` | 4 | Thunk | `Bank09_BattleUnit0GetField0A_Entry` | `JSR $09:F561; RTL` -> `Bank09_BattleUnit0GetField0A` |
 | `$09:F561-$09:F57A` | 26 | Body | `Bank09_BattleUnit0GetField0A` | Returns byte `$7F:600A` in A. |
 
 ## Nested helpers (9)
@@ -167,7 +167,7 @@ All 7 outgoing bank-9 to bank-2 edges resolve to 4-byte `JSR body; RTL` bank-2 t
 - All 32 bank-9 thunks begin with `20 lo hi 6B`, where the target is `thunk + 4`; all four MF/XF modes decode the same two instructions. The 7 reverse bank-2 thunks use the same `20 lo hi 6B` shape and the same target-next-byte layout.
 - All 32 bank-9 endpoint bodies and the 9 nested helpers decode at MF=0 XF=0 with no BRK/COP and end in RTS. The 7 pre-indexed bank-9 bodies retain their earlier extents and now carry behavioral names. The new bank-2 sqrt body (`$02:C63F`) agrees in all four modes; the high-bit-index body (`$02:C6C7`) requires XF=0, while XF=1 hits `BRK $0A` at `$C6D4` after 12 instructions.
 - Four-mode trace notes: six newly traced bank-9 bodies differ under MF=0 XF=1 (`$D4B5`, `$D654`, `$D6FB`, `$E480`, `$E97A`, `$E9C2`); each difference is recorded in the entry evidence. The remaining 19 newly traced bank-9 bodies and all 9 nested helpers agree across modes or differ only in instruction count with the same extent.
-- Live Mesen2 verification (2026-12-18, JP field state frame 26456): the call stack `Bank02_Routine_AD8B+$5B` -> `Bank02_FarCall_E406` -> `Bank09_Thunk_E406` -> `Bank09_CreateDisplayObject` -> `Bank09_BuildDisplayObjectPair` -> `Bank09_BuildDisplayObject` -> `Bank09_UpdateTilemapRegion` -> `Bank09_AllocTransferEntry` -> `Bank09_ProcessTransferQueue` -> `Bank09_FlushTransferQueueB` -> `Bank09_TransferToVram` confirms the call edges at `$E468`, `$E350`, `$E30A`, `$CF89`, `$D085`, `$D203`, and `$D2F5`. A 120-frame exec count census over the 88 newly named bank-9 entries hit 51 of them; the live caller showed the `$CB18-$D355` block is a generic tilemap-buffer/transfer-queue API, so nine names were narrowed to tilemap terms (`$CB18` `Bank09_InitTilemapBuffer`, `$CB70` `Bank09_AllocTileSlot`, `$CBAB` `Bank09_FreeTileSlot`, `$CD05` `Bank09_AllocTilemapBlock`, `$CDA2` `Bank09_ResolveTilemapAddress`, `$CE24` `Bank09_ComputeTilemapPointer`, `$CE92` `Bank09_FreeTilemapBlock`, `$CEC5` `Bank09_UpdateTilemapRegion`, `$CFC5` `Bank09_TileIndexToOffset`). Pre-test snapshot: `artifacts/ghidra/bank9-name-verify-before.mss`.
+- Live Mesen2 verification (2026-12-18, JP field state frame 26456): the call stack `Bank02_Routine_AD8B+$5B` -> `Bank02_FarCall_E406` -> `CreateDisplayObject_Entry` -> `Bank09_CreateDisplayObject` -> `Bank09_BuildDisplayObjectPair` -> `Bank09_BuildDisplayObject` -> `Bank09_UpdateTilemapRegion` -> `Bank09_AllocTransferEntry` -> `Bank09_ProcessTransferQueue` -> `Bank09_FlushTransferQueueB` -> `Bank09_TransferToVram` confirms the call edges at `$E468`, `$E350`, `$E30A`, `$CF89`, `$D085`, `$D203`, and `$D2F5`. A 120-frame exec count census over the 88 newly named bank-9 entries hit 51 of them; the live caller showed the `$CB18-$D355` block is a generic tilemap-buffer/transfer-queue API, so nine names were narrowed to tilemap terms (`$CB18` `Bank09_InitTilemapBuffer`, `$CB70` `Bank09_AllocTileSlot`, `$CBAB` `Bank09_FreeTileSlot`, `$CD05` `Bank09_AllocTilemapBlock`, `$CDA2` `Bank09_ResolveTilemapAddress`, `$CE24` `Bank09_ComputeTilemapPointer`, `$CE92` `Bank09_FreeTilemapBlock`, `$CEC5` `Bank09_UpdateTilemapRegion`, `$CFC5` `Bank09_TileIndexToOffset`). Pre-test snapshot: `artifacts/ghidra/bank9-name-verify-before.mss`.
 - Entry windows do not overlap. Current JP index after phases 1-3A: bank 2 is 490 routines (386 confirmed, 104 observed), bank 9 is 291 routines (291 confirmed, 0 stubs); the JP total is 1,608 routines (1,493 confirmed, 115 observed), 2,959 call sites, 289 cross-bank edges and 0 unresolved.
 
 ## Controlled live probes for the six still-unhit bank-9 routines (2026-12-20)

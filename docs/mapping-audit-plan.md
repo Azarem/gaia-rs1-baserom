@@ -1,0 +1,266 @@
+# Mapping audit plan
+
+Written 2026-12-22 for Bryan. Status: **phases 0 to 3 are done (2026-12-22), phase 4 is next.** Nothing is committed. The findings below describe the state before phase 1.
+
+Goal: someone who opens `extracted/` for the first time can tell what each file, routine, text command and variable does. After that, the documentation pass can describe the game instead of decoding names.
+
+The companion page [name-mapping.md](name-mapping.md) lists the original rs1-baserom names next to the proposed ones. The method follows `gaia-core/docs/rom-mapping/` (the guide).
+
+## Summary
+
+1. **The dialogue is partly decoded wrong, not only badly named.** One text command has a variable length, but our definition gives it three bytes. In 166 of 1,023 text streams, commands and letters appear that are not there. This must be fixed before anything in the text is renamed.
+2. **The text command names say nothing.** `OP10`, `SW0`, `ENTF` and `S:47` cover almost 15,000 commands. The handlers are readable, so nearly all can get a real name now.
+3. **The code blocks were cut by reference borders, not by purpose.** `engine_core` holds the save system, the windows and most text commands. 95 purpose-named blocks can replace the large ones in banks $00 to $03 and $09.
+4. **About 700 names came over unchanged from the research repository.** Many hold a wrong bank (`FUN_00e41a` is in bank $02) or only an address.
+5. **Several guide steps were skipped.** The largest ones are line comments (none exist), subsystem pages, the scene list and the code/data log runs.
+
+The work is ten phases. Both decisions at the end are made.
+
+## Findings
+
+### 1. Text decoding errors
+
+The type `PoolString` in `jp/stringTypes.json` was checked against the command handlers at $00:A151 to $D579. All 1,023 text streams were then decoded twice, with the current operand sizes and with the sizes the handlers really read.
+
+| Check | Current | Corrected |
+|---|---:|---:|
+| Streams where the last command runs past the end | 47 | 1 |
+| Streams with at least one wrong command border | 166 | 0 by definition |
+| Commands that occur only by mistake (`OP16`, `OP20`, `OP21`, `OP23` to `OP27`, `OP2E`, `OP2F`, `OP31`, `OP35` to `OP37`, `OP39`, `OP3D`, `OP3E`, `OP41` to `OP45`, `OP48`, `OP4B`, `ENT9` to `ENTE`) | present | 0 uses |
+
+The fact that these rare commands all vanish is the strongest sign that the corrected sizes are right. One stream (index $385) still ends one byte late and needs a look.
+
+| Problem | Example | Correction |
+|---|---|---|
+| `OP4A` is a walking path: slot, count, then *count* step bytes. We read three bytes | `[OP4A:D,5,2][OP20:28,41][OP30:4A][ENTC:6]` is really one path of five steps, followed by a second path | Needs a counted operand in gaia-core, see decision 1. 651 real uses |
+| `OP1C` holds one stream number for each choice and one for cancel, two bytes each. We read three bytes | `[OP1C:0,FF,0]` | Same core feature, or a list by hand. 8 real uses |
+| Sub-commands of `S` have wrong sizes | `S:4B` takes no operand, we read three. `S:69` takes one, we read two. `S:25`, `S:33`, `S:37` and `S:38` are also too long, and `S:2F` is too short | Correct `subTypes` now, no core change |
+| `SW0` to `SW3` are marked `halt` | After a test or a choice, the text goes on behind the jump. The `halt` cuts it there | Remove `halt`. The 2,595 `poolstring_` labels should then shrink to about the 1,021 that are real stream starts |
+| `[FE]` is printed as a raw byte 152 times | `こんな女は[FE]あいてにしない` | A space: the font tile is blank and the build stamp routine at $00:B4F1 writes $FE for a space. Mapped to `　` |
+| `NameString` has 87 kanji as `[K:nn]`, `PoolString` knows all 192, and the two disagree on 4 | Index 156 and 157 read 近衛 in one and 名誉 in the other | **No error.** The names and the dialogue use two different fonts that differ above index $80. The dialogue font (1bpp, file $AD7C0) was compared in the ROM. Do not give both types one table |
+
+The rebuild was never wrong, because wrong names still give the right bytes. A matching SHA-1 does not prove that text is decoded correctly.
+
+### 2. Names that say nothing at first glance
+
+| What | Count | Example | Proposal |
+|---|---:|---|---|
+| Text commands | 76 definitions, 122 sub-commands | `[OP28:41,E]` | `[SKIP_IF_FLAG_IN:41,E]`, name mapping 1 to 4 |
+| Path steps inside `OP4A` | 16 | `F4` | `path_chase`, name mapping 3 |
+| Text labels | 2,595 | `poolstring_0D85BF` | `text_1C4`: the stream index, so that `[GOTO1:C4]` can be found by search |
+| Event script structs | 366 | `ev_set_5`, `ex_var0c_imm16` | Name the width and the operator. 270 of them are never used |
+| Display object structs | 257 | `do_blit_a`, `do_class_2_call_c579_a_00` | Name the difference. 129 are unused `do_nop` entries |
+| Scripts | 101 + 287 + 695 | `display_object_4A`, `do_script_0F6...`, `event_script_0E9...` | Script number, then what it shows or does |
+| Routines named after an address | about 330 | `Bank09_Thunk_E406`, `FUN_00ec18` | Name of the target, name mapping 10 |
+| Parts `binary_XXXXXX` | 163 | `binary_00800B` is code | Name by content. The word "binary" is false for all of them, since no part has that type |
+| Map records | 230 | `map_record_XXXX` | The scene that owns the record |
+| Files named by position | about 580 | `map_stream_16_8B00`, `tile_block_1F` | Guide prefixes `map_`, `gfx_`, `pal_`, `bgm_`, `smp_` |
+| Unnamed RAM | about 290 addresses in $1000-$1FFF with 2,360 uses, 210 direct-page addresses with 9,800 uses | `$143E` (98 uses) | `npcFacing`, name mapping 9 |
+| RAM style | 131 names | `party_record0_name_lo` | camelCase as in the guide |
+| Address operands in text | 766 | `[OP47:11,6B,0]` | Prints as three bytes. Give `POKE` a readable operand if core allows it (high byte comes first) |
+
+Direct-page numbers mean different things in different routines (D is $0000, $1200, $1700 or $1800). Name them per base address and never as one list.
+
+### 3. Files and blocks
+
+- 272 `.asm` files with 182,000 lines. The largest are `display_objects` (21,500 lines), `event_scripts` (18,000), `display_object_engine` (11,200) and `engine_core` (10,100).
+- `scripts/import/code-modules.mjs` cut the code where no private reference crosses, and joined pieces below 1 KB. That is safe but shows no purpose.
+- Names that mislead: `command_pool_reader` does not read the command pool. It moves the NPCs and loads the map objects. `engine_core` is mostly text and menus. `module_00_B938`, `module_00_C708`, `module_01_D2DC`, `module_01_D836`, `module_01_EF79`, `bank01_entry`, `bank02_entry`, `bank02_tail`, `bank03_slots_8000`, `bank03_data_9df3`, `bank03_slots_b800`, `bank09_head` and `bank1f_tail_block` are addresses.
+- `map_screen` is the world map screen, not the field map.
+- The scene `system/engine` is a store room for everything without a place.
+- The mapped parts are otherwise in order: every block and file has a valid scene, no scene id is double, no part has the type `Binary`.
+
+### 4. A wrong register width
+
+`FUN_00ae35` ($01:AE35) is decoded with a 16-bit accumulator, but it runs with 8 bits. Therefore it shows nonsense such as `LDA #$8D80`, `ORA $21, X` and a call to `code_00A943`, which is no routine. `jp/overrides.json` holds `"44597": { "M": 0 }`; the original research says M = 1. A search for the same pattern in all code found no second case. Correct it before the split, because the false label sits on a block border.
+
+### 5. Guide steps that were missed or only half done
+
+| Guide | Step | State here |
+|---|---|---|
+| 01 | `extracted/` ignored by git | 656 files are tracked. Decide on purpose or remove them from git |
+| 01 | README and status current | README says 271 blocks (272). `docs/code/blocks.md` describes the layout before the scenes. The action plan still says that nothing is committed |
+| 03 | Code/data log of a real play-through | Open (action plan 2.4). The runs R1 to R5 are in [walkthrough/scripting.md](walkthrough/scripting.md) |
+| 03 | Warp to every scene, with a picture | Not done. 252 scenes have no picture and no way in |
+| 05 | Scene list tied to the walkthrough | Scenes are numbers (`melvir_01`). No crosswalk page. The groups `cave`, `dungeon` and `monsters` name no place |
+| 06 | M/X correct at every entry | One error, finding 4. 1,847 overrides: check which are still needed |
+| 07 | Unknown data list current | 74 parts with 27,000 bytes are typed `Byte` without a meaning. They are listed, which is correct |
+| 08 | No bank number or raw pointer left | One pointer list is still `&Binary` (`bank18_pointer_table`) |
+| 08 | Movable blocks tested | No block is `movable`, no test was made |
+| 09 | Operand sizes from the jump table; no visible glyph as `[XX]` | Finding 1 |
+| 09 | Texts compared on screen | Not done |
+| 10 | Files named by type and scene, pictures checked | Position names |
+| 11 | One line for every class of data | No `docs/code/compression.md` |
+| 14 | A note for every block | Many are missing or say only which script made the block |
+| 14 | Notes explain when, what and why | 97 notes only point into the RUNBOOK of rs1-baserom, which a reader does not have |
+| 14 | Line comments | `notes/comments/` does not exist |
+| 14 | One page per subsystem | Only three generated pages. `docs/reference/` holds four copied pages with the old names |
+| 14 | RAM in camelCase | snake_case |
+
+## Naming rules for this work
+
+1. A name says what the thing does in the game. No bank, no address, no `module`, `misc`, `data` or `tail`.
+2. No evidence, no name. An unread routine is `sub_BBAAAA` with the true bank. A guess is allowed only with a note and an open question.
+3. Routines in PascalCase, tables and blocks in snake_case, RAM in camelCase, text commands in capitals.
+4. Handlers carry their family: `TextCmd_`, `TextSys_`, `EventOp_`, `EventExpr_`, `DisplayObjectOp_`, `NpcPath_`.
+5. A stub has the name of its target plus `_Far` or `_Entry`.
+6. Two things with one name differ by meaning, not by `A` and `B`.
+7. The numbers a script uses stay visible (`text_1C4`, `bgm_05_...`).
+8. A block covers one subject. About 200 to 2,000 lines of code is comfortable. Tables next to their only reader stay with it.
+9. Every new name gets an entry in the name mapping, and every renamed routine a note of one to three sentences.
+
+## Proposed code blocks
+
+Every cut below is an existing label. For the cuts inside the present blocks, the instruction in front was looked at where the listing allowed it. `npm run blocks -- <spec> --dry-run` must confirm all of them, because `split-part` does not see code that falls through. Blocks below about 256 bytes may join a neighbour.
+
+| Bank | Start | About bytes | Block | Purpose |
+|---|---|---:|---|---|
+| $00 | $8000 | 256 | `engine_entry_jumps` | far jump table 1 |
+| $00 | $8100 | 428 | `engine_boot` | reset, hardware setup, clearing RAM |
+| $00 | $82AC | 112 | `engine_joypad` | pads and button repeat |
+| $00 | $831C | 364 | `engine_ppu_setup` | video registers, BG3 clear, blinking sprites |
+| $00 | $8488 | 458 | `engine_vblank_nmi` | NMI, VRAM DMA, game clock, OAM |
+| $00 | $8652 | 553 | `save_slots` | write, read and check the save slots |
+| $00 | $887B | 61 | `engine_random` | random number in a range |
+| $00 | $88B8 | 584 | `engine_frame_wait` | run one frame, wait for a button, IRQ |
+| $00 | $8B00 | 436 | `window_hdma` | window shading and scrolling text |
+| $00 | $8CB4 | 1612 | `world_map_decoder` | unpacks the world maps |
+| $00 | $9300 | 470 | `scene_launch` | starts title, menus and message screens |
+| $00 | $94D6 | 810 | `party_portraits` | party sprites in menus |
+| $00 | $9800 | 76 | `engine_far_jumps` | far jump table 2 |
+| $00 | $984C | 1758 | `message_window` | open, close and frame windows |
+| $00 | $9F2A | 584 | `text_script_engine` | main loop of the text scripts |
+| $00 | $A172 | 450 | `text_script_dispatch` | command tables, GOTO, field command |
+| $00 | $A334 | 722 | `text_glyph_draw` | letters, kanji, text cursor |
+| $00 | $A606 | 1286 | `text_cmd_flags_inventory` | story flags, bag, equipment |
+| $00 | $AB0C | 794 | `text_cmd_character_info` | names, class, sex, homeland |
+| $00 | $AE26 | 308 | `text_cmd_spell_params` | spell targets, clearing the text |
+| $00 | $AF5A | 1067 | `text_cmd_cursor` | cursor moves, boxes, writes to RAM |
+| $00 | $B385 | 457 | `text_cmd_flow` | calls, tests, skips |
+| $00 | $B54E | 351 | `name_entry_screen` | name entry |
+| $00 | $B6AD | 436 | `text_cmd_numbers` | numbers, calls by choice |
+| $00 | $B861 | 1862 | `menu_choice` | choices, cursor, list scrolling |
+| $00 | $BFA7 | 670 | `formation_screen` | 3 x 3 formation |
+| $00 | $C245 | 77 | `text_cmd_window_colour` | window colour |
+| $00 | $C292 | 622 | `party_roster` | join, leave, character templates |
+| $00 | $C500 | 676 | `text_cmd_wait_clear` | waits, closing and clearing windows |
+| $00 | $C7A4 | 139 | `map_flags_and_names` | 4-bit flags, printing names |
+| $00 | $C82F | 793 | `screen_setup` | save menu, menu screens, fonts |
+| $00 | $CB48 | 439 | `item_menu` | item list, digits, record pointers |
+| $00 | $CCFF | 1193 | `battle_weapon_menu` | weapons and techniques |
+| $00 | $D1A8 | 716 | `battle_command_menu` | battle commands |
+| $00 | $D474 | 1263 | `battle_spell_menu` | spell pages |
+| $00 | $D963 | 861 | `battle_target_select` | picking a target |
+| $00 | $DCC0 | 188 | `menu_helpers` | sounds, frame wait, field wait |
+| $00 | $DD7C | 668 | `event_interpreter` | event script commands |
+| $00 | $E018 | 1469 | `event_expressions` | event script arithmetic |
+| $00 | $E5D5 | 1589 | `world_map_screen` | world map and travel |
+| $00 | $EC0A | 5030 | `world_map_labels` | country and place names |
+| $01 | $8000 | 615 | `field_main_loop` | start of the field, main loop, opening menus |
+| $01 | $8267 | 1032 | `field_examine` | examining tiles, party path, map intro |
+| $01 | $866F | 1652 | `field_party_walk` | walking by pad |
+| $01 | $8CE3 | 1881 | `field_collision` | tile checks before a step |
+| $01 | $943C | 450 | `field_object_checks` | who stands on a cell |
+| $01 | $95FE | 850 | `field_triggers` | triggers, map exits, NPC collisions |
+| $01 | $9950 | 3913 | `field_tilemap_stream` | interpreter that builds the maps |
+| $01 | $A899 | 207 | `field_palettes_scroll` | palettes, scroll dispatch |
+| $01 | $A968 | 80 | `field_vram_dma` | queues for changed cells |
+| $01 | $A9B8 | 1149 | `field_map_draw` | rows and columns of the map |
+| $01 | $AE35 | 1574 | `field_tile_upload` | row, column and cell uploads |
+| $01 | $B45B | 219 | `field_screen_setup` | whole map, camera |
+| $01 | $B536 | 1440 | `field_screen_effects` | fade, tint, mosaic |
+| $01 | $BAD6 | 982 | `map_load` | loads a map entry |
+| $01 | $BEAC | 769 | `map_transition_commands` | commands $04-$0F of the text scripts |
+| $01 | $C1AD | 471 | `field_scene_change` | change to battle, menu or map |
+| $01 | $C384 | 2886 | `npc_movement` | NPC path steps |
+| $01 | $CECA | 671 | `map_object_loader` | which NPCs a map has, by story flag |
+| $01 | $D169 | 371 | `field_sprite_sheets` | sprite sheet uploads |
+| $01 | $D2DC | 1370 | `field_party_sprite` | party sprite |
+| $01 | $D836 | 5096 | `field_npc_sprites` | NPC sprites |
+| $01 | $EC1E | 311 | `field_vehicle_objects` | three fixed objects, probably ships |
+| $01 | $ED55 | 4779 | `field_tile_animation` | water and other moving tiles |
+| $02 | $8000 | 96 | `display_object_far_jumps` | far entries of bank $02 |
+| $02 | $8060 | 2300 | `display_object_runtime` | nodes, positions, script reader |
+| $02 | $895C | 683 | `display_object_stack` | script stack |
+| $02 | $8C07 | 587 | `display_object_flow` | calls, loops, waits, end |
+| $02 | $8E52 | 1472 | `display_object_spawn` | waits, hiding, spawning children |
+| $02 | $9412 | 952 | `display_object_colour` | sound, fixed colour, palettes |
+| $02 | $97CA | 878 | `display_object_motion` | frames, moves, sprites, links |
+| $02 | $9B38 | 620 | `display_object_windows` | sprite windows |
+| $02 | $9DA4 | 1461 | `display_object_actors` | battle actors, buffers |
+| $02 | $A359 | 588 | `display_object_scroll` | BG1 scroll, fades |
+| $02 | $A5A5 | 1111 | `display_object_descriptors` | graphics descriptors, blits |
+| $02 | $A9FC | 267 | `display_object_far_calls` | interrupt commit, stubs into bank $09 |
+| $03 | $8000 | 528 | `title_logo` | logo and boot sequence |
+| $03 | $8210 | 1556 | `title_screen` | title menu, save check |
+| $03 | $8824 | 1251 | `title_hdma` | title wave and scrolling |
+| $03 | $8D07 | 3464 | `opening_and_ending` | opening scene and ending with the party |
+| $03 | $9A8F | 868 | `ending_logo` | last picture upload |
+| $09 | $C000 | 2022 | `tile_rows` | tile row buffer and patterns |
+| $09 | $C7E6 | 534 | `bg1_scroll` | BG1 scroll steps |
+| $09 | $C9FC | 284 | `tile_row_shift` | shifting tile rows |
+| $09 | $CB18 | 1235 | `tilemap_buffers` | tilemap allocation |
+| $09 | $CFEB | 1059 | `vram_transfer_queue` | transfer queue |
+| $09 | $D40E | 1364 | `sprite_windows` | sprite windows |
+| $09 | $D962 | 1091 | `oam_sprites` | sprite pool, OAM shadow |
+| $09 | $DDA5 | 720 | `vram_slots` | slots for graphics in VRAM |
+| $09 | $E075 | 917 | `display_object_pool` | object pool, palette upload |
+| $09 | $E40A | 1392 | `display_objects` | create, draw, free objects |
+| $09 | $E97A | 459 | `display_object_palettes` | palette effects, links |
+| $09 | $EB45 | 911 | `display_object_movement` | moves, positions, animation tick |
+| $09 | $EED4 | 126 | `vram_transfers` | direct transfers |
+| $09 | $EF52 | 4270 | `tile_objects` | objects built from tiles |
+
+Not cut yet, because the code was read only in part:
+
+- **Bank $02 from $AB07:** battle effects ($AB07-$C389), stubs ($C390-$C5C4), arithmetic ($C5CD-$C8EB), graphics loading ($CB90-$E40F), buffers and tile objects ($E41A-$F750), and the rest. The routines there still have neutral names. Phase 4 reads them first.
+- **Bank $03 from $B800:** `battle_status_display` (status icons, damage numbers, battle words). It is one subject and small enough.
+- **Bank $04:** `sound_driver_upload` with the sound service. It is fine as it is.
+
+Scenes for the blocks: `system/engine`, `system/text`, `system/menus`, `system/battle`, `system/field`, `system/world_map`, `system/events`, `system/display_objects`, `system/sound` and `title`.
+
+Data blocks: split `event_scripts` by entry script, `display_objects` into scripts, sprite records and character templates, and `name_tables` into one block for each name table. The text pool stays in its two halves, because its streams are shared by many scenes.
+
+## Phases
+
+One kind of change per step. Each step keeps its spec in `plans/mapping/specs/`. After every step:
+
+1. `npm run extract:lt`, then `npm run rebuild`. SHA-1 must stay `6ab826e716869d4065307186a09925dde7cd488d`.
+2. `npm run names -- --check`, `npm run merge -- --check`, `npm run audit`.
+3. The boot picture.
+4. Bryan reviews and commits. Claude does not commit.
+
+| Phase | Work | Done when |
+|---|---|---|
+| 0. Baseline. **Done** | Run the gate once and store the result. `extracted/` is no longer tracked; `plans/` and `scripts/` are still untracked | All five checks passed, SHA-1 as above |
+| 1. Correct decoding. **Done** | `subTypes`, `halt`, the $01:AE35 width, the `[FE]` glyph, `OP4A` with a counted operand, `OP1C` without operands (its table prints as GOTO entries) | Text labels went from 2,595 to 1,021, the real number of streams. The unused commands have 0 uses. **Not yet done:** compare a sample on screen |
+| 2. Text command names. **Done** | Name mapping 1, 2 and 4. Labels `text_000` to `text_3FE` | No `OP`, `SW` or `ENT` left in `extracted/` |
+| 3. False labels. **Done** | 490 labels: `binary_`, `FUN_` and `BankNN_Thunk_`. A stub has the name of the routine it really calls. Unread code is `sub_` and data is `data_`, with bank and address | No `binary_`, `FUN_` or `BankNN_Thunk_` name left |
+| 4. Read the rest | Bank $02 from $AB07, the 458 generic routines, the `_A`/`_B` pairs. Update the name mapping | Every block has a subject; the unread rest is listed |
+| 5. Split and name blocks | The table above, one bank per step. Then `docs/code/blocks.md` new | No block is named after an address |
+| 6. Routine and RAM names | Name mapping 9 and 10, one block at a time | The most used 100 addresses have names |
+| 7. Structs | Event and display object families, name mapping 5 and 6 | No bare width number, no code in an operator that has a name |
+| 8. Scenes and files | Warp to each scene, one picture each. Scene names, map records, files | Each scene has a name, a picture and a way in |
+| 9. Notes | Replace the 97 RUNBOOK pointers, one note per block, line comments at the hard places | Each block note answers: when does it run, what does the player see |
+| 10. Documentation start | `docs/code/index.md` and pages for main loop, text scripts, event scripts, menus, field, battle, display objects, sound, saving, compression. `docs/walkthrough/crosswalk.md` | Each block is reached from the index |
+
+Phases 1 to 3 give the most for the least work. Phase 8 needs the emulator, all others only the files.
+
+## Decisions for Bryan
+
+1. **Two string features in gaia-core. Decided 2026-12-22: yes to both.** The names for sub-commands (`subNames`) already existed in the Brain Lord work. The counted operand (`Type[@N]` in the `types` of a command) was added.
+2. **`extracted/` in git. Decided 2026-12-22: removed until the mapping and the documentation are finished.** The files stay on disk.
+
+## Open questions
+
+- What do `[FIELD:FA]` and `[FIELD:FB]` (bit 7 of $11AD) change on screen?
+- Text stream $385 ends one byte too late: its last bytes read as `[SKIP_IF_CHOSEN]ぽ[04]`. Is it used at all?
+- $00:FF88 holds the build stamp. Which screen prints it?
+- Are the three objects at $01:EC1E ships? They have their own map and position in $100D to $1022.
+- `[BANK03_SCENE1]` ($03:8D07) is used once. Which scene is it? `[SCENE_ENDING]` ($03:8D63) is used 8 times, and the game has 8 heroes.
+- What are the steps $E0 to $EF for the party path (table $01:83A6)?
+- Which scenes use the 356 map streams?
+
+## How this was checked
+
+The counts come from scripts that read `jp/`, `extracted/` and the data files of rs1-baserom on 2026-12-22. After each step of phases 1 to 3, extract, rebuild (SHA-1 unchanged), names check, notes check and audit passed. Nothing was tested in an emulator; the rebuilt ROM is byte-identical to the one that was boot-tested before. rs1-baserom was only read.

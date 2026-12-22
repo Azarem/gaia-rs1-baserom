@@ -1,6 +1,10 @@
 {
-    "131072": "Bank04_Thunk_8000",
-    "131076": "Bank04_Thunk_8004",
+    "131072": "UploadSoundDriverFar",
+    "131076": "SoundCommandFar",
+    "131080": "sub_048008",
+    "131385": "sub_048139",
+    "131756": "data_0482AC",
     "132610": "spc_driver",
+    "149327": "data_04C74F",
     "163840": "audio_seq_09_cont"
 }
