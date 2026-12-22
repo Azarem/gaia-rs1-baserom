@@ -672,7 +672,7 @@
                 "FreeDisplayObjectIrqOff": { "start": 82759, "end": 82832, "type": "Code" }
             }
         },
-        "display_bank09_calls": {
+        "sprite_far_calls": {
             "scene": "display_objects",
             "parts": {
                 "FrameDisplayUpdate": { "start": 82832, "end": 82876, "type": "Code" },
@@ -1029,19 +1029,19 @@
                 "single_tile_blocks": { "start": 851456, "end": 851968, "type": "Word" }
             }
         },
-        "command_pool_bank1a": {
+        "command_pool_a": {
             "scene": "text",
             "parts": {
                 "command_pool_1a": { "start": 851968, "end": 884736, "type": "PoolString" }
             }
         },
-        "command_pool_bank1b": {
+        "command_pool_b": {
             "scene": "text",
             "parts": {
                 "command_pool_1b": { "start": 884736, "end": 917504, "type": "PoolString" }
             }
         },
-        "command_pool_bank1c": {
+        "command_pool_c": {
             "scene": "text",
             "parts": {
                 "command_pool_1c": { "start": 917504, "end": 927252, "type": "PoolString" },
@@ -1049,14 +1049,14 @@
                 "command_pool_boundary": { "start": 927262, "end": 927264, "type": "Word" }
             }
         },
-        "pool_index_1a1b": {
+        "command_pool_ab_index": {
             "scene": "text",
             "base": 75296,
             "parts": {
                 "command_pool_index_1a1b": { "start": 927264, "end": 929012, "type": "&PoolString" }
             }
         },
-        "pool_index_1c": {
+        "command_pool_c_index": {
             "scene": "text",
             "base": 11508,
             "parts": {
@@ -1452,7 +1452,7 @@
                 "display_object_tail_pad": { "start": 1015552, "end": 1015808, "type": "Byte" }
             }
         },
-        "bank1f_tail_block": {
+        "rom_end_padding": {
             "scene": "engine",
             "parts": {
                 "bank1f_tail": { "start": 1048512, "end": 1048576, "type": "Byte" }
