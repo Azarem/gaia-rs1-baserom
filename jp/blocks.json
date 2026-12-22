@@ -901,40 +901,107 @@
                 "audio_table_c980": { "start": 149888, "end": 152256, "type": "Byte" }
             }
         },
-        "bank09_head": {
+        "sprite_frame_table": {
             "scene": "display_objects",
             "parts": {
                 "data_09A875": { "start": 305269, "end": 307200, "type": "Byte" },
-                "data_09B000": { "start": 307200, "end": 311296, "type": "Word" },
-                "InitTileRowBuffer_Entry": { "start": 311296, "end": 311351, "type": "Code" }
+                "data_09B000": { "start": 307200, "end": 311296, "type": "Word" }
             }
         },
         "tile_rows": {
-            "scene": "field",
+            "scene": "display_objects",
             "parts": {
+                "InitTileRowBuffer_Entry": { "start": 311296, "end": 311351, "type": "Code" },
                 "Bank09_TileRowUpload_819C": { "start": 311351, "end": 313022, "type": "Code" },
                 "data_09C6BE": { "start": 313022, "end": 313030, "type": "&Code" },
-                "RecordDispatch_Entry": { "start": 313030, "end": 314130, "type": "Code" },
-                "data_09CB12": { "start": 314130, "end": 314132, "type": "Byte" },
-                "InitTilemapBuffer_Entry": { "start": 314132, "end": 314224, "type": "Code" }
+                "RecordDispatch_Entry": { "start": 313030, "end": 313314, "type": "Code" }
             }
         },
-        "tilemap_transfer": {
-            "scene": "field",
+        "bg1_scroll": {
+            "scene": "display_objects",
             "parts": {
-                "Bank09_AllocTileSlot": { "start": 314224, "end": 316565, "type": "Code" }
+                "BG1ScrollDeltaDirect_Entry": { "start": 313314, "end": 313848, "type": "Code" }
+            }
+        },
+        "palette_buffers": {
+            "scene": "display_objects",
+            "parts": {
+                "Palette819A_Rotate_Entry": { "start": 313848, "end": 314130, "type": "Code" },
+                "data_09CB12": { "start": 314130, "end": 314132, "type": "Byte" }
+            }
+        },
+        "tilemap_buffers": {
+            "scene": "display_objects",
+            "parts": {
+                "InitTilemapBuffer_Entry": { "start": 314132, "end": 314224, "type": "Code" },
+                "Bank09_AllocTileSlot": { "start": 314224, "end": 315367, "type": "Code" }
+            }
+        },
+        "vram_transfer_queue": {
+            "scene": "display_objects",
+            "parts": {
+                "InitTransferQueue_Entry": { "start": 315367, "end": 316426, "type": "Code" }
             }
         },
         "sprite_windows": {
             "scene": "display_objects",
             "parts": {
-                "Bank09_AllocSpriteWindowRecord": { "start": 316565, "end": 319299, "type": "Code" },
+                "InitSpriteWindowPool_Entry": { "start": 316426, "end": 316565, "type": "Code" },
+                "Bank09_AllocSpriteWindowRecord": { "start": 316565, "end": 317790, "type": "Code" }
+            }
+        },
+        "oam_sprites": {
+            "scene": "display_objects",
+            "parts": {
+                "InitSpritePool_Entry": { "start": 317790, "end": 318881, "type": "Code" }
+            }
+        },
+        "palette_slots": {
+            "scene": "display_objects",
+            "parts": {
+                "InitSpriteOrderTable_Entry": { "start": 318881, "end": 319299, "type": "Code" },
                 "palette_mono": { "start": 319299, "end": 319331, "type": "Byte" },
-                "PaletteUploadMono_Entry": { "start": 319331, "end": 322108, "type": "Code" },
+                "PaletteUploadMono_Entry": { "start": 319331, "end": 319601, "type": "Code" }
+            }
+        },
+        "display_object_pool": {
+            "scene": "display_objects",
+            "parts": {
+                "InitDisplayObjectPool_Entry": { "start": 319601, "end": 320518, "type": "Code" }
+            }
+        },
+        "display_object_create": {
+            "scene": "display_objects",
+            "parts": {
+                "CreateDisplayObject_Entry": { "start": 320518, "end": 321910, "type": "Code" }
+            }
+        },
+        "display_object_palettes": {
+            "scene": "display_objects",
+            "parts": {
+                "Bank09_PaletteB_Entry": { "start": 321910, "end": 322108, "type": "Code" },
                 "data_09EA3C": { "start": 322108, "end": 322146, "type": "Byte" },
-                "LinkSpriteFirstPass_Entry": { "start": 322146, "end": 323365, "type": "Code" },
+                "LinkSpriteFirstPass_Entry": { "start": 322146, "end": 322369, "type": "Code" }
+            }
+        },
+        "display_object_movement": {
+            "scene": "display_objects",
+            "parts": {
+                "Bank09_Class2MoveUp_Entry": { "start": 322369, "end": 323284, "type": "Code" }
+            }
+        },
+        "vram_transfers": {
+            "scene": "display_objects",
+            "parts": {
+                "Bank09_TransferToVram": { "start": 323284, "end": 323365, "type": "Code" },
                 "data_09EF25": { "start": 323365, "end": 323394, "type": "Byte" },
-                "Bank09FrameExit4": { "start": 323394, "end": 324987, "type": "Code" },
+                "Bank09FrameExit4": { "start": 323394, "end": 323406, "type": "Code" }
+            }
+        },
+        "tile_objects": {
+            "scene": "display_objects",
+            "parts": {
+                "InitTileBuffer_Entry": { "start": 323406, "end": 324987, "type": "Code" },
                 "data_09F57B": { "start": 324987, "end": 326912, "type": "Byte" },
                 "face_sprite_mask": { "start": 326912, "end": 326921, "type": "Byte" },
                 "face_sprite_offsets": { "start": 326921, "end": 327072, "type": "Byte" },
