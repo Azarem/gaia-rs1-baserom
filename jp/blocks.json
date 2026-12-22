@@ -372,7 +372,7 @@
                 "sub_038CE5": { "start": 101605, "end": 101608, "type": "Code" },
                 "CgramHdmaReset": { "start": 101608, "end": 101725, "type": "Code" },
                 "data_038D5D": { "start": 101725, "end": 101731, "type": "Byte" },
-                "sub_038D63": { "start": 101731, "end": 105398, "type": "Code" },
+                "EndingMain": { "start": 101731, "end": 105398, "type": "Code" },
                 "data_039BB6": { "start": 105398, "end": 105411, "type": "Byte" },
                 "TitleMapUpload5100": { "start": 105411, "end": 105971, "type": "Code" }
             }
@@ -387,7 +387,7 @@
                 "data_03B000": { "start": 110592, "end": 110624, "type": "Byte" },
                 "data_03B020": { "start": 110624, "end": 110867, "type": "Byte" },
                 "data_03B113": { "start": 110867, "end": 110991, "type": "Byte" },
-                "data_03B18F": { "start": 110991, "end": 112009, "type": "Byte" },
+                "scene_object_data": { "start": 110991, "end": 112009, "type": "Byte" },
                 "data_03B589": { "start": 112009, "end": 112029, "type": "Byte" },
                 "data_03B59D": { "start": 112029, "end": 112077, "type": "Byte" },
                 "data_03B5CD": { "start": 112077, "end": 112640, "type": "Byte" }
@@ -397,12 +397,12 @@
             "scene": "engine",
             "parts": {
                 "BattleStatusFarJump": { "start": 112640, "end": 112643, "type": "Code" },
-                "sub_03B806_Far": { "start": 112643, "end": 112701, "type": "Code" },
-                "code_01B83D": { "start": 112701, "end": 112928, "type": "Code" },
-                "data_03B920": { "start": 112928, "end": 113024, "type": "Byte" },
-                "code_01B980": { "start": 113024, "end": 113339, "type": "Code" },
-                "data_03BABB": { "start": 113339, "end": 113355, "type": "Byte" },
-                "code_01BACB": { "start": 113355, "end": 113783, "type": "Code" }
+                "StatusIconsReset_Far": { "start": 112643, "end": 112701, "type": "Code" },
+                "StatusIconsClearBuffer": { "start": 112701, "end": 112928, "type": "Code" },
+                "status_icon_sprites": { "start": 112928, "end": 113024, "type": "Byte" },
+                "StatusIconsInit": { "start": 113024, "end": 113339, "type": "Code" },
+                "popup_bounce_offsets": { "start": 113339, "end": 113355, "type": "Byte" },
+                "NumberPopupAdd": { "start": 113355, "end": 113783, "type": "Code" }
             }
         },
         "audio_service": {
