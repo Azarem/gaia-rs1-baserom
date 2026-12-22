@@ -103,7 +103,7 @@
                 "FieldButtonX": { "start": 33432, "end": 33459, "type": "Code" },
                 "sub_0182B3": { "start": 33459, "end": 33506, "type": "Code" },
                 "Field_RunPartyPath": { "start": 33506, "end": 33702, "type": "Code" },
-                "data_0183A6": { "start": 33702, "end": 33734, "type": "&Code" },
+                "party_path_handlers": { "start": 33702, "end": 33734, "type": "&Code" },
                 "PartyPath_Skip": { "start": 33734, "end": 34308, "type": "Code" },
                 "data_018604": { "start": 34308, "end": 34315, "type": "Byte" },
                 "FieldEntryCommandsRun": { "start": 34315, "end": 34432, "type": "Code" },
@@ -121,7 +121,7 @@
                 "map_plot_mode2": { "start": 41190, "end": 41486, "type": "Byte" },
                 "MapTileRead": { "start": 41486, "end": 41503, "type": "Code" },
                 "sub_01A21F": { "start": 41503, "end": 43036, "type": "Code" },
-                "code_00A81C": { "start": 43036, "end": 43161, "type": "Code" },
+                "MapFlagTilesApply": { "start": 43036, "end": 43161, "type": "Code" },
                 "FieldBgPaletteLoad": { "start": 43161, "end": 43200, "type": "Code" },
                 "sub_01A8C0": { "start": 43200, "end": 43231, "type": "Code" },
                 "FieldSpritePaletteLoad": { "start": 43231, "end": 43260, "type": "Code" }
@@ -160,9 +160,9 @@
                 "sub_01C2A3_Far": { "start": 49614, "end": 49617, "type": "Code" },
                 "FieldNpcEventStart": { "start": 49617, "end": 49792, "type": "Code" },
                 "sub_01C2A3_Far_C280": { "start": 49792, "end": 49794, "type": "Code" },
-                "code_00C282": { "start": 49794, "end": 49827, "type": "Code" },
+                "EventFacingReset": { "start": 49794, "end": 49827, "type": "Code" },
                 "sub_01C2A3": { "start": 49827, "end": 49828, "type": "Code" },
-                "code_00C2A4": { "start": 49828, "end": 49887, "type": "Code" },
+                "EventFacingSet": { "start": 49828, "end": 49887, "type": "Code" },
                 "Field_FaceParty": { "start": 49887, "end": 50052, "type": "Code" }
             }
         },
