@@ -351,11 +351,11 @@
         "bank02_tail": {
             "scene": "engine",
             "parts": {
-                "sub_02F76A": { "start": 96106, "end": 97440, "type": "Code" },
-                "code_list_017CA0": { "start": 97440, "end": 97568, "type": "&Code" },
-                "sub_02FD20": { "start": 97568, "end": 98026, "type": "Code" },
-                "sub_02FEEA": { "start": 98026, "end": 98062, "type": "Code" },
-                "sub_02FF0E": { "start": 98062, "end": 98220, "type": "Code" },
+                "ObjectSetXAddY": { "start": 96106, "end": 97440, "type": "Code" },
+                "object_move_handlers": { "start": 97440, "end": 97568, "type": "&Code" },
+                "ObjectMoveStep": { "start": 97568, "end": 98026, "type": "Code" },
+                "ObjectPaletteUpload": { "start": 98026, "end": 98062, "type": "Code" },
+                "ObjectPaletteRotate": { "start": 98062, "end": 98220, "type": "Code" },
                 "ReadNodeWord6C_Far": { "start": 98220, "end": 98225, "type": "Code" },
                 "GetObjectBounds_Far": { "start": 98225, "end": 98255, "type": "Code" },
                 "data_02FFCF": { "start": 98255, "end": 98304, "type": "Byte" }
