@@ -299,8 +299,8 @@
                 "build_stamp": { "start": 32648, "end": 32688, "type": "Byte" }
             }
         },
-        "bank01_entry": {
-            "scene": "engine",
+        "field_main_loop": {
+            "scene": "field",
             "parts": {
                 "Bank01_Entry_8000": { "start": 32768, "end": 32779, "type": "Code" },
                 "FieldReloadAfterEvent_Far": { "start": 32779, "end": 32790, "type": "Code" },
@@ -312,7 +312,13 @@
                 "FieldFrameLayerSwitch": { "start": 33025, "end": 33097, "type": "Code" },
                 "FieldEventRun": { "start": 33097, "end": 33152, "type": "Code" },
                 "FieldNoOp": { "start": 33152, "end": 33153, "type": "Code" },
-                "FieldFrameRefresh": { "start": 33153, "end": 33410, "type": "Code" },
+                "FieldFrameRefresh": { "start": 33153, "end": 33383, "type": "Code" }
+            }
+        },
+        "field_party_path": {
+            "scene": "field",
+            "parts": {
+                "FollowerFacingSync": { "start": 33383, "end": 33410, "type": "Code" },
                 "FieldExitFadeSetup": { "start": 33410, "end": 33432, "type": "Code" },
                 "FieldButtonX": { "start": 33432, "end": 33459, "type": "Code" },
                 "FieldObjectSlotsInit": { "start": 33459, "end": 33506, "type": "Code" },
@@ -320,13 +326,42 @@
                 "party_path_handlers": { "start": 33702, "end": 33734, "type": "&Code" },
                 "PartyPath_Skip": { "start": 33734, "end": 34308, "type": "Code" },
                 "data_018604": { "start": 34308, "end": 34315, "type": "Byte" },
-                "FieldEntryCommandsRun": { "start": 34315, "end": 34432, "type": "Code" },
+                "FieldEntryCommandsRun": { "start": 34315, "end": 34415, "type": "Code" }
+            }
+        },
+        "field_party_walk": {
+            "scene": "field",
+            "parts": {
+                "FieldInputPad0": { "start": 34415, "end": 34432, "type": "Code" },
                 "FieldInputPad1": { "start": 34432, "end": 34500, "type": "Code" },
                 "FieldPadAXLR": { "start": 34500, "end": 34685, "type": "Code" },
                 "TileKindSpeedSet": { "start": 34685, "end": 34712, "type": "Code" },
                 "PadStepDownFirst": { "start": 34712, "end": 34797, "type": "Code" },
                 "PadStepUpFirst": { "start": 34797, "end": 35113, "type": "Code" },
-                "PartyTryStepUp": { "start": 35113, "end": 39248, "type": "Code" },
+                "PartyTryStepUp": { "start": 35113, "end": 36067, "type": "Code" }
+            }
+        },
+        "field_tile_checks": {
+            "scene": "field",
+            "parts": {
+                "PartyStepCheck": { "start": 36067, "end": 37948, "type": "Code" }
+            }
+        },
+        "field_npc_checks": {
+            "scene": "field",
+            "parts": {
+                "NpcTouchEventCheck": { "start": 37948, "end": 38398, "type": "Code" }
+            }
+        },
+        "field_step_events": {
+            "scene": "field",
+            "parts": {
+                "MapRecordedTileEvent": { "start": 38398, "end": 39248, "type": "Code" }
+            }
+        },
+        "map_build": {
+            "scene": "field",
+            "parts": {
                 "map_build_ops": { "start": 39248, "end": 39280, "type": "&Code" },
                 "map_plot_modes": { "start": 39280, "end": 39288, "type": "&Code" },
                 "MapBuild": { "start": 39288, "end": 39431, "type": "Code" },
@@ -335,24 +370,48 @@
                 "map_plot_mode2": { "start": 41190, "end": 41486, "type": "Byte" },
                 "MapTileRead": { "start": 41486, "end": 41503, "type": "Code" },
                 "MapTileTest95": { "start": 41503, "end": 43036, "type": "Code" },
-                "MapFlagTilesApply": { "start": 43036, "end": 43161, "type": "Code" },
-                "FieldBgPaletteLoad": { "start": 43161, "end": 43200, "type": "Code" },
-                "FieldPaletteUpload": { "start": 43200, "end": 43231, "type": "Code" },
-                "FieldSpritePaletteLoad": { "start": 43231, "end": 43260, "type": "Code" }
+                "MapFlagTilesApply": { "start": 43036, "end": 43161, "type": "Code" }
             }
         },
-        "field_map": {
+        "field_palettes_and_vram_queue": {
             "scene": "field",
             "parts": {
-                "FieldVramQueueStep": { "start": 43260, "end": 45148, "type": "Code" },
+                "FieldBgPaletteLoad": { "start": 43161, "end": 43200, "type": "Code" },
+                "FieldPaletteUpload": { "start": 43200, "end": 43231, "type": "Code" },
+                "FieldSpritePaletteLoad": { "start": 43231, "end": 43260, "type": "Code" },
+                "FieldVramQueueStep": { "start": 43260, "end": 43448, "type": "Code" }
+            }
+        },
+        "map_rows_columns": {
+            "scene": "field",
+            "parts": {
+                "MapRowBuildA": { "start": 43448, "end": 44597, "type": "Code" }
+            }
+        },
+        "field_tile_upload": {
+            "scene": "field",
+            "parts": {
+                "UploadBg2Row": { "start": 44597, "end": 45148, "type": "Code" },
                 "TileBlockOffset": { "start": 45148, "end": 45175, "type": "Code" },
                 "TileSheetOffset": { "start": 45175, "end": 45433, "type": "Code" },
                 "MapTileQueue1Pair": { "start": 45433, "end": 45551, "type": "Code" },
                 "MapTileQueue2": { "start": 45551, "end": 45709, "type": "Code" },
                 "MapTileQueue3Pair": { "start": 45709, "end": 45827, "type": "Code" },
-                "MapTileQueue3": { "start": 45827, "end": 46243, "type": "Code" },
+                "MapTileQueue3": { "start": 45827, "end": 46171, "type": "Code" }
+            }
+        },
+        "field_camera": {
+            "scene": "field",
+            "parts": {
+                "FieldMapDrawAround": { "start": 46171, "end": 46243, "type": "Code" },
                 "FieldLayerRowRedraw": { "start": 46243, "end": 46345, "type": "Code" },
-                "FieldScrollFromLeader": { "start": 46345, "end": 46427, "type": "Code" },
+                "FieldScrollFromLeader": { "start": 46345, "end": 46390, "type": "Code" }
+            }
+        },
+        "field_screen_effects": {
+            "scene": "field",
+            "parts": {
+                "FieldScreenEffectsStep": { "start": 46390, "end": 46427, "type": "Code" },
                 "FieldScrollUp": { "start": 46427, "end": 46597, "type": "Code" },
                 "FieldScrollApply": { "start": 46597, "end": 46642, "type": "Code" },
                 "FieldScrollApplyH": { "start": 46642, "end": 46693, "type": "Code" },
@@ -361,16 +420,32 @@
                 "Field_TintSubNow": { "start": 46989, "end": 47074, "type": "Code" },
                 "Field_TintAddFadeIn": { "start": 47074, "end": 47522, "type": "Code" },
                 "FieldColorMathApply": { "start": 47522, "end": 47626, "type": "Code" },
-                "Field_MosaicIn": { "start": 47626, "end": 47830, "type": "Code" },
+                "Field_MosaicIn": { "start": 47626, "end": 47830, "type": "Code" }
+            }
+        },
+        "map_load": {
+            "scene": "field",
+            "parts": {
                 "FieldCmd_Map": { "start": 47830, "end": 48780, "type": "Code" },
-                "field_command_kinds": { "start": 48780, "end": 48812, "type": "&Code" },
+                "field_command_kinds": { "start": 48780, "end": 48812, "type": "&Code" }
+            }
+        },
+        "field_commands": {
+            "scene": "field",
+            "parts": {
                 "FieldCommandDispatch": { "start": 48812, "end": 48844, "type": "Code" },
                 "FieldCmd_WorldBrowser": { "start": 48844, "end": 49238, "type": "Code" },
                 "FieldSub_Vehicle": { "start": 49238, "end": 49322, "type": "Code" },
                 "FieldCmd_Sound": { "start": 49322, "end": 49348, "type": "Code" },
                 "FieldCmd_Kind0to3": { "start": 49348, "end": 49407, "type": "Code" },
                 "FieldCmd_Event": { "start": 49407, "end": 49508, "type": "Code" },
-                "FieldMapReload": { "start": 49508, "end": 49614, "type": "Code" },
+                "FieldMapReload": { "start": 49508, "end": 49581, "type": "Code" }
+            }
+        },
+        "field_event_start": {
+            "scene": "field",
+            "parts": {
+                "FieldEventStart": { "start": 49581, "end": 49614, "type": "Code" },
                 "FieldNoOp2_Far": { "start": 49614, "end": 49617, "type": "Code" },
                 "FieldNpcEventStart": { "start": 49617, "end": 49792, "type": "Code" },
                 "FieldNoOp2_Far2": { "start": 49792, "end": 49794, "type": "Code" },
@@ -380,20 +455,31 @@
                 "Field_FaceParty": { "start": 49887, "end": 50052, "type": "Code" }
             }
         },
-        "command_pool_reader": {
-            "scene": "text",
+        "npc_movement": {
+            "scene": "field",
             "parts": {
                 "NpcPath_RunAll": { "start": 50052, "end": 50180, "type": "Code" },
                 "npc_path_handlers": { "start": 50180, "end": 50212, "type": "&Code" },
                 "NpcPath_Skip": { "start": 50212, "end": 51095, "type": "Code" },
                 "NpcPath_Random": { "start": 51095, "end": 52278, "type": "Code" },
-                "NpcTryStepTowardKeepGap": { "start": 52278, "end": 52938, "type": "Code" },
-                "NpcsPlaceOnMap": { "start": 52938, "end": 53948, "type": "Code" },
+                "NpcTryStepTowardKeepGap": { "start": 52278, "end": 52938, "type": "Code" }
+            }
+        },
+        "map_npc_loader": {
+            "scene": "field",
+            "parts": {
+                "NpcsPlaceOnMap": { "start": 52938, "end": 53609, "type": "Code" }
+            }
+        },
+        "field_tile_sheets": {
+            "scene": "field",
+            "parts": {
+                "FieldTilesUpload": { "start": 53609, "end": 53948, "type": "Code" },
                 "OamBufferZero": { "start": 53948, "end": 53980, "type": "Code" }
             }
         },
-        "module_01_D2DC": {
-            "scene": "engine",
+        "field_leader_sprite": {
+            "scene": "field",
             "parts": {
                 "LeaderDraw": { "start": 53980, "end": 54083, "type": "Code" },
                 "data_01D343": { "start": 54083, "end": 54093, "type": "Byte" },
@@ -402,17 +488,24 @@
                 "LeaderSpriteHide": { "start": 54173, "end": 55350, "type": "Code" }
             }
         },
-        "module_01_D836": {
-            "scene": "engine",
+        "field_npc_sprites": {
+            "scene": "field",
             "parts": {
-                "NpcsDrawAll": { "start": 55350, "end": 61272, "type": "Code" },
-                "map_tile_anim_handlers": { "start": 61272, "end": 61304, "type": "&Code" },
-                "MapTileAnimNone": { "start": 61304, "end": 61305, "type": "Code" }
+                "NpcsDrawAll": { "start": 55350, "end": 60446, "type": "Code" }
             }
         },
-        "module_01_EF79": {
-            "scene": "engine",
+        "field_party_npcs": {
+            "scene": "field",
             "parts": {
+                "PartyNpcsSetup": { "start": 60446, "end": 60757, "type": "Code" }
+            }
+        },
+        "field_tile_animation": {
+            "scene": "field",
+            "parts": {
+                "MapTileAnimGfxSet": { "start": 60757, "end": 61272, "type": "Code" },
+                "map_tile_anim_handlers": { "start": 61272, "end": 61304, "type": "&Code" },
+                "MapTileAnimNone": { "start": 61304, "end": 61305, "type": "Code" },
                 "MapTileScrollStep": { "start": 61305, "end": 62178, "type": "Code" },
                 "MapTileAnimB4": { "start": 62178, "end": 62181, "type": "Code" },
                 "MapTileAnimB3": { "start": 62181, "end": 62501, "type": "Code" },
