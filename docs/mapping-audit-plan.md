@@ -236,9 +236,9 @@ One kind of change per step. Each step keeps its spec in `plans/mapping/specs/`.
 | 1. Correct decoding. **Done** | `subTypes`, `halt`, the $01:AE35 width, the `[FE]` glyph, `OP4A` with a counted operand, `OP1C` without operands (its table prints as GOTO entries) | Text labels went from 2,595 to 1,021, the real number of streams. The unused commands have 0 uses. **Not yet done:** compare a sample on screen |
 | 2. Text command names. **Done** | Name mapping 1, 2 and 4. Labels `text_000` to `text_3FE` | No `OP`, `SW` or `ENT` left in `extracted/` |
 | 3. False labels. **Done** | 490 labels: `binary_`, `FUN_` and `BankNN_Thunk_`. A stub has the name of the routine it really calls. Unread code is `sub_` and data is `data_`, with bank and address | No `binary_`, `FUN_` or `BankNN_Thunk_` name left |
-| 4. Read the rest. **Started** (226 table handlers, 32 bank $02 runtime names, 80 wrong RAM names removed; then 139 display engine names, including 63 `_Far` stubs and the palette routines the original called "tile row"; then 37 sprite frame, canvas and object names; then 54 window, map buffer and palette fade names) | Bank $02 from $AB07, the 458 generic routines, the `_A`/`_B` pairs. Update the name mapping | Every block has a subject; the unread rest is listed |
+| 4. Read the rest. **Started** (226 table handlers, 32 bank $02 runtime names, 80 wrong RAM names removed; then 139 display engine names, including 63 `_Far` stubs and the palette routines the original called "tile row"; then 37 sprite frame, canvas and object names; then 54 window, map buffer and palette fade names; then 25 engine start and display script names) | Bank $02 from $AB07, the 458 generic routines, the `_A`/`_B` pairs. Update the name mapping | Every block has a subject; the unread rest is listed |
 | 5. Split and name blocks | The table above, one bank per step. Then `docs/code/blocks.md` new | No block is named after an address |
-| 6. Routine and RAM names | Name mapping 9 and 10, one block at a time | The most used 100 addresses have names |
+| 6. Routine and RAM names | Name mapping 9 and 10, one block at a time. Use the direct page names of gaia-core (51ffb60): `"directPage": 0` in config.json (no code outside bank $02 changes D; bank $02 sets D to its stack frame, which core treats as unknown), then name the direct page variables in mnemonics.json. Direct page operands today: 996 in engine_core, 542 in field_map, 274 in event_interpreter. Fields read through X or Y (`$0004, X`, `$0000, Y`) get `index`/`indexY` per block and their names at the slot address | The most used 100 addresses have names; no direct page operand of bank $00 or $01 is a bare number |
 | 7. Structs | Event and display object families, name mapping 5 and 6 | No bare width number, no code in an operator that has a name |
 | 8. Scenes and files | Warp to each scene, one picture each. Scene names, map records, files | Each scene has a name, a picture and a way in |
 | 9. Notes | Replace the 97 RUNBOOK pointers, one note per block, line comments at the hard places | Each block note answers: when does it run, what does the player see |
@@ -250,6 +250,8 @@ Phases 1 to 3 give the most for the least work. Phase 8 needs the emulator, all 
 
 1. **Two string features in gaia-core. Decided 2026-12-22: yes to both.** The names for sub-commands (`subNames`) already existed in the Brain Lord work. The counted operand (`Type[@N]` in the `types` of a command) was added.
 2. **`extracted/` in git. Decided 2026-12-22: removed until the mapping and the documentation are finished.** The files stay on disk.
+
+3. **Fields of heap records.** Most records in bank $02 and $09 (windows, sprite objects, palettes) live in the heap at $7F:8264 and up, so X holds a pointer with no fixed slot address, and `index` has nothing to point at. Options: give each kind a nominal address in a range nobody uses, only for naming; or ask core for an `index` that names a struct instead of an address. Needed before phase 7.
 
 ## Open questions
 

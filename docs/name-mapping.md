@@ -1,6 +1,6 @@
 # Name mapping: rs1-baserom to this repository
 
-This page maps every name of the original research repository (rs1-baserom) to its current name here and to a proposed new name. It belongs to [the mapping audit plan](mapping-audit-plan.md). **Applied so far (2026-12-22):** phase 4 started: the handlers of the text, field and path command tables, the bank $02 runtime routines, and the first part of the display engine (palettes, BG2 scroll, map buffer, sprite buffers and the `_Far` stubs), then the sprite frame, canvas and object routines (`r4-sprites.json`), then the window, map buffer and palette fade routines (`r4-windows.json`), see the specs `plans/mapping/specs/r4-*.json`. Before that: the text commands and sub-commands (sections 1, 2 and 4), the text labels (`text_000` to `text_3FE`, the number of the stream), and the false labels `binary_`, `FUN_` and `BankNN_Thunk_` (section 10, column "Label now"). Everything else is still a proposal.
+This page maps every name of the original research repository (rs1-baserom) to its current name here and to a proposed new name. It belongs to [the mapping audit plan](mapping-audit-plan.md). **Applied so far (2026-12-22):** phase 4 started: the handlers of the text, field and path command tables, the bank $02 runtime routines, and the first part of the display engine (palettes, BG2 scroll, map buffer, sprite buffers and the `_Far` stubs), then the sprite frame, canvas and object routines (`r4-sprites.json`), then the window, map buffer and palette fade routines (`r4-windows.json`), then the engine start sequences and display script runners (`r4-engine-start.json`), see the specs `plans/mapping/specs/r4-*.json`. Before that: the text commands and sub-commands (sections 1, 2 and 4), the text labels (`text_000` to `text_3FE`, the number of the stream), and the false labels `binary_`, `FUN_` and `BankNN_Thunk_` (section 10, column "Label now"). Everything else is still a proposal.
 
 How sure a proposed name is:
 
@@ -680,7 +680,7 @@ Variables that the code uses all the time and that have no name yet:
 
 **Correction (phase 4):** the routines the original called "tile row" (`TileRowShiftBuffer`, `TileRowSaveBackup`, `TileRowRestoreBackup` and the A/B variants) work on 32-byte palettes in the palette shadow at $7F:81F4, and `AllocDisplaySlot`, `MarkSlotUsed` and `QueueSlotUpload` allocate, free and upload those palettes. `MarkSlotUsed` frees a palette, the opposite of its name. They are now `Palette*`.
 
-1144 rows: all named routines of the original, the text command handlers, and the unnamed routines that now have evidence. 455 read, 169 derived, 152 probable, 330 kept, 38 open.
+1144 rows: all named routines of the original, the text command handlers, and the unnamed routines that now have evidence. 457 read, 169 derived, 152 probable, 330 kept, 36 open.
 
 Two rules make most of the bank $02 and $09 names. A stub that only calls another routine takes the name of its target plus `_Entry` (bank $09) or `_Far` (other banks). The prefix `FUN_00` in the original is wrong: the code is not in bank $00.
 
@@ -1147,8 +1147,8 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 | Address | rs1-baserom | Label now | New | Sure |
 |---|---|---|---|---|
 | $800C | `Bank02_IrqWrapper` | same | `IrqWrapper` | read |
-| $8010 | `Bank02_Thunk_8010` | `sub_02C2D2_Far` | `sub_02C2D2_Far` | open |
-| $8014 | `Bank02_Thunk_8014` | `sub_02C31B_Far` | `sub_02C31B_Far` | open |
+| $8010 | `Bank02_Thunk_8010` | `DisplayEngineInitPools_Far` | `DisplayEngineInitPools_Far` | read |
+| $8014 | `Bank02_Thunk_8014` | `CreateDisplayObjectWait_Far` | `CreateDisplayObjectWait_Far` | read |
 | $8020 | `Bank02_Thunk_8020` | `sub_02C27D_Far` | `sub_02C27D_Far` | open |
 | $8030 | `Bank02_Thunk_8030` | `sub_0288C4_Far` | `sub_0288C4_Far` | open |
 | $8034 | `Bank02_Thunk_8034` | `sub_02891B_Far` | `sub_02891B_Far` | open |

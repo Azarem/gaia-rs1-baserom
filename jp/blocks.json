@@ -216,9 +216,9 @@
         "bank02_entry": {
             "scene": "engine",
             "parts": {
-                "sub_02BD3E_Far": { "start": 65536, "end": 65548, "type": "Code" },
+                "DisplayStart1_Far": { "start": 65536, "end": 65548, "type": "Code" },
                 "Bank02_IrqWrapper": { "start": 65548, "end": 65560, "type": "Code" },
-                "sub_02C347_Far": { "start": 65560, "end": 65568, "type": "Code" },
+                "FreeDisplayObjectIrqOff_Far": { "start": 65560, "end": 65568, "type": "Code" },
                 "sub_02C27D_Far": { "start": 65568, "end": 65572, "type": "Code" },
                 "sub_02C27D_Far_8024": { "start": 65572, "end": 65584, "type": "Code" }
             }
@@ -230,8 +230,8 @@
                 "sub_0288C4_Far_8038": { "start": 65592, "end": 65600, "type": "Code" },
                 "sub_02AB07_Far": { "start": 65600, "end": 65612, "type": "Code" },
                 "WaitIrqFrame_Far_804C": { "start": 65612, "end": 65632, "type": "Code" },
-                "code_010060": { "start": 65632, "end": 66044, "type": "Code" },
-                "sub_0281FC": { "start": 66044, "end": 66078, "type": "Code" },
+                "HeapInit": { "start": 65632, "end": 66044, "type": "Code" },
+                "DisplayObjectArrayFree": { "start": 66044, "end": 66078, "type": "Code" },
                 "code_list_01021E": { "start": 66078, "end": 66590, "type": "&Code" },
                 "code_01041E": { "start": 66590, "end": 68209, "type": "Code" }
             }
@@ -284,14 +284,14 @@
                 "IrqDisable": { "start": 80977, "end": 81029, "type": "Code" },
                 "ClearIrqFrameCount_Far": { "start": 81029, "end": 81061, "type": "Code" },
                 "code_013CA5": { "start": 81061, "end": 81325, "type": "Code" },
-                "data_02BDAD": { "start": 81325, "end": 81624, "type": "Byte" },
+                "start_scripts_3": { "start": 81325, "end": 81624, "type": "Byte" },
                 "Bank02_EventRankReader": { "start": 81624, "end": 81921, "type": "Code" },
-                "sub_02C001": { "start": 81921, "end": 81956, "type": "Code" },
-                "data_02C024": { "start": 81956, "end": 82022, "type": "Byte" },
-                "code_014066": { "start": 82022, "end": 82159, "type": "Code" },
-                "data_02C0EF": { "start": 82159, "end": 82240, "type": "Byte" },
-                "code_014140": { "start": 82240, "end": 82759, "type": "Code" },
-                "sub_02C347": { "start": 82759, "end": 82832, "type": "Code" },
+                "DisplayEngineStop": { "start": 81921, "end": 81956, "type": "Code" },
+                "start_script_1": { "start": 81956, "end": 82022, "type": "Byte" },
+                "RunStartScript1": { "start": 82022, "end": 82159, "type": "Code" },
+                "start_script_2": { "start": 82159, "end": 82240, "type": "Byte" },
+                "RunStartScript2": { "start": 82240, "end": 82759, "type": "Code" },
+                "FreeDisplayObjectIrqOff": { "start": 82759, "end": 82832, "type": "Code" },
                 "FrameDisplayUpdate": { "start": 82832, "end": 82876, "type": "Code" },
                 "FreeSpriteWindowBuffers_Far": { "start": 82876, "end": 82881, "type": "Code" },
                 "SpriteWindowOpen_Far": { "start": 82881, "end": 82956, "type": "Code" },
