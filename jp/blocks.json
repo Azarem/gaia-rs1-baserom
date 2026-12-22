@@ -15,7 +15,7 @@
             "scene": "engine",
             "parts": {
                 "Bank00_BootInit_8100": { "start": 256, "end": 283, "type": "Code" },
-                "emulation_reset_00811B": { "start": 283, "end": 318, "type": "Code" },
+                "Reset": { "start": 283, "end": 318, "type": "Code" },
                 "Bank00_Init_813E": { "start": 318, "end": 684, "type": "Code" }
             }
         },
@@ -34,7 +34,7 @@
         "engine_vblank_nmi": {
             "scene": "engine",
             "parts": {
-                "native_nmi_008488": { "start": 1160, "end": 1196, "type": "Code" },
+                "Nmi": { "start": 1160, "end": 1196, "type": "Code" },
                 "Nmi_VramDma_Service": { "start": 1196, "end": 1618, "type": "Code" }
             }
         },
@@ -54,7 +54,7 @@
             "scene": "engine",
             "parts": {
                 "WaitForButton": { "start": 2232, "end": 2447, "type": "Code" },
-                "native_irq_00898F": { "start": 2447, "end": 2451, "type": "Code" },
+                "IrqHandler": { "start": 2447, "end": 2451, "type": "Code" },
                 "data_008993": { "start": 2451, "end": 2816, "type": "Byte" }
             }
         },
