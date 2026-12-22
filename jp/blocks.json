@@ -1,6 +1,6 @@
 {
     "system": {
-        "engine_core": {
+        "engine_entry_jumps": {
             "scene": "engine",
             "parts": {
                 "Bank00_EntryJumps": { "start": 0, "end": 33, "type": "Code" },
@@ -8,20 +8,86 @@
                 "ClearOamShadow_FarJump": { "start": 36, "end": 45, "type": "Code" },
                 "LoadGame_FarJump": { "start": 45, "end": 48, "type": "Code" },
                 "SaveSlotChecksum_FarJump": { "start": 48, "end": 51, "type": "Code" },
-                "data_008033": { "start": 51, "end": 256, "type": "Byte" },
+                "data_008033": { "start": 51, "end": 256, "type": "Byte" }
+            }
+        },
+        "engine_boot": {
+            "scene": "engine",
+            "parts": {
                 "Bank00_BootInit_8100": { "start": 256, "end": 283, "type": "Code" },
                 "emulation_reset_00811B": { "start": 283, "end": 318, "type": "Code" },
-                "Bank00_Init_813E": { "start": 318, "end": 1160, "type": "Code" },
+                "Bank00_Init_813E": { "start": 318, "end": 684, "type": "Code" }
+            }
+        },
+        "engine_joypad": {
+            "scene": "engine",
+            "parts": {
+                "PadAutoRepeat": { "start": 684, "end": 796, "type": "Code" }
+            }
+        },
+        "engine_ppu_setup": {
+            "scene": "engine",
+            "parts": {
+                "Bank00_Init_831C": { "start": 796, "end": 1160, "type": "Code" }
+            }
+        },
+        "engine_vblank_nmi": {
+            "scene": "engine",
+            "parts": {
                 "native_nmi_008488": { "start": 1160, "end": 1196, "type": "Code" },
-                "Nmi_VramDma_Service": { "start": 1196, "end": 2447, "type": "Code" },
+                "Nmi_VramDma_Service": { "start": 1196, "end": 1618, "type": "Code" }
+            }
+        },
+        "save_slots": {
+            "scene": "engine",
+            "parts": {
+                "SaveGame": { "start": 1618, "end": 2171, "type": "Code" }
+            }
+        },
+        "engine_random": {
+            "scene": "engine",
+            "parts": {
+                "RandomRange": { "start": 2171, "end": 2232, "type": "Code" }
+            }
+        },
+        "engine_frame_wait": {
+            "scene": "engine",
+            "parts": {
+                "WaitForButton": { "start": 2232, "end": 2447, "type": "Code" },
                 "native_irq_00898F": { "start": 2447, "end": 2451, "type": "Code" },
-                "data_008993": { "start": 2451, "end": 2816, "type": "Byte" },
-                "Bg3ScrollHdmaStart": { "start": 2816, "end": 3711, "type": "Code" },
-                "data_008E7F": { "start": 3711, "end": 4864, "type": "Byte" },
+                "data_008993": { "start": 2451, "end": 2816, "type": "Byte" }
+            }
+        },
+        "window_hdma": {
+            "scene": "text",
+            "parts": {
+                "Bg3ScrollHdmaStart": { "start": 2816, "end": 3252, "type": "Code" }
+            }
+        },
+        "world_map_decoder": {
+            "scene": "world_map",
+            "parts": {
+                "WorldMapDecode": { "start": 3252, "end": 3711, "type": "Code" },
+                "data_008E7F": { "start": 3711, "end": 4864, "type": "Byte" }
+            }
+        },
+        "scene_launch": {
+            "scene": "engine",
+            "parts": {
                 "GameStartContinue": { "start": 4864, "end": 5206, "type": "Code" },
-                "menu_palette": { "start": 5206, "end": 5334, "type": "Byte" },
+                "menu_palette": { "start": 5206, "end": 5334, "type": "Byte" }
+            }
+        },
+        "party_portraits": {
+            "scene": "menus",
+            "parts": {
                 "FaceSlotsReset": { "start": 5334, "end": 5855, "type": "Code" },
-                "data_0096DF": { "start": 5855, "end": 6144, "type": "Byte" },
+                "data_0096DF": { "start": 5855, "end": 6144, "type": "Byte" }
+            }
+        },
+        "engine_far_jumps": {
+            "scene": "engine",
+            "parts": {
                 "Bank00_SecondJumps": { "start": 6144, "end": 6153, "type": "Code" },
                 "GameStartContinue_Far": { "start": 6153, "end": 6156, "type": "Code" },
                 "RunTextStream_Far": { "start": 6156, "end": 6162, "type": "Code" },
@@ -32,33 +98,165 @@
                 "MapScreenSelectStart_Far": { "start": 6189, "end": 6195, "type": "Code" },
                 "GameStartContinue_Jump": { "start": 6195, "end": 6201, "type": "Code" },
                 "CloseAllWindows_Far_9839": { "start": 6201, "end": 6204, "type": "Code" },
-                "CloseAllWindows_FarJump": { "start": 6204, "end": 7754, "type": "Code" },
-                "window_layouts": { "start": 7754, "end": 7978, "type": "Byte" },
+                "CloseAllWindows_FarJump": { "start": 6204, "end": 6216, "type": "Code" }
+            }
+        },
+        "message_window": {
+            "scene": "text",
+            "parts": {
+                "CloseAllWindows": { "start": 6216, "end": 7754, "type": "Code" },
+                "window_layouts": { "start": 7754, "end": 7978, "type": "Byte" }
+            }
+        },
+        "text_script_engine": {
+            "scene": "text",
+            "parts": {
                 "RunTextStream": { "start": 7978, "end": 8471, "type": "Code" },
                 "ScreenBlankSetup": { "start": 8471, "end": 8511, "type": "Code" },
                 "TextEndWait": { "start": 8511, "end": 8529, "type": "Code" },
                 "TextCmd_End": { "start": 8529, "end": 8530, "type": "Code" },
-                "TextStreamLevelEnd": { "start": 8530, "end": 8619, "type": "Code" },
+                "TextStreamLevelEnd": { "start": 8530, "end": 8562, "type": "Code" }
+            }
+        },
+        "text_script_dispatch": {
+            "scene": "text",
+            "parts": {
+                "TextCmd_Field": { "start": 8562, "end": 8619, "type": "Code" },
                 "text_command_handlers": { "start": 8619, "end": 8739, "type": "&Code" },
                 "TextSys_Nop": { "start": 8739, "end": 8760, "type": "Code" },
                 "text_sys_handlers": { "start": 8760, "end": 9004, "type": "&Code" },
-                "TextSys_Bank03Scene1": { "start": 9004, "end": 14648, "type": "Code" }
+                "TextSys_Bank03Scene1": { "start": 9004, "end": 9012, "type": "Code" }
             }
         },
-        "module_00_B938": {
-            "scene": "engine",
+        "text_glyph_draw": {
+            "scene": "text",
             "parts": {
-                "TextCmd_MenuScroll": { "start": 14648, "end": 17385, "type": "Code" },
+                "TextLayerUpload": { "start": 9012, "end": 9734, "type": "Code" }
+            }
+        },
+        "text_cmd_flags_inventory": {
+            "scene": "text",
+            "parts": {
+                "TextCmd_SkipIfFlagBits": { "start": 9734, "end": 11020, "type": "Code" }
+            }
+        },
+        "text_cmd_character_info": {
+            "scene": "text",
+            "parts": {
+                "TextSys_AreaName": { "start": 11020, "end": 11814, "type": "Code" }
+            }
+        },
+        "text_cmd_spell_params": {
+            "scene": "text",
+            "parts": {
+                "TextSys_4A": { "start": 11814, "end": 12122, "type": "Code" }
+            }
+        },
+        "text_cmd_cursor_boxes": {
+            "scene": "text",
+            "parts": {
+                "TextCmd_Event": { "start": 12122, "end": 13189, "type": "Code" }
+            }
+        },
+        "text_cmd_flow": {
+            "scene": "text",
+            "parts": {
+                "TextCmd_Call": { "start": 13189, "end": 13646, "type": "Code" }
+            }
+        },
+        "name_entry_screen": {
+            "scene": "menus",
+            "parts": {
+                "TextSys_NameEdit": { "start": 13646, "end": 13997, "type": "Code" }
+            }
+        },
+        "text_cmd_numbers": {
+            "scene": "text",
+            "parts": {
+                "TextCmd_Num2": { "start": 13997, "end": 14433, "type": "Code" }
+            }
+        },
+        "menu_choice": {
+            "scene": "menus",
+            "parts": {
+                "TextSys_EndAll": { "start": 14433, "end": 14648, "type": "Code" },
+                "TextCmd_MenuScroll": { "start": 14648, "end": 16295, "type": "Code" }
+            }
+        },
+        "formation_screen": {
+            "scene": "menus",
+            "parts": {
+                "TextSys_4D": { "start": 16295, "end": 16965, "type": "Code" }
+            }
+        },
+        "text_cmd_window_colour": {
+            "scene": "text",
+            "parts": {
+                "TextSys_34": { "start": 16965, "end": 17042, "type": "Code" }
+            }
+        },
+        "party_roster": {
+            "scene": "menus",
+            "parts": {
+                "TextSys_Clear120f": { "start": 17042, "end": 17385, "type": "Code" },
                 "data_00C3E9": { "start": 17385, "end": 17394, "type": "Byte" },
-                "TextSys_ResetRoster": { "start": 17394, "end": 18184, "type": "Code" }
+                "TextSys_ResetRoster": { "start": 17394, "end": 17664, "type": "Code" }
             }
         },
-        "module_00_C708": {
-            "scene": "engine",
+        "text_cmd_wait_clear": {
+            "scene": "text",
             "parts": {
-                "TextLayerClear": { "start": 18184, "end": 20902, "type": "Code" },
-                "BattleMenuDispatch_Jump": { "start": 20902, "end": 20904, "type": "Code" },
-                "TextSys_BattleMenu": { "start": 20904, "end": 23857, "type": "Code" },
+                "TextSys_SaveFaces": { "start": 17664, "end": 18184, "type": "Code" },
+                "TextLayerClear": { "start": 18184, "end": 18340, "type": "Code" }
+            }
+        },
+        "flag_nibbles_and_names": {
+            "scene": "text",
+            "parts": {
+                "FlagNibbleGet": { "start": 18340, "end": 18479, "type": "Code" }
+            }
+        },
+        "screen_setup": {
+            "scene": "menus",
+            "parts": {
+                "TextSys_WorldMap": { "start": 18479, "end": 19272, "type": "Code" }
+            }
+        },
+        "item_menu": {
+            "scene": "menus",
+            "parts": {
+                "TextSys_MarkChoice": { "start": 19272, "end": 19711, "type": "Code" }
+            }
+        },
+        "battle_item_menu": {
+            "scene": "battle",
+            "parts": {
+                "BattleItemMenu": { "start": 19711, "end": 20902, "type": "Code" },
+                "BattleMenuDispatch_Jump": { "start": 20902, "end": 20904, "type": "Code" }
+            }
+        },
+        "battle_command_menu": {
+            "scene": "battle",
+            "parts": {
+                "TextSys_BattleMenu": { "start": 20904, "end": 21620, "type": "Code" }
+            }
+        },
+        "battle_spell_menu": {
+            "scene": "battle",
+            "parts": {
+                "BattleSpellMenu": { "start": 21620, "end": 22883, "type": "Code" }
+            }
+        },
+        "battle_target_select": {
+            "scene": "battle",
+            "parts": {
+                "TargetChoicesSort": { "start": 22883, "end": 23744, "type": "Code" }
+            }
+        },
+        "menu_helpers": {
+            "scene": "menus",
+            "parts": {
+                "RecordsClearAll": { "start": 23744, "end": 23857, "type": "Code" },
                 "data_00DD31": { "start": 23857, "end": 23860, "type": "Byte" },
                 "PlaySound80": { "start": 23860, "end": 23904, "type": "Code" },
                 "data_00DD60": { "start": 23904, "end": 23932, "type": "Byte" }
@@ -69,7 +267,12 @@
             "parts": {
                 "EventScriptRun": { "start": 23932, "end": 24015, "type": "Code" },
                 "data_00DDCF": { "start": 24015, "end": 24041, "type": "&Code" },
-                "EventOp_0B_MirrorLowToHigh": { "start": 24041, "end": 24600, "type": "Code" },
+                "EventOp_0B_MirrorLowToHigh": { "start": 24041, "end": 24600, "type": "Code" }
+            }
+        },
+        "event_expressions": {
+            "scene": "events",
+            "parts": {
                 "event_op_handlers": { "start": 24600, "end": 24664, "type": "&Code" },
                 "EventExecute_Entry_31": { "start": 24664, "end": 24898, "type": "Code" },
                 "event_subop_handlers": { "start": 24898, "end": 24924, "type": "&Code" },
@@ -77,10 +280,21 @@
             }
         },
         "map_screen": {
-            "scene": "field",
+            "scene": "world_map",
             "parts": {
-                "MapScreen_Load": { "start": 26069, "end": 28207, "type": "Code" },
-                "map_side_panel_tiles": { "start": 28207, "end": 28672, "type": "Byte" },
+                "MapScreen_Load": { "start": 26069, "end": 27658, "type": "Code" }
+            }
+        },
+        "map_screen_labels": {
+            "scene": "world_map",
+            "parts": {
+                "WriteCountryString": { "start": 27658, "end": 28207, "type": "Code" },
+                "map_side_panel_tiles": { "start": 28207, "end": 28672, "type": "Byte" }
+            }
+        },
+        "system_stream_table": {
+            "scene": "text",
+            "parts": {
                 "system_stream_index": { "start": 28672, "end": 32648, "type": "Byte" },
                 "build_stamp": { "start": 32648, "end": 32688, "type": "Byte" }
             }

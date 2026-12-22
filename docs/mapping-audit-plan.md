@@ -127,15 +127,15 @@ Every cut below is an existing label. For the cuts inside the present blocks, th
 | $00 | $8CB4 | 1612 | `world_map_decoder` | unpacks the world maps |
 | $00 | $9300 | 470 | `scene_launch` | starts title, menus and message screens |
 | $00 | $94D6 | 810 | `party_portraits` | party sprites in menus |
-| $00 | $9800 | 76 | `engine_far_jumps` | far jump table 2 |
-| $00 | $984C | 1758 | `message_window` | open, close and frame windows |
+| $00 | $9800 | 72 | `engine_far_jumps` | far jump table 2 |
+| $00 | $9848 | 1762 | `message_window` | open, close and frame windows |
 | $00 | $9F2A | 584 | `text_script_engine` | main loop of the text scripts |
 | $00 | $A172 | 450 | `text_script_dispatch` | command tables, GOTO, field command |
 | $00 | $A334 | 722 | `text_glyph_draw` | letters, kanji, text cursor |
 | $00 | $A606 | 1286 | `text_cmd_flags_inventory` | story flags, bag, equipment |
 | $00 | $AB0C | 794 | `text_cmd_character_info` | names, class, sex, homeland |
 | $00 | $AE26 | 308 | `text_cmd_spell_params` | spell targets, clearing the text |
-| $00 | $AF5A | 1067 | `text_cmd_cursor` | cursor moves, boxes, writes to RAM |
+| $00 | $AF5A | 1067 | `text_cmd_cursor_boxes` | cursor moves, boxes, writes to RAM |
 | $00 | $B385 | 457 | `text_cmd_flow` | calls, tests, skips |
 | $00 | $B54E | 351 | `name_entry_screen` | name entry |
 | $00 | $B6AD | 436 | `text_cmd_numbers` | numbers, calls by choice |
@@ -144,18 +144,19 @@ Every cut below is an existing label. For the cuts inside the present blocks, th
 | $00 | $C245 | 77 | `text_cmd_window_colour` | window colour |
 | $00 | $C292 | 622 | `party_roster` | join, leave, character templates |
 | $00 | $C500 | 676 | `text_cmd_wait_clear` | waits, closing and clearing windows |
-| $00 | $C7A4 | 139 | `map_flags_and_names` | 4-bit flags, printing names |
+| $00 | $C7A4 | 139 | `flag_nibbles_and_names` | 4-bit flags, printing names |
 | $00 | $C82F | 793 | `screen_setup` | save menu, menu screens, fonts |
 | $00 | $CB48 | 439 | `item_menu` | item list, digits, record pointers |
-| $00 | $CCFF | 1193 | `battle_weapon_menu` | weapons and techniques |
+| $00 | $CCFF | 1193 | `battle_item_menu` | items, weapons and techniques |
 | $00 | $D1A8 | 716 | `battle_command_menu` | battle commands |
 | $00 | $D474 | 1263 | `battle_spell_menu` | spell pages |
 | $00 | $D963 | 861 | `battle_target_select` | picking a target |
 | $00 | $DCC0 | 188 | `menu_helpers` | sounds, frame wait, field wait |
 | $00 | $DD7C | 668 | `event_interpreter` | event script commands |
 | $00 | $E018 | 1469 | `event_expressions` | event script arithmetic |
-| $00 | $E5D5 | 1589 | `world_map_screen` | world map and travel |
-| $00 | $EC0A | 5030 | `world_map_labels` | country and place names |
+| $00 | $E5D5 | 1589 | `map_screen` | the map screen (Select) and the destination picker |
+| $00 | $EC0A | 1574 | `map_screen_labels` | country and town names, side panel tiles |
+| $00 | $F000 | 4016 | `system_stream_table` | system text stream index, build stamp |
 | $01 | $8000 | 615 | `field_main_loop` | start of the field, main loop, opening menus |
 | $01 | $8267 | 1032 | `field_examine` | examining tiles, party path, map intro |
 | $01 | $866F | 1652 | `field_party_walk` | walking by pad |
@@ -237,7 +238,7 @@ One kind of change per step. Each step keeps its spec in `plans/mapping/specs/`.
 | 2. Text command names. **Done** | Name mapping 1, 2 and 4. Labels `text_000` to `text_3FE` | No `OP`, `SW` or `ENT` left in `extracted/` |
 | 3. False labels. **Done** | 490 labels: `binary_`, `FUN_` and `BankNN_Thunk_`. A stub has the name of the routine it really calls. Unread code is `sub_` and data is `data_`, with bank and address | No `binary_`, `FUN_` or `BankNN_Thunk_` name left |
 | 4. Read the rest. **Done** (226 table handlers, 32 bank $02 runtime names, 80 wrong RAM names removed; then 139 display engine names, including 63 `_Far` stubs and the palette routines the original called "tile row"; then 37 sprite frame, canvas and object names; then 54 window, map buffer and palette fade names; then 25 engine start and display script names; then 26 formation grid names; then 27 actor slot names; then 15 bank $00 names: frame wait, joypads, random; then 29 bank $03 title, HDMA, VRAM and CGRAM names; then 33 bank $03 battle status icon, popup, scene and ending names; then 19 ending fade, scroll, text and palette names; then 21 bank $01 NPC step and field tile loading names; then 26 field scroll, fade, color math and reload names; then 22 map streaming, VRAM queue and leader step names; then 25 field frame, button, party step and palette names; then 26 leader and NPC sprite, tile animation and A button names; then 23 tile animation handler, text stream and map screen names; then 26 map drawing command names, then 19 more (map ops 0 and 4-F, NPC and recorded tile searches), then 17 step event and tile attribute check names, then 17 field frame mode and input handler names, then 19 field command dispatch, event start, map tile queue and color math names, then 15 map tile open/close, tile pair queue, tile atlas and map record names, then 31 more (map row/column tile writers, party NPCs, party path, tile animation kinds; fixed `map_tile_anim7_handlers`, which part 17 had put on the kind 0 handler); then 32 bank $00 map screen names, then 27 event interpreter, menu cursor and formation grid names, then 41 text window, number printing, font upload and sound helper names, then 54 battle command, item, spell and target menu names, then 60 engine start, save/load, NMI, OAM and jump table names, then 71 text stream, window, glyph, face, inventory and world map decoder names, then 36 last bank $00 names (menu cursor moves and scrolling, formation sprites, event skips and operands, map screen panels), which leaves bank $00 with no generic routine; part 26 had put 3 event names 2 bytes into their routines, moved to the routine starts (`r4-fix-event-offsets.json`), then 51 bank $02 tail names (object move modes and their table, step toward a point, object palette effects), then 45 bank $03 opening, title and ending names (the title code shows that system stream 9 is the continue menu and $0A the new game: GameStartContinue, GameStartNew), then 50 bank $02 display script record, queue, actor row script and helper names, which clears the bank $02 leftovers, then the last 40 (sound driver upload and commands, field leftovers, descriptor slots, frame exits, field_sub_handlers): no routine has a generic `code_`/`sub_` name now; then 19 data tables with known users (`r4-data-tables.json`) and `PartyFieldSlotsInit` renamed `FieldObjectSlotsInit` (open question on $100D). The unread rest is listed under "Unread rest" below. Found: `map_plot_mode2` in bank $01 is code decoded as bytes, to split in phase 5; `SpellLinePrint` ($00:D854) is decoded with an 8-bit accumulator where it is 16-bit, to fix in phase 5) | Bank $02 from $AB07, the 458 generic routines, the `_A`/`_B` pairs. Update the name mapping | Every block has a subject; the unread rest is listed |
-| 5. Split and name blocks | The table above, one bank per step. Then `docs/code/blocks.md` new | No block is named after an address |
+| 5. Split and name blocks. Bank $00 done: 5 blocks became 42 (`r5-bank00-blocks.json`), in the scenes engine, text, menus, battle, events and world_map (menus, battle and world_map are new system scenes in groups.json); `CloseAllWindows` is cut at $9848 so it sits with the windows | The table above, one bank per step. Then `docs/code/blocks.md` new | No block is named after an address |
 | 6. Routine and RAM names | Name mapping 9 and 10, one block at a time. Use the direct page names of gaia-core (51ffb60): `"directPage": 4608` ($1200) in config.json: the reset code sets D = $1200 and the main code runs with it. Exceptions that need `direct` on their block or part: bank01_entry and field_map set D = $1800, audio_service $1700 and $1F00. RS1 sets D with `LDX #imm`, `PHX`, `PLD` (29 places), which core does not follow yet (it knows `LDA #imm`, `PHA`, `PLD` and `PEA`); bank $02 sets D to its stack frame, which core treats as unknown. A trial with four names ($1207 random_min, $1208 random_max, $1210 random_seed, $1211 random_step) rebuilt the same ROM and named 85 operands, 15 of them wrongly in audio_service, which runs with D = $1700, then name the direct page variables in mnemonics.json. Direct page operands today: 996 in engine_core, 542 in field_map, 274 in event_interpreter. Fields read through X or Y (`$0004, X`, `$0000, Y`) get `index`/`indexY` per block and their names at the slot address | The most used 100 addresses have names; no direct page operand of bank $00 or $01 is a bare number |
 | 7. Structs | Event and display object families, name mapping 5 and 6 | No bare width number, no code in an operator that has a name |
 | 8. Scenes and files | Warp to each scene, one picture each. Scene names, map records, files | Each scene has a name, a picture and a way in |
@@ -253,7 +254,7 @@ Every routine has a name that says what it does. What is still named by its addr
 - **Script entries**: 695 `event_script_XXXXXX` labels in event_scripts.asm and 287 `do_script_XXXXXX` in display_objects.asm. They are entries of the event and display object scripts; they get names with the scenes (phase 8) and the structs (phase 7).
 - **Data tables without a known user or meaning** (39): `data_008033`, `data_008993`, `data_008E7F`, `data_0096DF`, `data_00C3E9`, `data_00DD31`, `data_00DD60`, `data_00DDCF`, `data_018604`, `data_01D343`, `data_01FAB2`, `data_01FEC0`, `data_01FED0`, `data_01FEE0`, `data_01FEF8`, `data_01FF00`, `data_0294ED`, `data_029C67`, `data_02AB59`, `data_02C6E5`, `data_02C837`, `data_02C8C2`, `data_02C93D`, `data_02CBDE`, `data_02FFCF`, `data_0382D2`, `data_038D5D`, `data_039BB6`, `data_039DF3`, `data_03A008`, `data_0482AC`, `data_04C74F`, `data_09A875`, `data_09B000`, `data_09C6BE`, `data_09CB12`, `data_09EA3C`, `data_09EF25`, `data_09F57B`. Most sit in blocks that phase 5 splits; each gets a name when its block is read.
 - **Vector labels**: `emulation_reset_00811B` and `native_nmi_008488`/`native_irq_00898F` come from config.json and the block parts; rename them to `Reset`, `Nmi` and `IrqHandler` in phase 5 with the blocks.
-- **Operands that resolve to the wrong label** (phase 6): `engine_core.loc_0001F1+N` is RAM $01F8 and up; `engine_core.Bank00_Init_813E+42` is $7F:8168 (the display script records); `engine_core.Bank00_EntryJumps` in bank $02 is $7F:8000 (the script queue); `engine_core.ClearOamShadow+19` is $7F:81E4; `### Decisions for Bryansystem_stream_index` in ClearOamShadow is the immediate $F000.
+- **Operands that resolve to the wrong label** (phase 6): `engine_boot.loc_0001F1+N` is RAM $01F8 and up; `engine_boot.Bank00_Init_813E+42` is $7F:8168 (the display script records); `engine_entry_jumps.Bank00_EntryJumps` in bank $02 is $7F:8000 (the script queue); `engine_boot.ClearOamShadow+19` is $7F:81E4; `#$&system_stream_index` in ClearOamShadow is the immediate $F000.
 - **Decoding** (phase 5): `map_plot_mode2` ($01:A0E6) is code decoded as bytes; `SpellLinePrint` ($00:D854) is decoded with an 8-bit accumulator.
 - **Bytes typed `Byte` without a meaning**: the 74 parts of finding 07, unchanged.
 
