@@ -1064,18 +1064,53 @@
                 "command_pool_index_end": { "start": 929312, "end": 929314, "type": "Word" }
             }
         },
-        "name_tables": {
+        "item_technique_name_table": {
             "scene": "text",
             "parts": {
                 "item_technique_names": { "start": 936480, "end": 941520, "type": "NameString(A)" },
-                "command_pool_gap_1c_e5dd0": { "start": 941520, "end": 941600, "type": "Byte" },
-                "technique_names_80": { "start": 941600, "end": 942400, "type": "NameString(A)" },
-                "template_names": { "start": 942400, "end": 942584, "type": "NameString(8)" },
-                "bank1c_name_table_1": { "start": 942584, "end": 942912, "type": "NameString(8)" },
-                "monster_names": { "start": 942912, "end": 944832, "type": "NameString(A)" },
-                "bank1c_name_table_2": { "start": 944832, "end": 945472, "type": "Byte" },
+                "command_pool_gap_1c_e5dd0": { "start": 941520, "end": 941600, "type": "Byte" }
+            }
+        },
+        "technique_name_table": {
+            "scene": "text",
+            "parts": {
+                "technique_names_80": { "start": 941600, "end": 942400, "type": "NameString(A)" }
+            }
+        },
+        "template_name_table": {
+            "scene": "menus",
+            "parts": {
+                "template_names": { "start": 942400, "end": 942584, "type": "NameString(8)" }
+            }
+        },
+        "unread_name_table_1": {
+            "scene": "text",
+            "parts": {
+                "bank1c_name_table_1": { "start": 942584, "end": 942912, "type": "NameString(8)" }
+            }
+        },
+        "monster_name_table": {
+            "scene": "battle",
+            "parts": {
+                "monster_names": { "start": 942912, "end": 944832, "type": "NameString(A)" }
+            }
+        },
+        "unread_name_table_2": {
+            "scene": "text",
+            "parts": {
+                "bank1c_name_table_2": { "start": 944832, "end": 945472, "type": "Byte" }
+            }
+        },
+        "area_name_table": {
+            "scene": "text",
+            "parts": {
                 "area_names": { "start": 945472, "end": 946336, "type": "NameString(8)" },
-                "area_names_tail_data": { "start": 946336, "end": 947520, "type": "Byte" },
+                "area_names_tail_data": { "start": 946336, "end": 947520, "type": "Byte" }
+            }
+        },
+        "unread_name_tables_tail": {
+            "scene": "text",
+            "parts": {
                 "bank1c_tail_7540": { "start": 947520, "end": 950144, "type": "Byte" },
                 "bank1c_tail_padding": { "start": 950144, "end": 950272, "type": "Byte" }
             }
@@ -1135,12 +1170,22 @@
                 "event_script_0EC54B": { "start": 968011, "end": 968270, "type": "event_script" },
                 "data_1DC64E": { "start": 968270, "end": 968277, "type": "Byte" },
                 "event_script_0EC655": { "start": 968277, "end": 973049, "type": "event_script" },
-                "data_1DD8F9": { "start": 973049, "end": 973056, "type": "Byte" },
+                "data_1DD8F9": { "start": 973049, "end": 973056, "type": "Byte" }
+            }
+        },
+        "item_and_spell_tables": {
+            "scene": "menus",
+            "parts": {
                 "event_record_table": { "start": 973056, "end": 974592, "type": "event-record" },
                 "event_aux_table": { "start": 974592, "end": 975232, "type": "event-aux" },
                 "spell_entry_table": { "start": 975232, "end": 976192, "type": "spell-entry" },
                 "event_block_table": { "start": 976192, "end": 979264, "type": "event-block-record" },
-                "event_word_table": { "start": 979264, "end": 979776, "type": "Word" },
+                "event_word_table": { "start": 979264, "end": 979776, "type": "Word" }
+            }
+        },
+        "unread_tables_after_items": {
+            "scene": "events",
+            "parts": {
                 "event_tail_flags_f340": { "start": 979776, "end": 980048, "type": "Byte" },
                 "event_tail_ramp_f450": { "start": 980048, "end": 980080, "type": "Byte" },
                 "event_tail_rows_f470": { "start": 980080, "end": 980144, "type": "Byte" },
@@ -1154,16 +1199,31 @@
                 "event_tail_zero_ffed": { "start": 983021, "end": 983040, "type": "Byte" }
             }
         },
-        "display_objects": {
+        "display_object_lookup_tables": {
             "scene": "display_objects",
             "parts": {
                 "display_object_lookup": { "start": 983040, "end": 983048, "type": "Byte" },
                 "display_object_lookup_buckets": { "start": 983048, "end": 983080, "type": "Word" },
                 "display_object_lookup_blocks": { "start": 983080, "end": 983816, "type": "display-object-lookup-block" },
-                "display_object_lookup_words": { "start": 983816, "end": 984072, "type": "Word" },
+                "display_object_lookup_words": { "start": 983816, "end": 984072, "type": "Word" }
+            }
+        },
+        "display_unread_data": {
+            "scene": "display_objects",
+            "parts": {
                 "bank1e_8408_data": { "start": 984072, "end": 991395, "type": "Byte" },
-                "bank1e_20a3_zero": { "start": 991395, "end": 991752, "type": "Byte" },
-                "character_table": { "start": 991752, "end": 995592, "type": "character" },
+                "bank1e_20a3_zero": { "start": 991395, "end": 991752, "type": "Byte" }
+            }
+        },
+        "character_templates": {
+            "scene": "menus",
+            "parts": {
+                "character_table": { "start": 991752, "end": 995592, "type": "character" }
+            }
+        },
+        "battle_sprite_records": {
+            "scene": "display_objects",
+            "parts": {
                 "battle_sprite_record_special": { "start": 995592, "end": 995643, "type": "battle_sprite_record_special" },
                 "data_1EB13B": { "start": 995643, "end": 995848, "type": "Byte" },
                 "display_object_aux_views": { "start": 995848, "end": 996328, "type": "Byte" },
@@ -1171,11 +1231,21 @@
                 "battle_sprite_records_b": { "start": 997032, "end": 997732, "type": "battle_sprite_record_large" },
                 "data_1EB964": { "start": 997732, "end": 997736, "type": "Byte" },
                 "battle_sprite_records_c": { "start": 997736, "end": 998671, "type": "battle_sprite_record" },
-                "data_1EBD0F": { "start": 998671, "end": 998888, "type": "Byte" },
+                "data_1EBD0F": { "start": 998671, "end": 998888, "type": "Byte" }
+            }
+        },
+        "display_object_tile_data": {
+            "scene": "display_objects",
+            "parts": {
                 "display_object_records": { "start": 998888, "end": 999016, "type": "display-object-tile-record" },
                 "bank1e_be68_data": { "start": 999016, "end": 1001064, "type": "Byte" },
                 "bank1e_c668_zero": { "start": 1001064, "end": 1001080, "type": "Byte" },
-                "display_object_descriptor_table": { "start": 1001080, "end": 1003768, "type": "Byte" },
+                "display_object_descriptor_table": { "start": 1001080, "end": 1003768, "type": "Byte" }
+            }
+        },
+        "display_objects": {
+            "scene": "display_objects",
+            "parts": {
                 "display_object_pointers": { "start": 1003768, "end": 1004282, "type": "&do_script" },
                 "display_object_scripts": { "start": 1004282, "end": 1004287, "type": "do_script" },
                 "display_object_01": { "start": 1004287, "end": 1004292, "type": "do_script" },

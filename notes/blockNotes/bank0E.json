@@ -1,0 +1,7 @@
+{
+    "item_and_spell_tables": "Tables read by the item, equipment and spell code: event_record_table, event_aux_table, spell_entry_table, event_block_table and event_word_table (the event_ names are older guesses; renamed in phase 6).",
+    "unread_name_table_1": "bank1c_name_table_1: no reader found yet.",
+    "unread_name_table_2": "bank1c_name_table_2: no reader found yet.",
+    "unread_name_tables_tail": "The end of bank $1C after the area names: no reader found yet.",
+    "unread_tables_after_items": "The rest of bank $1D after the item and spell tables: arrays with no reader found yet."
+}
