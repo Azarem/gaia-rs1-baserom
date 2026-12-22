@@ -688,20 +688,20 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 
 | Address | rs1-baserom | Label now | New | Sure |
 |---|---|---|---|---|
-| $8000 | `Bank00_EntryJumps` | same | `EntryJumps` | read |
-| $8100 | `Bank00_BootInit_8100` | same | `SoftReset` | read |
+| $8000 | `Bank00_EntryJumps` | `EntryJumps` | `EntryJumps` | read |
+| $8100 | `Bank00_BootInit_8100` | `SoftReset` | `SoftReset` | read |
 | $811B | `Bank00_Reset` | `emulation_reset_00811B` | `Reset` | read |
-| $813E | `Bank00_Init_813E` | same | `InitHardware` | read |
+| $813E | `Bank00_Init_813E` | `InitHardware` | `InitHardware` | read |
 | $8191 | `GameOver_ClearBlock` | same | `ClearWorkRam` | read |
 | $81CB | `Bank00_Routine_81CB` |  | `ClearOamShadow` | read |
 | $8220 | `Bank00_Routine_8220` |  | `InitFieldPpu` | read |
 | $82AC | `Bank00_Routine_82AC` |  | `RepeatButtons` | read |
 | $82CF | `Bank00_Routine_82CF` |  | `ReadJoypads` | read |
-| $82EB | `Bank00_BootInit_82EB` | same | `ClearJoypadState` | read |
+| $82EB | `Bank00_BootInit_82EB` | `SoftRestart` | `SoftRestart` | read |
 | $82F8 | `Bank00_Routine_82F8` |  | `TakePressedLow` | read |
 | $8305 | `Bank00_Routine_8305` |  | `TakePressedHigh` | read |
 | $8312 | `Bank00_Routine_8312` |  | `Multiply` | read |
-| $831C | `Bank00_Init_831C` | same | `InitPpuRegisters` | read |
+| $831C | `Bank00_Init_831C` | `InitPpuRegisters` | `InitPpuRegisters` | read |
 | $84AC | `Nmi_VramDma_Service` | same | `VblankDmaService` | read |
 | $856E | `Clock_Tick` | same | `TickGameClock` | probable |
 | $862E | `Bank00_Routine_862E` |  | `QueueOamDma` | read |
@@ -711,7 +711,7 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 | $8866 | `Bank00_Routine_8866` |  | `SaveSlotChecksum` | read |
 | $887B | `Bank00_Routine_887B` |  | `RandomInRange` | read |
 | $88B8 | `Bank00_Routine_88B8` |  | `WaitForButton` | read |
-| $88E7 | `Bank00_Shared_88E7` | same | `RunFrameExit` | read |
+| $88E7 | `Bank00_Shared_88E7` | `RunFrameExit` | `RunFrameExit` | read |
 | $88F3 | `Bank00_Routine_88F3` |  | `RunFrame` | read |
 | $8964 | `Bank00_Routine_8964` |  | `RunEventScriptFar` | read |
 | $897B | `Bank00_Thunk_897B` | `ClearOamShadow_Far` | `ClearOamShadow_Far` | read |
@@ -728,14 +728,14 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 | $9345 | `Bank00_Thunk_9345` | `FarJumpStub_9345` | `FarJumpStub_9345` | read |
 | $9356 | `Bank00_Thunk_9356` | `sub_00935E_Far` | `sub_00935E_Far` | open |
 | $935A | `Bank00_Thunk_935A` | `sub_00938A_Far` | `sub_00938A_Far` | open |
-| $9415 | `Bank00_Shared_9415` | same | `FarJumpStub_9415` | read |
+| $9415 | `Bank00_Shared_9415` | `NoOpFar` | `NoOpFar` | read |
 | $944A | `Bank00_Thunk_944A` | `CloseAllWindows_Far` | `CloseAllWindows_Far` | read |
 | $944E | `Bank00_Thunk_944E` | `UploadFont_Far` | `UploadFont_Far` | read |
 | $9452 | `Bank00_Thunk_9452` | `Number16ToDigits_Far` | `Number16ToDigits_Far` | read |
 | $94D6 | `Bank00_Routine_94D6` | `code_0014D6` | `ClearPortraitSprites` | read |
 | $94F5 | `Bank00_Routine_94F5` |  | `DrawPartyPortraits` | read |
 | $953D | `Bank00_Routine_953D` |  | `DrawCharacterSprite` | read |
-| $9800 | `Bank00_SecondJumps` | same | `FarJumps` | read |
+| $9800 | `Bank00_SecondJumps` | `FarJumps` | `FarJumps` | read |
 | $9848 | `Bank00_Sub_9848` | same | `CloseAllWindows` | read |
 | $986D | `Bank00_Routine_986D` |  | `CloseWindow` | read |
 | $98AF | `Bank00_Routine_98AF` |  | `WindowIndexToOffset` | read |
@@ -755,7 +755,7 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 | $A190 | `Bank00_Routine_A190` |  | `TextCmd_Goto` | derived |
 | $A223 | `Bank00_Routine_A223` | `TextSys_Nop` | `TextSys_Nop` | derived |
 | $A227 | `Bank00_Routine_A227` |  | `TextCmd_Sys` | derived |
-| $A32C | `Bank00_Routine_A32C` | `TextSys_Bank03Scene1` | `TextSys_SceneOpening` | derived |
+| $A32C | `Bank00_Routine_A32C` | `TextSys_Scene1` | `TextSys_Scene1` | read |
 | $A330 | `Bank00_Routine_A330` |  | `TextSys_SceneEnding` | derived |
 | $A334 | `Bank00_Routine_A334` |  | `UploadTextTilemap` | read |
 | $A3C6 | `Bank00_Routine_A3C6` |  | `ReadTextByte` | read |
@@ -1031,7 +1031,7 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 
 | Address | rs1-baserom | Label now | New | Sure |
 |---|---|---|---|---|
-| $8000 | `Bank01_Entry_8000` | same | `FieldFarJumps` | read |
+| $8000 | `Bank01_Entry_8000` | `FieldFarJumps` | `FieldFarJumps` | read |
 | $8002 | `Bank01_Thunk_8002` | `FieldMainLoop_Far` | `FieldMainLoop_Far` | read |
 | $8005 | `Bank01_Thunk_8005` | `RunFieldCommand_Far` | `RunFieldCommand_Far` | read |
 | $8008 | `Bank01_Thunk_8008` | `RunFieldFrame_Far` | `RunFieldFrame_Far` | read |
@@ -1146,7 +1146,7 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 
 | Address | rs1-baserom | Label now | New | Sure |
 |---|---|---|---|---|
-| $800C | `Bank02_IrqWrapper` | same | `IrqWrapper` | read |
+| $800C | `Bank02_IrqWrapper` | `IrqWrapper` | `IrqWrapper` | read |
 | $8010 | `Bank02_Thunk_8010` | `DisplayEngineInitPools_Far` | `DisplayEngineInitPools_Far` | read |
 | $8014 | `Bank02_Thunk_8014` | `CreateDisplayObjectWait_Far` | `CreateDisplayObjectWait_Far` | read |
 | $8020 | `Bank02_Thunk_8020` | `sub_02C27D_Far` | `sub_02C27D_Far` | open |
@@ -1185,7 +1185,7 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 | $8D02 | `Bank02_DisplayObject_PushReturnAndContinue` | `DisplayObjectOp_PushReturnAndContinue` | `DisplayObjectOp_PushReturnAndContinue` | kept |
 | $8D2F | `Bank02_DisplayObject_LoopToFrame1C` | `DisplayObjectOp_LoopToFrame1C` | `DisplayObjectOp_LoopToFrame1C` | kept |
 | $8D4C | `Bank02_DisplayObject_WaitForChildren` | `DisplayObjectOp_WaitForChildren` | `DisplayObjectOp_WaitForChildren` | kept |
-| $8D70 | `Bank02_DisplayObject_WaitOnAB02` | `DisplayObjectOp_WaitOnAB02` | `DisplayObjectOp_WaitOnAB02` | probable |
+| $8D70 | `Bank02_DisplayObject_WaitOnAB02` | `DisplayObjectOp_WaitCounterDelta` | `DisplayObjectOp_WaitCounterDelta` | read |
 | $8D9D | `Bank02_DisplayObject_TailJump` | `DisplayObjectOp_TailJump` | `DisplayObjectOp_TailJump` | kept |
 | $8DB0 | `Bank02_DisplayObject_ClassGate` | `DisplayObjectOp_ClassGate` | `DisplayObjectOp_ClassGate` | kept |
 | $8DDC | `Bank02_DisplayObject_CallSubScript` | `DisplayObjectOp_CallSubScript` | `DisplayObjectOp_CallSubScript` | kept |
@@ -1209,8 +1209,8 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 | $9298 | `Bank02_DisplayObject_SpawnCenteredChild` | `DisplayObjectOp_SpawnCenteredChild` | `DisplayObjectOp_SpawnCenteredChild` | kept |
 | $9307 | `Bank02_DisplayObject_SpawnFixedOffsetChild` | `DisplayObjectOp_SpawnFixedOffsetChild` | `DisplayObjectOp_SpawnFixedOffsetChild` | kept |
 | $936D | `Bank02_DisplayObject_SpawnRectangleChildren` | `DisplayObjectOp_SpawnRectangleChildren` | `DisplayObjectOp_SpawnRectangleChildren` | kept |
-| $9412 | `Bank02_DisplayObject_CallBank04_8004` | `DisplayObjectOp_CallBank04_8004` | `DisplayObjectOp_CallBank04_8004` | probable |
-| $9425 | `Bank02_DisplayObject_Bank04Command` | `DisplayObjectOp_Bank04Command` | `DisplayObjectOp_Bank04Command` | kept |
+| $9412 | `Bank02_DisplayObject_CallBank04_8004` | `DisplayObjectSoundCommand` | `DisplayObjectSoundCommand` | read |
+| $9425 | `Bank02_DisplayObject_Bank04Command` | `DisplayObjectOp_SoundCommand` | `DisplayObjectOp_SoundCommand` | read |
 | $946D | `Bank02_DisplayObject_SetFixedColor` | `DisplayObjectOp_SetFixedColor` | `DisplayObjectOp_SetFixedColor` | kept |
 | $948D | `Bank02_DisplayObject_AdjustBrightness` | `DisplayObjectOp_AdjustBrightness` | `DisplayObjectOp_AdjustBrightness` | kept |
 | $94D0 | `Bank02_DisplayObject_ResetFixedColor` | `DisplayObjectOp_ResetFixedColor` | `DisplayObjectOp_ResetFixedColor` | kept |
@@ -1219,9 +1219,9 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 | $9584 | `Bank02_DisplayObject_PaletteA` | `DisplayObjectOp_PaletteA` | `DisplayObjectOp_PaletteA` | probable |
 | $95DB | `Bank02_DisplayObject_AnimationTick` | `DisplayObjectOp_AnimationTick` | `DisplayObjectOp_AnimationTick` | kept |
 | $961E | `Bank02_DisplayObject_MultiplyCounter` | `DisplayObjectOp_MultiplyCounter` | `DisplayObjectOp_MultiplyCounter` | kept |
-| $9661 | `Bank02_DisplayObject_Class2CallC579_11` | `DisplayObjectOp_Class2CallC579_11` | `DisplayObjectOp_Class2CallC579_11` | probable |
-| $968F | `Bank02_DisplayObject_Class2CallC579_12` | `DisplayObjectOp_Class2CallC579_12` | `DisplayObjectOp_Class2CallC579_12` | probable |
-| $96BD | `Bank02_DisplayObject_Class2CallC579_00` | `DisplayObjectOp_Class2CallC579_00` | `DisplayObjectOp_Class2CallC579_00` | probable |
+| $9661 | `Bank02_DisplayObject_Class2CallC579_11` | `DisplayObjectOp_AssignLinkIndex11` | `DisplayObjectOp_AssignLinkIndex11` | read |
+| $968F | `Bank02_DisplayObject_Class2CallC579_12` | `DisplayObjectOp_AssignLinkIndex12` | `DisplayObjectOp_AssignLinkIndex12` | read |
+| $96BD | `Bank02_DisplayObject_Class2CallC579_00` | `DisplayObjectOp_AssignLinkIndex00` | `DisplayObjectOp_AssignLinkIndex00` | read |
 | $96EB | `Bank02_DisplayObject_TwoPhasePaletteOp` | `DisplayObjectOp_TwoPhasePaletteOp` | `DisplayObjectOp_TwoPhasePaletteOp` | kept |
 | $975D | `Bank02_DisplayObject_TwoPhasePaletteOpB` | `DisplayObjectOp_TwoPhasePaletteOpB` | `DisplayObjectOp_TwoPhasePaletteOpB` | probable |
 | $97CA | `Bank02_DisplayObject_SetFrame` | `DisplayObjectOp_SetFrame` | `DisplayObjectOp_SetFrame` | kept |
@@ -1236,8 +1236,8 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 | $9A6E | `Bank02_DisplayObject_DetachChildren` | `DisplayObjectOp_DetachChildren` | `DisplayObjectOp_DetachChildren` | kept |
 | $9AAD | `Bank02_DisplayObject_LinkSprite` | `DisplayObjectOp_LinkSprite` | `DisplayObjectOp_LinkSprite` | kept |
 | $9B38 | `Bank02_DisplayObject_ToggleClass2Flag` | `DisplayObjectOp_ToggleClass2Flag` | `DisplayObjectOp_ToggleClass2Flag` | probable |
-| $9B86 | `Bank02_DisplayObject_Class2CallC55B` | `DisplayObjectOp_Class2CallC55B` | `DisplayObjectOp_Class2CallC55B` | probable |
-| $9BB3 | `Bank02_DisplayObject_Class2CallC560` | `DisplayObjectOp_Class2CallC560` | `DisplayObjectOp_Class2CallC560` | probable |
+| $9B86 | `Bank02_DisplayObject_Class2CallC55B` | `DisplayObjectOp_FreeDisplayObject` | `DisplayObjectOp_FreeDisplayObject` | read |
+| $9BB3 | `Bank02_DisplayObject_Class2CallC560` | `DisplayObjectOp_DestroyDisplayObject` | `DisplayObjectOp_DestroyDisplayObject` | read |
 | $9BE0 | `Bank02_DisplayObject_TimedToggleA4` | `DisplayObjectOp_TimedToggleA4` | `DisplayObjectOp_TimedToggleA4` | kept |
 | $9C3F | `Bank02_DisplayObject_DisplayDataCall` | `DisplayObjectOp_DisplayDataCall` | `DisplayObjectOp_DisplayDataCall` | kept |
 | $9CCB | `Bank02_DisplayObject_CallSubScript9C7D` | `DisplayObjectOp_CallSubScript9C7D` | `DisplayObjectOp_CallSubScript9C7D` | probable |
@@ -1254,20 +1254,20 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 | $9F4D | `Bank02_DisplayObject_Class4TimedActorSequence` | `DisplayObjectOp_Class4TimedActorSequence` | `DisplayObjectOp_Class4TimedActorSequence` | probable |
 | $9FF9 | `Bank02_DisplayObject_CommitBuffer` | `DisplayObjectOp_CommitBuffer` | `DisplayObjectOp_CommitBuffer` | kept |
 | $A010 | `Bank02_DisplayObject_CommitBufferHelper` | `DisplayObjectOp_CommitBufferHelper` | `DisplayObjectOp_CommitBufferHelper` | kept |
-| $A02D | `Bank02_DisplayObject_BufferCallE44E` | `DisplayObjectOp_BufferCallE44E` | `DisplayObjectOp_BufferCallE44E` | probable |
-| $A049 | `Bank02_DisplayObject_BufferCallE4B1` | `DisplayObjectOp_BufferCallE4B1` | `DisplayObjectOp_BufferCallE4B1` | probable |
-| $A065 | `Bank02_DisplayObject_BufferCallE46F` | `DisplayObjectOp_BufferCallE46F` | `DisplayObjectOp_BufferCallE46F` | probable |
-| $A081 | `Bank02_DisplayObject_BufferCallE490` | `DisplayObjectOp_BufferCallE490` | `DisplayObjectOp_BufferCallE490` | probable |
-| $A09D | `Bank02_DisplayObject_BufferCallE4D2` | `DisplayObjectOp_BufferCallE4D2` | `DisplayObjectOp_BufferCallE4D2` | probable |
-| $A0B9 | `Bank02_DisplayObject_BufferCallE506` | `DisplayObjectOp_BufferCallE506` | `DisplayObjectOp_BufferCallE506` | probable |
-| $A0D5 | `Bank02_DisplayObject_BufferCallE53A` | `DisplayObjectOp_BufferCallE53A` | `DisplayObjectOp_BufferCallE53A` | probable |
-| $A0F1 | `Bank02_DisplayObject_BufferCallE56E` | `DisplayObjectOp_BufferCallE56E` | `DisplayObjectOp_BufferCallE56E` | probable |
+| $A02D | `Bank02_DisplayObject_BufferCallE44E` | `DisplayObjectOp_Bg2ScrollAddY` | `DisplayObjectOp_Bg2ScrollAddY` | read |
+| $A049 | `Bank02_DisplayObject_BufferCallE4B1` | `DisplayObjectOp_Bg2ScrollSubX` | `DisplayObjectOp_Bg2ScrollSubX` | read |
+| $A065 | `Bank02_DisplayObject_BufferCallE46F` | `DisplayObjectOp_Bg2ScrollSubY` | `DisplayObjectOp_Bg2ScrollSubY` | read |
+| $A081 | `Bank02_DisplayObject_BufferCallE490` | `DisplayObjectOp_Bg2ScrollAddX` | `DisplayObjectOp_Bg2ScrollAddX` | read |
+| $A09D | `Bank02_DisplayObject_BufferCallE4D2` | `DisplayObjectOp_MapBufferShiftUp` | `DisplayObjectOp_MapBufferShiftUp` | read |
+| $A0B9 | `Bank02_DisplayObject_BufferCallE506` | `DisplayObjectOp_MapBufferShiftRight` | `DisplayObjectOp_MapBufferShiftRight` | read |
+| $A0D5 | `Bank02_DisplayObject_BufferCallE53A` | `DisplayObjectOp_MapBufferShiftDown` | `DisplayObjectOp_MapBufferShiftDown` | read |
+| $A0F1 | `Bank02_DisplayObject_BufferCallE56E` | `DisplayObjectOp_MapBufferShiftLeft` | `DisplayObjectOp_MapBufferShiftLeft` | read |
 | $A10D | `Bank02_DisplayObject_FinalizeBuffer` | `DisplayObjectOp_FinalizeBuffer` | `DisplayObjectOp_FinalizeBuffer` | kept |
 | $A131 | `Bank02_DisplayObject_TimedPlusMinus4Adjustment` | `DisplayObjectOp_TimedPlusMinus4Adjustment` | `DisplayObjectOp_TimedPlusMinus4Adjustment` | kept |
-| $A17D | `Bank02_DisplayObject_ActorCallD7AF` | `DisplayObjectOp_ActorCallD7AF` | `DisplayObjectOp_ActorCallD7AF` | probable |
-| $A1A7 | `Bank02_DisplayObject_TimedActorCallD832` | `DisplayObjectOp_TimedActorCallD832` | `DisplayObjectOp_TimedActorCallD832` | probable |
-| $A221 | `Bank02_DisplayObject_ActorCallD8F2` | `DisplayObjectOp_ActorCallD8F2` | `DisplayObjectOp_ActorCallD8F2` | probable |
-| $A24B | `Bank02_DisplayObject_ActorCallDC04` | `DisplayObjectOp_ActorCallDC04` | `DisplayObjectOp_ActorCallDC04` | probable |
+| $A17D | `Bank02_DisplayObject_ActorCallD7AF` | `DisplayObjectOp_WindowAllocAndDraw` | `DisplayObjectOp_WindowAllocAndDraw` | read |
+| $A1A7 | `Bank02_DisplayObject_TimedActorCallD832` | `DisplayObjectOp_WindowDissolve` | `DisplayObjectOp_WindowDissolve` | read |
+| $A221 | `Bank02_DisplayObject_ActorCallD8F2` | `DisplayObjectOp_WindowFreeImage` | `DisplayObjectOp_WindowFreeImage` | read |
+| $A24B | `Bank02_DisplayObject_ActorCallDC04` | `DisplayObjectOp_ObjectPaletteFade` | `DisplayObjectOp_ObjectPaletteFade` | read |
 | $A2A6 | `Bank02_DisplayObject_ActorAnimA` | `DisplayObjectOp_ActorAnimA` | `DisplayObjectOp_ActorAnimA` | probable |
 | $A2EB | `Bank02_DisplayObject_ActorAnimB` | `DisplayObjectOp_ActorAnimB` | `DisplayObjectOp_ActorAnimB` | probable |
 | $A330 | `Bank02_DisplayObject_LazyCounterInit` | `DisplayObjectOp_LazyCounterInit` | `LazyCounterInit` | kept |
@@ -1294,7 +1294,7 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 | $A668 | `Bank02_DisplayObject_DescriptorClearAndLoad` | `DisplayObjectOp_DescriptorClearAndLoad` | `DisplayObjectOp_DescriptorClearAndLoad` | kept |
 | $A691 | `Bank02_DisplayObject_DescriptorCopy` | `DisplayObjectOp_DescriptorCopy` | `DisplayObjectOp_DescriptorCopy` | kept |
 | $A6BB | `Bank02_DisplayObject_DescriptorRefresh` | `DisplayObjectOp_DescriptorRefresh` | `DisplayObjectOp_DescriptorRefresh` | kept |
-| $A6E3 | `Bank02_DisplayObject_ActorCallF510` | `DisplayObjectOp_ActorCallF510` | `DisplayObjectOp_ActorCallF510` | probable |
+| $A6E3 | `Bank02_DisplayObject_ActorCallF510` | `DisplayObjectOp_ObjectSetFrame` | `DisplayObjectOp_ObjectSetFrame` | read |
 | $A708 | `Bank02_DisplayObject_BlitA` | `DisplayObjectOp_BlitA` | `DisplayObjectOp_BlitA` | probable |
 | $A74F | `Bank02_DisplayObject_BlitC` | `DisplayObjectOp_BlitC` | `DisplayObjectOp_BlitC` | probable |
 | $A796 | `Bank02_DisplayObject_BlitD` | `DisplayObjectOp_BlitD` | `DisplayObjectOp_BlitD` | probable |
@@ -1345,7 +1345,7 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 | $B133 | `FUN_00b133` | `sub_02B133` | `sub_02B133` | open |
 | $BBB2 | `FUN_00bbb2` | `sub_02BBB2` | `sub_02BBB2` | open |
 | $BBF6 | `FUN_00bbf6` | `sub_02BBF6` | `sub_02BBF6` | open |
-| $BCC0 | `Bank02_IrqFrameHandler` | same | `IrqFrameHandler` | read |
+| $BCC0 | `Bank02_IrqFrameHandler` | `IrqFrameHandler` | `IrqFrameHandler` | read |
 | $BCFE | `Bank02_Thunk_BCFE` | `WaitIrqFrame_Far` | `WaitIrqFrame_Far` | open |
 | $BED8 | `Bank02_EventRankReader` | `DisplayEngineInitRoll` | `DisplayEngineInitRoll` | read |
 | $C390 | `FUN_00c390` | `FrameDisplayUpdate` | `FrameDisplayUpdate` | read |
@@ -1402,10 +1402,10 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 | $C5BF | `FUN_00c5bf` | `TwoPhasePaletteOpFirstPass_Far` | `TwoPhasePaletteOpFirstPass_Far` | kept |
 | $C5C4 | `FUN_00c5c4` | `TwoPhasePaletteOpBFirstPass_Far` | `TwoPhasePaletteOpBFirstPass_Far` | kept |
 | $C63B | `Bank02_Thunk_C63B` | `SquareRoot16_Far` | `SquareRoot16_Far` | read |
-| $C63F | `Bank02_IntegerSqrt16` | same | `SquareRoot16` | read |
+| $C63F | `Bank02_IntegerSqrt16` | `SquareRoot16` | `SquareRoot16` | read |
 | $C6A1 | `Bank02_Thunk_C6A1` | `BitMask16_Far` | `BitMask16_Far` | open |
 | $C6C3 | `Bank02_Thunk_C6C3` | `HighestBit16_Far` | `HighestBit16_Far` | read |
-| $C6C7 | `Bank02_HighBitIndex16` | same | `HighestBit16` | read |
+| $C6C7 | `Bank02_HighBitIndex16` | `HighestBit16` | `HighestBit16` | read |
 | $C785 | `Bank02_Thunk_C785` | `MemFill_Far` | `AddToNodeField_Far` | probable |
 | $C789 | `Bank02_Routine_C789` |  | `AddToNodeField` | probable |
 | $C7A6 | `Bank02_Thunk_C7A6` | `MemFindByte_Far` | `MemFindByte_Far` | open |
@@ -1523,7 +1523,7 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 | $8D63 | `Bank03_Routine_8D63` | `sub_038D63` | `RunEndingScene` | probable |
 | $8EA8 | `Bank03_Routine_8EA8` |  | `EndingFadeOut` | probable |
 | $8F3F | `Bank03_Routine_8F3F` |  | `EndingFadeIn` | probable |
-| $8F5E | `Bank03_Shared_8F5E` | same | `OpeningTintStep` | read |
+| $8F5E | `Bank03_Shared_8F5E` | `ColdataStepDown` | `ColdataStepDown` | read |
 | $8F94 | `Bank03_Routine_8F94` |  | `RunOpeningTint` | read |
 | $8FE4 | `Bank03_Routine_8FE4` |  | `InitOpeningScene` | probable |
 | $90FA | `Bank03_Routine_90FA` |  | `InitStaffRoll` | probable |

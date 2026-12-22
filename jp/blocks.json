@@ -3,7 +3,7 @@
         "engine_entry_jumps": {
             "scene": "engine",
             "parts": {
-                "Bank00_EntryJumps": { "start": 0, "end": 33, "type": "Code" },
+                "EntryJumps": { "start": 0, "end": 33, "type": "Code" },
                 "EventScriptRun_Bank00_Jump": { "start": 33, "end": 36, "type": "Code" },
                 "ClearOamShadow_FarJump": { "start": 36, "end": 45, "type": "Code" },
                 "LoadGame_FarJump": { "start": 45, "end": 48, "type": "Code" },
@@ -14,9 +14,9 @@
         "engine_boot": {
             "scene": "engine",
             "parts": {
-                "Bank00_BootInit_8100": { "start": 256, "end": 283, "type": "Code" },
+                "SoftReset": { "start": 256, "end": 283, "type": "Code" },
                 "Reset": { "start": 283, "end": 318, "type": "Code" },
-                "Bank00_Init_813E": { "start": 318, "end": 684, "type": "Code" }
+                "InitHardware": { "start": 318, "end": 684, "type": "Code" }
             }
         },
         "engine_joypad": {
@@ -28,7 +28,7 @@
         "engine_ppu_setup": {
             "scene": "engine",
             "parts": {
-                "Bank00_Init_831C": { "start": 796, "end": 1160, "type": "Code" }
+                "InitPpuRegisters": { "start": 796, "end": 1160, "type": "Code" }
             }
         },
         "engine_vblank_nmi": {
@@ -88,12 +88,12 @@
         "engine_far_jumps": {
             "scene": "engine",
             "parts": {
-                "Bank00_SecondJumps": { "start": 6144, "end": 6153, "type": "Code" },
+                "FarJumps": { "start": 6144, "end": 6153, "type": "Code" },
                 "GameStartContinue_Far": { "start": 6153, "end": 6156, "type": "Code" },
                 "RunTextStream_Far": { "start": 6156, "end": 6162, "type": "Code" },
                 "UploadFontUpper4bpp_Far": { "start": 6162, "end": 6171, "type": "Code" },
                 "EventScriptRun_Jump": { "start": 6171, "end": 6174, "type": "Code" },
-                "FarJumpStub_9415_Far": { "start": 6174, "end": 6183, "type": "Code" },
+                "NoOpFar_Far": { "start": 6174, "end": 6183, "type": "Code" },
                 "StatusIconsInit_Jump": { "start": 6183, "end": 6189, "type": "Code" },
                 "MapScreenSelectStart_Far": { "start": 6189, "end": 6195, "type": "Code" },
                 "GameStartContinue_Jump": { "start": 6195, "end": 6201, "type": "Code" },
@@ -125,7 +125,7 @@
                 "text_command_handlers": { "start": 8619, "end": 8739, "type": "&Code" },
                 "TextSys_Nop": { "start": 8739, "end": 8760, "type": "Code" },
                 "text_sys_handlers": { "start": 8760, "end": 9004, "type": "&Code" },
-                "TextSys_Bank03Scene1": { "start": 9004, "end": 9012, "type": "Code" }
+                "TextSys_Scene1": { "start": 9004, "end": 9012, "type": "Code" }
             }
         },
         "text_glyph_draw": {
@@ -302,7 +302,7 @@
         "field_main_loop": {
             "scene": "field",
             "parts": {
-                "Bank01_Entry_8000": { "start": 32768, "end": 32779, "type": "Code" },
+                "FieldFarJumps": { "start": 32768, "end": 32779, "type": "Code" },
                 "FieldReloadAfterEvent_Far": { "start": 32779, "end": 32790, "type": "Code" },
                 "FieldStart": { "start": 32790, "end": 32897, "type": "Code" },
                 "field_frame_modes": { "start": 32897, "end": 32903, "type": "&Code" },
@@ -526,14 +526,14 @@
             "scene": "display_objects",
             "parts": {
                 "DisplayStart1_Far": { "start": 65536, "end": 65548, "type": "Code" },
-                "Bank02_IrqWrapper": { "start": 65548, "end": 65560, "type": "Code" },
+                "IrqWrapper": { "start": 65548, "end": 65560, "type": "Code" },
                 "FreeDisplayObjectIrqOff_Far": { "start": 65560, "end": 65568, "type": "Code" },
                 "FormationStepRun_Far": { "start": 65568, "end": 65572, "type": "Code" },
                 "FormationStepRun_Far2": { "start": 65572, "end": 65584, "type": "Code" },
                 "DisplayQueueRunA_Far": { "start": 65584, "end": 65592, "type": "Code" },
                 "DisplayQueueRunA_Far2": { "start": 65592, "end": 65600, "type": "Code" },
                 "ActorSlotSelect_Far": { "start": 65600, "end": 65612, "type": "Code" },
-                "WaitIrqFrame_Far_804C": { "start": 65612, "end": 65632, "type": "Code" }
+                "WaitIrqFrame_Far3": { "start": 65612, "end": 65632, "type": "Code" }
             }
         },
         "display_object_runtime": {
@@ -567,7 +567,7 @@
         "display_object_colour": {
             "scene": "display_objects",
             "parts": {
-                "DisplayObjectOp_CallBank04_8004": { "start": 70674, "end": 70893, "type": "Code" },
+                "DisplayObjectSoundCommand": { "start": 70674, "end": 70893, "type": "Code" },
                 "data_0294ED": { "start": 70893, "end": 70914, "type": "Byte" },
                 "DisplayObjectOp_TimedSpawnLoop": { "start": 70914, "end": 71626, "type": "Code" }
             }
@@ -812,14 +812,14 @@
             "scene": "opening",
             "parts": {
                 "OpeningSceneASetup": { "start": 99781, "end": 101605, "type": "Code" },
-                "Bank03NoOp": { "start": 101605, "end": 101608, "type": "Code" },
+                "UnusedNoOp": { "start": 101605, "end": 101608, "type": "Code" },
                 "CgramHdmaReset": { "start": 101608, "end": 101639, "type": "Code" }
             }
         },
         "ending_scenes": {
             "scene": "ending",
             "parts": {
-                "Bank03Scene1Main": { "start": 101639, "end": 101725, "type": "Code" },
+                "Scene1Main": { "start": 101639, "end": 101725, "type": "Code" },
                 "data_038D5D": { "start": 101725, "end": 101731, "type": "Byte" },
                 "EndingMain": { "start": 101731, "end": 104909, "type": "Code" }
             }
@@ -995,7 +995,7 @@
             "parts": {
                 "TransferToVram": { "start": 323284, "end": 323365, "type": "Code" },
                 "data_09EF25": { "start": 323365, "end": 323394, "type": "Byte" },
-                "Bank09FrameExit4": { "start": 323394, "end": 323406, "type": "Code" }
+                "TransferToVram_Exit": { "start": 323394, "end": 323406, "type": "Code" }
             }
         },
         "tile_objects": {
