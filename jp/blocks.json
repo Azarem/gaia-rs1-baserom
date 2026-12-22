@@ -386,7 +386,7 @@
                 "data_03A200": { "start": 107008, "end": 110592, "type": "Word" },
                 "data_03B000": { "start": 110592, "end": 110624, "type": "Byte" },
                 "data_03B020": { "start": 110624, "end": 110867, "type": "Byte" },
-                "data_03B113": { "start": 110867, "end": 110991, "type": "Byte" },
+                "bank03_scene1_color_script": { "start": 110867, "end": 110991, "type": "Byte" },
                 "scene_object_data": { "start": 110991, "end": 112009, "type": "Byte" },
                 "data_03B589": { "start": 112009, "end": 112029, "type": "Byte" },
                 "data_03B59D": { "start": 112029, "end": 112077, "type": "Byte" },
@@ -3725,7 +3725,7 @@
         "title_f0c0_block": {
             "scene": "title_screen",
             "parts": {
-                "title_data_f0c0": { "start": 127168, "end": 129216, "type": "Byte" }
+                "ending_text_data": { "start": 127168, "end": 129216, "type": "Byte" }
             }
         },
         "title_fde0_block": {
