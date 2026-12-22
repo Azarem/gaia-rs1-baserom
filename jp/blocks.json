@@ -130,7 +130,7 @@
         "field_map": {
             "scene": "field",
             "parts": {
-                "code_00A8FC": { "start": 43260, "end": 45148, "type": "Code" },
+                "FieldVramQueueStep": { "start": 43260, "end": 45148, "type": "Code" },
                 "sub_01B05C": { "start": 45148, "end": 45175, "type": "Code" },
                 "code_00B077": { "start": 45175, "end": 45433, "type": "Code" },
                 "sub_01B179": { "start": 45433, "end": 45551, "type": "Code" },
