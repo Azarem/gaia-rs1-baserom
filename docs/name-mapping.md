@@ -1,6 +1,6 @@
 # Name mapping: rs1-baserom to this repository
 
-This page maps every name of the original research repository (rs1-baserom) to its current name here and to a proposed new name. It belongs to [the mapping audit plan](mapping-audit-plan.md). **Applied so far (2026-12-22):** phase 4 started: the handlers of the text, field and path command tables, the bank $02 runtime routines, and the first part of the display engine (palettes, BG2 scroll, map buffer, sprite buffers and the `_Far` stubs), then the sprite frame, canvas and object routines (`r4-sprites.json`), then the window, map buffer and palette fade routines (`r4-windows.json`), then the engine start sequences and display script runners (`r4-engine-start.json`), then the formation grid (`r4-formation.json`), see the specs `plans/mapping/specs/r4-*.json`. Before that: the text commands and sub-commands (sections 1, 2 and 4), the text labels (`text_000` to `text_3FE`, the number of the stream), and the false labels `binary_`, `FUN_` and `BankNN_Thunk_` (section 10, column "Label now"). Everything else is still a proposal.
+This page maps every name of the original research repository (rs1-baserom) to its current name here and to a proposed new name. It belongs to [the mapping audit plan](mapping-audit-plan.md). **Applied so far (2026-12-22):** phase 4 started: the handlers of the text, field and path command tables, the bank $02 runtime routines, and the first part of the display engine (palettes, BG2 scroll, map buffer, sprite buffers and the `_Far` stubs), then the sprite frame, canvas and object routines (`r4-sprites.json`), then the window, map buffer and palette fade routines (`r4-windows.json`), then the engine start sequences and display script runners (`r4-engine-start.json`), then the formation grid (`r4-formation.json`), then the actor slots (`r4-actors.json`), see the specs `plans/mapping/specs/r4-*.json`. Before that: the text commands and sub-commands (sections 1, 2 and 4), the text labels (`text_000` to `text_3FE`, the number of the stream), and the false labels `binary_`, `FUN_` and `BankNN_Thunk_` (section 10, column "Label now"). Everything else is still a proposal.
 
 How sure a proposed name is:
 
@@ -680,7 +680,7 @@ Variables that the code uses all the time and that have no name yet:
 
 **Correction (phase 4):** the routines the original called "tile row" (`TileRowShiftBuffer`, `TileRowSaveBackup`, `TileRowRestoreBackup` and the A/B variants) work on 32-byte palettes in the palette shadow at $7F:81F4, and `AllocDisplaySlot`, `MarkSlotUsed` and `QueueSlotUpload` allocate, free and upload those palettes. `MarkSlotUsed` frees a palette, the opposite of its name. They are now `Palette*`.
 
-1144 rows: all named routines of the original, the text command handlers, and the unnamed routines that now have evidence. 457 read, 169 derived, 152 probable, 330 kept, 36 open.
+1144 rows: all named routines of the original, the text command handlers, and the unnamed routines that now have evidence. 462 read, 169 derived, 151 probable, 330 kept, 32 open.
 
 Two rules make most of the bank $02 and $09 names. A stub that only calls another routine takes the name of its target plus `_Entry` (bank $09) or `_Far` (other banks). The prefix `FUN_00` in the original is wrong: the code is not in bank $00.
 
@@ -1152,9 +1152,9 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 | $8020 | `Bank02_Thunk_8020` | `sub_02C27D_Far` | `sub_02C27D_Far` | open |
 | $8030 | `Bank02_Thunk_8030` | `sub_0288C4_Far` | `sub_0288C4_Far` | open |
 | $8034 | `Bank02_Thunk_8034` | `sub_02891B_Far` | `sub_02891B_Far` | open |
-| $8040 | `Bank02_Thunk_8040` | `sub_02AB07_Far` | `sub_02AB07_Far` | open |
+| $8040 | `Bank02_Thunk_8040` | `ActorSlotSelect_Far` | `ActorSlotSelect_Far` | read |
 | $8044 | `Bank02_Thunk_8044` | `sub_02C2B3_Far` | `sub_02C2B3_Far` | open |
-| $8048 | `Bank02_Thunk_8048` | `sub_02AC5E_Far` | `sub_02AC5E_Far` | open |
+| $8048 | `Bank02_Thunk_8048` | `ActorSlotDeselect_Far` | `ActorSlotDeselect_Far` | read |
 | $8182 | `Bank02_Thunk_8182` | `HeapAlloc_Far` | `AdvanceScriptPointer_Far` | probable |
 | $8186 | `Bank02_Routine_8186` |  | `AdvanceScriptPointer` | probable |
 | $81AE | `Bank02_Thunk_81AE` | `HeapFree_Far` | `HeapFree_Far` | open |
@@ -1340,14 +1340,14 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 | $AAF8 | `Bank02_FarCall_D1D5` | `ProcessTransferQueue_Far` | `ProcessTransferQueue_Far` | read |
 | $AAFD | `Bank02_FarCall_D351` | `ReleaseTransferEntries_Far` | `ReleaseTransferEntries_Far` | read |
 | $AB02 | `FUN_00ab02` | `WaitCounterDelta_Far` | `WaitCounterDelta_Far` | kept |
-| $AF20 | `FUN_00af20` | `sub_02AF20` | `sub_02AF20` | open |
-| $B0DA | `FUN_00b0da` | `sub_02B0DA` | `sub_02B0DA` | open |
+| $AF20 | `FUN_00af20` | `ActorSlotsClear` | `ActorSlotsClear` | read |
+| $B0DA | `FUN_00b0da` | `ActorSlotIndex` | `ActorSlotIndex` | read |
 | $B133 | `FUN_00b133` | `sub_02B133` | `sub_02B133` | open |
 | $BBB2 | `FUN_00bbb2` | `sub_02BBB2` | `sub_02BBB2` | open |
 | $BBF6 | `FUN_00bbf6` | `sub_02BBF6` | `sub_02BBF6` | open |
 | $BCC0 | `Bank02_IrqFrameHandler` | same | `IrqFrameHandler` | read |
 | $BCFE | `Bank02_Thunk_BCFE` | `WaitIrqFrame_Far` | `WaitIrqFrame_Far` | open |
-| $BED8 | `Bank02_EventRankReader` | same | `RunBattleByRank` | probable |
+| $BED8 | `Bank02_EventRankReader` | `DisplayEngineInitRoll` | `DisplayEngineInitRoll` | read |
 | $C390 | `FUN_00c390` | `FrameDisplayUpdate` | `FrameDisplayUpdate` | read |
 | $C3B7 | `Bank02_FarCall_D40A` | `InitSpriteWindowPool_Far` | `InitSpriteWindowPool_Far` | read |
 | $C3C1 | `FUN_00c3c1` | `SpriteWindowOpen_Far` | `SpriteWindowOpen_Far` | kept |
