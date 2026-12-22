@@ -522,61 +522,118 @@
                 "data_01FF00": { "start": 65280, "end": 65536, "type": "Byte" }
             }
         },
-        "bank02_entry": {
-            "scene": "engine",
+        "display_object_far_jumps": {
+            "scene": "display_objects",
             "parts": {
                 "DisplayStart1_Far": { "start": 65536, "end": 65548, "type": "Code" },
                 "Bank02_IrqWrapper": { "start": 65548, "end": 65560, "type": "Code" },
                 "FreeDisplayObjectIrqOff_Far": { "start": 65560, "end": 65568, "type": "Code" },
                 "FormationStepRun_Far": { "start": 65568, "end": 65572, "type": "Code" },
-                "FormationStepRun_Far2": { "start": 65572, "end": 65584, "type": "Code" }
+                "FormationStepRun_Far2": { "start": 65572, "end": 65584, "type": "Code" },
+                "DisplayQueueRunA_Far": { "start": 65584, "end": 65592, "type": "Code" },
+                "DisplayQueueRunA_Far2": { "start": 65592, "end": 65600, "type": "Code" },
+                "ActorSlotSelect_Far": { "start": 65600, "end": 65612, "type": "Code" },
+                "WaitIrqFrame_Far_804C": { "start": 65612, "end": 65632, "type": "Code" }
+            }
+        },
+        "display_object_runtime": {
+            "scene": "display_objects",
+            "parts": {
+                "HeapInit": { "start": 65632, "end": 66044, "type": "Code" },
+                "DisplayObjectArrayFree": { "start": 66044, "end": 66078, "type": "Code" },
+                "display_object_op_handlers": { "start": 66078, "end": 66590, "type": "&Code" },
+                "DisplayRecordAlloc": { "start": 66590, "end": 67932, "type": "Code" }
+            }
+        },
+        "display_object_stack": {
+            "scene": "display_objects",
+            "parts": {
+                "Bank02_DisplayObject_PushByte": { "start": 67932, "end": 68209, "type": "Code" },
+                "Bank02_DisplayObject_StoreNodeXYToDescriptor": { "start": 68209, "end": 68615, "type": "Code" }
+            }
+        },
+        "display_object_flow": {
+            "scene": "display_objects",
+            "parts": {
+                "Bank02_DisplayObject_CallSelector": { "start": 68615, "end": 69202, "type": "Code" }
             }
         },
         "display_object_spawn": {
             "scene": "display_objects",
             "parts": {
-                "DisplayQueueRunA_Far": { "start": 65584, "end": 65592, "type": "Code" },
-                "DisplayQueueRunA_Far2": { "start": 65592, "end": 65600, "type": "Code" },
-                "ActorSlotSelect_Far": { "start": 65600, "end": 65612, "type": "Code" },
-                "WaitIrqFrame_Far_804C": { "start": 65612, "end": 65632, "type": "Code" },
-                "HeapInit": { "start": 65632, "end": 66044, "type": "Code" },
-                "DisplayObjectArrayFree": { "start": 66044, "end": 66078, "type": "Code" },
-                "display_object_op_handlers": { "start": 66078, "end": 66590, "type": "&Code" },
-                "DisplayRecordAlloc": { "start": 66590, "end": 68209, "type": "Code" }
+                "Bank02_DisplayObject_ScaledBusyCounter": { "start": 69202, "end": 70674, "type": "Code" }
             }
         },
-        "display_object_ops": {
+        "display_object_colour": {
             "scene": "display_objects",
             "parts": {
-                "Bank02_DisplayObject_StoreNodeXYToDescriptor": { "start": 68209, "end": 70893, "type": "Code" },
+                "Bank02_DisplayObject_CallBank04_8004": { "start": 70674, "end": 70893, "type": "Code" },
                 "data_0294ED": { "start": 70893, "end": 70914, "type": "Byte" },
-                "Bank02_DisplayObject_TimedSpawnLoop": { "start": 70914, "end": 72807, "type": "Code" },
-                "data_029C67": { "start": 72807, "end": 72907, "type": "Byte" },
-                "Bank02_DisplayObject_CallSubScript9C7D": { "start": 72907, "end": 74406, "type": "Code" }
+                "Bank02_DisplayObject_TimedSpawnLoop": { "start": 70914, "end": 71626, "type": "Code" }
             }
         },
-        "display_object_actor_ops": {
+        "display_object_motion": {
             "scene": "display_objects",
             "parts": {
-                "Bank02_DisplayObject_ActorAnimA": { "start": 74406, "end": 76457, "type": "Code" },
+                "Bank02_DisplayObject_SetFrame": { "start": 71626, "end": 72504, "type": "Code" }
+            }
+        },
+        "display_object_windows": {
+            "scene": "display_objects",
+            "parts": {
+                "Bank02_DisplayObject_ToggleClass2Flag": { "start": 72504, "end": 72807, "type": "Code" },
+                "data_029C67": { "start": 72807, "end": 72907, "type": "Byte" },
+                "Bank02_DisplayObject_CallSubScript9C7D": { "start": 72907, "end": 73124, "type": "Code" }
+            }
+        },
+        "display_object_actors": {
+            "scene": "display_objects",
+            "parts": {
+                "Bank02_DisplayObject_ActorDraw": { "start": 73124, "end": 74406, "type": "Code" },
+                "Bank02_DisplayObject_ActorAnimA": { "start": 74406, "end": 74585, "type": "Code" }
+            }
+        },
+        "display_object_scroll": {
+            "scene": "display_objects",
+            "parts": {
+                "Bank02_DisplayObject_BG1ScrollYAdd": { "start": 74585, "end": 75173, "type": "Code" }
+            }
+        },
+        "display_object_descriptors": {
+            "scene": "display_objects",
+            "parts": {
+                "Bank02_DisplayObject_VramTilemapUpload": { "start": 75173, "end": 76284, "type": "Code" }
+            }
+        },
+        "display_object_far_calls": {
+            "scene": "display_objects",
+            "parts": {
+                "Bank02_DisplayObject_CommitDisplayShadows": { "start": 76284, "end": 76457, "type": "Code" },
                 "FreeTilemapBuffer_Far": { "start": 76457, "end": 76462, "type": "Code" },
                 "ResolveTilemapAddress_Far": { "start": 76462, "end": 76516, "type": "Code" },
                 "FreeTransferQueueBuffers_Far": { "start": 76516, "end": 76521, "type": "Code" },
                 "AllocTransferEntry_Far": { "start": 76521, "end": 76526, "type": "Code" },
                 "Bank09_ClearTransferEntryField0F_Far": { "start": 76526, "end": 76531, "type": "Code" },
-                "CommitTransferEntry_Far": { "start": 76531, "end": 76633, "type": "Code" },
-                "data_02AB59": { "start": 76633, "end": 76721, "type": "Byte" },
-                "ActorSlotsIdleStep": { "start": 76721, "end": 76963, "type": "Code" }
+                "CommitTransferEntry_Far": { "start": 76531, "end": 76551, "type": "Code" }
             }
         },
-        "display_object_engine": {
+        "actor_slots": {
             "scene": "display_objects",
             "parts": {
+                "ActorSlotSelect": { "start": 76551, "end": 76633, "type": "Code" },
+                "data_02AB59": { "start": 76633, "end": 76721, "type": "Byte" },
+                "ActorSlotsIdleStep": { "start": 76721, "end": 76963, "type": "Code" },
                 "ActorGridCell": { "start": 76963, "end": 77731, "type": "Code" },
                 "actor_advance_scripts": { "start": 77731, "end": 77771, "type": "Word" },
                 "ActorsPlayAdvance": { "start": 77771, "end": 78093, "type": "Code" },
                 "actor_row_scripts": { "start": 78093, "end": 78131, "type": "Word" },
-                "ActorRowScriptStart": { "start": 78131, "end": 78627, "type": "Code" },
+                "ActorRowScriptStart": { "start": 78131, "end": 78587, "type": "Code" }
+            }
+        },
+        "formation_grid": {
+            "scene": "display_objects",
+            "parts": {
+                "FormationGridAlloc": { "start": 78587, "end": 78627, "type": "Code" },
                 "FormationGridFree": { "start": 78627, "end": 78656, "type": "Code" },
                 "FormationCellRead": { "start": 78656, "end": 79669, "type": "Code" },
                 "formation_column_x": { "start": 79669, "end": 79685, "type": "Byte" },
@@ -584,7 +641,13 @@
                 "formation_advance_scripts": { "start": 80200, "end": 80377, "type": "Byte" },
                 "FormationAfterLosses": { "start": 80377, "end": 80541, "type": "Code" },
                 "formation_scripts": { "start": 80541, "end": 80634, "type": "Byte" },
-                "FormationStep": { "start": 80634, "end": 80852, "type": "Code" },
+                "FormationStep": { "start": 80634, "end": 80818, "type": "Code" }
+            }
+        },
+        "display_irq": {
+            "scene": "display_objects",
+            "parts": {
+                "WindowRowClearPriorityOf": { "start": 80818, "end": 80852, "type": "Code" },
                 "WindowRowClearTilesOf": { "start": 80852, "end": 80886, "type": "Code" },
                 "WindowScrollDownOf": { "start": 80886, "end": 80920, "type": "Code" },
                 "IrqEnable_Far": { "start": 80920, "end": 80924, "type": "Code" },
@@ -592,7 +655,13 @@
                 "IrqDisable_Far": { "start": 80973, "end": 80977, "type": "Code" },
                 "IrqDisable": { "start": 80977, "end": 81029, "type": "Code" },
                 "ClearIrqFrameCount_Far": { "start": 81029, "end": 81061, "type": "Code" },
-                "WaitFrame_Bank02": { "start": 81061, "end": 81325, "type": "Code" },
+                "WaitFrame_Bank02": { "start": 81061, "end": 81214, "type": "Code" }
+            }
+        },
+        "display_engine_start": {
+            "scene": "display_objects",
+            "parts": {
+                "DisplayStart1": { "start": 81214, "end": 81325, "type": "Code" },
                 "start_scripts_3": { "start": 81325, "end": 81624, "type": "Byte" },
                 "DisplayEngineInitRoll": { "start": 81624, "end": 81921, "type": "Code" },
                 "DisplayEngineStop": { "start": 81921, "end": 81956, "type": "Code" },
@@ -600,7 +669,12 @@
                 "RunStartScript1": { "start": 82022, "end": 82159, "type": "Code" },
                 "start_script_2": { "start": 82159, "end": 82240, "type": "Byte" },
                 "RunStartScript2": { "start": 82240, "end": 82759, "type": "Code" },
-                "FreeDisplayObjectIrqOff": { "start": 82759, "end": 82832, "type": "Code" },
+                "FreeDisplayObjectIrqOff": { "start": 82759, "end": 82832, "type": "Code" }
+            }
+        },
+        "display_bank09_calls": {
+            "scene": "display_objects",
+            "parts": {
                 "FrameDisplayUpdate": { "start": 82832, "end": 82876, "type": "Code" },
                 "FreeSpriteWindowBuffers_Far": { "start": 82876, "end": 82881, "type": "Code" },
                 "SpriteWindowOpen_Far": { "start": 82881, "end": 82956, "type": "Code" },
@@ -618,7 +692,12 @@
                 "FreeDisplayObject_Far": { "start": 83291, "end": 83366, "type": "Code" },
                 "AddSignedPositionPair_Far": { "start": 83366, "end": 83386, "type": "Code" },
                 "AnimationTick_Far": { "start": 83386, "end": 83401, "type": "Code" },
-                "BitReverse16_Far": { "start": 83401, "end": 83405, "type": "Code" },
+                "BitReverse16_Far": { "start": 83401, "end": 83405, "type": "Code" }
+            }
+        },
+        "runtime_library": {
+            "scene": "engine",
+            "parts": {
                 "BitReverse16": { "start": 83405, "end": 83444, "type": "Code" },
                 "BitRangeMask_Far": { "start": 83444, "end": 83448, "type": "Code" },
                 "BitRangeMask": { "start": 83448, "end": 83685, "type": "Code" },
@@ -634,37 +713,89 @@
                 "MemCopyFar_Done": { "start": 84314, "end": 84364, "type": "Code" },
                 "random_table": { "start": 84364, "end": 84876, "type": "Byte" },
                 "RandomBelow_Far": { "start": 84876, "end": 84958, "type": "Code" },
-                "data_02CBDE": { "start": 84958, "end": 84994, "type": "Byte" },
+                "data_02CBDE": { "start": 84958, "end": 84994, "type": "Byte" }
+            }
+        },
+        "window_tiles": {
+            "scene": "display_objects",
+            "parts": {
                 "MapLayerInit": { "start": 84994, "end": 85177, "type": "Code" },
                 "MapLayerFree": { "start": 85177, "end": 85212, "type": "Code" },
                 "BitReverse8_Alt": { "start": 85212, "end": 87481, "type": "Code" },
-                "CountMaskTiles": { "start": 87481, "end": 87632, "type": "Code" },
-                "PaletteLoadBank15": { "start": 87632, "end": 88336, "type": "Code" },
-                "palette_fade_steps": { "start": 88336, "end": 88792, "type": "Byte" },
-                "PaletteColorAdjust": { "start": 88792, "end": 91963, "type": "Code" },
-                "WindowRowClearTiles": { "start": 91963, "end": 92048, "type": "Code" },
-                "WindowScrollDown": { "start": 92048, "end": 92444, "type": "Code" }
+                "CountMaskTiles": { "start": 87481, "end": 87632, "type": "Code" }
             }
         },
-        "display_object_sprites": {
+        "window_objects": {
             "scene": "display_objects",
             "parts": {
-                "SpriteBuffersFree": { "start": 92444, "end": 93763, "type": "Code" },
-                "SpriteChainLayoutPieces": { "start": 93763, "end": 93901, "type": "Code" },
-                "SpriteChainPlace": { "start": 93901, "end": 95061, "type": "Code" },
-                "sine_table": { "start": 95061, "end": 95129, "type": "Byte" },
-                "TrigMultiply": { "start": 95129, "end": 95370, "type": "Code" },
-                "ObjectSpriteFree": { "start": 95370, "end": 96106, "type": "Code" }
+                "PaletteLoadBank15": { "start": 87632, "end": 88336, "type": "Code" },
+                "palette_fade_steps": { "start": 88336, "end": 88792, "type": "Byte" },
+                "PaletteColorAdjust": { "start": 88792, "end": 89657, "type": "Code" }
             }
         },
-        "bank02_tail": {
-            "scene": "engine",
+        "map_buffer": {
+            "scene": "display_objects",
             "parts": {
+                "MapBufferCellAddr": { "start": 89657, "end": 91162, "type": "Code" }
+            }
+        },
+        "bg2_scroll": {
+            "scene": "display_objects",
+            "parts": {
+                "Bg2ScrollSync": { "start": 91162, "end": 91611, "type": "Code" }
+            }
+        },
+        "palette_presets": {
+            "scene": "display_objects",
+            "parts": {
+                "Palette820C_LoadPreset": { "start": 91611, "end": 91839, "type": "Code" }
+            }
+        },
+        "tilemap_rows": {
+            "scene": "display_objects",
+            "parts": {
+                "TilemapCellAddr": { "start": 91839, "end": 91963, "type": "Code" },
+                "WindowRowClearTiles": { "start": 91963, "end": 92048, "type": "Code" },
+                "WindowScrollDown": { "start": 92048, "end": 92309, "type": "Code" }
+            }
+        },
+        "sprite_canvas": {
+            "scene": "display_objects",
+            "parts": {
+                "SpriteBuffersInit": { "start": 92309, "end": 92444, "type": "Code" },
+                "SpriteBuffersFree": { "start": 92444, "end": 93763, "type": "Code" },
+                "SpriteChainLayoutPieces": { "start": 93763, "end": 93901, "type": "Code" },
+                "SpriteChainPlace": { "start": 93901, "end": 94615, "type": "Code" }
+            }
+        },
+        "sprite_descriptors": {
+            "scene": "display_objects",
+            "parts": {
+                "DisplayNop": { "start": 94615, "end": 95061, "type": "Code" },
+                "sine_table": { "start": 95061, "end": 95129, "type": "Byte" }
+            }
+        },
+        "object_movement": {
+            "scene": "display_objects",
+            "parts": {
+                "TrigMultiply": { "start": 95129, "end": 95370, "type": "Code" },
+                "ObjectSpriteFree": { "start": 95370, "end": 96106, "type": "Code" },
                 "ObjectSetXAddY": { "start": 96106, "end": 97440, "type": "Code" },
                 "object_move_handlers": { "start": 97440, "end": 97568, "type": "&Code" },
-                "ObjectMoveStep": { "start": 97568, "end": 98026, "type": "Code" },
+                "ObjectMoveStep": { "start": 97568, "end": 98026, "type": "Code" }
+            }
+        },
+        "object_palettes": {
+            "scene": "display_objects",
+            "parts": {
                 "ObjectPaletteUpload": { "start": 98026, "end": 98062, "type": "Code" },
-                "ObjectPaletteRotate": { "start": 98062, "end": 98220, "type": "Code" },
+                "ObjectPaletteRotate": { "start": 98062, "end": 98180, "type": "Code" }
+            }
+        },
+        "display_far_entries": {
+            "scene": "display_objects",
+            "parts": {
+                "InitTileBuffer_Far": { "start": 98180, "end": 98220, "type": "Code" },
                 "ReadNodeWord6C_Far": { "start": 98220, "end": 98225, "type": "Code" },
                 "GetObjectBounds_Far": { "start": 98225, "end": 98255, "type": "Code" },
                 "data_02FFCF": { "start": 98255, "end": 98304, "type": "Byte" }
