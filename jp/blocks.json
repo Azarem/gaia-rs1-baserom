@@ -132,10 +132,10 @@
             "parts": {
                 "FieldVramQueueStep": { "start": 43260, "end": 45148, "type": "Code" },
                 "sub_01B05C": { "start": 45148, "end": 45175, "type": "Code" },
-                "code_00B077": { "start": 45175, "end": 45433, "type": "Code" },
-                "sub_01B179": { "start": 45433, "end": 45551, "type": "Code" },
+                "TileSheetOffset": { "start": 45175, "end": 45433, "type": "Code" },
+                "MapTileQueue1Pair": { "start": 45433, "end": 45551, "type": "Code" },
                 "MapTileQueue2": { "start": 45551, "end": 45709, "type": "Code" },
-                "sub_01B28D": { "start": 45709, "end": 45827, "type": "Code" },
+                "MapTileQueue3Pair": { "start": 45709, "end": 45827, "type": "Code" },
                 "MapTileQueue3": { "start": 45827, "end": 46243, "type": "Code" },
                 "FieldLayerRowRedraw": { "start": 46243, "end": 46345, "type": "Code" },
                 "FieldScrollFromLeader": { "start": 46345, "end": 46427, "type": "Code" },
