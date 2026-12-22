@@ -29,7 +29,7 @@
                 "code_00181B": { "start": 6171, "end": 6174, "type": "Code" },
                 "FarJumpStub_9415_Far": { "start": 6174, "end": 6183, "type": "Code" },
                 "code_001827": { "start": 6183, "end": 6189, "type": "Code" },
-                "sub_0093E9_Far": { "start": 6189, "end": 6195, "type": "Code" },
+                "MapScreenSelectStart_Far": { "start": 6189, "end": 6195, "type": "Code" },
                 "code_001833": { "start": 6195, "end": 6201, "type": "Code" },
                 "CloseAllWindows_Far_9839": { "start": 6201, "end": 6204, "type": "Code" },
                 "code_00183C": { "start": 6204, "end": 7754, "type": "Code" },
