@@ -29,7 +29,7 @@ Each block is one file, `extracted/system/<block>.asm` (assets are in `jp/files.
 | `bank03_slots_8000` | $03:8000-$03:9DF2 | 7667 | 11 (6 code) | 0 | bank $03 slot table at $8000 and its routines. |
 | `bank03_data_9df3` | $03:9DF3-$03:B7FF | 6669 | 1 | 0 | data read by BalloonWindowOpen and BalloonWindowShape. |
 | `bank03_slots_b800` | $03:B800-$03:FFFF | 18432 | 8 (4 code) | 0 | bank $03 slot table at $B800 and its routines. |
-| `audio_service` | $04:8000-$04:8601 | 1538 | 3 (2 code) | 7 | sound service and SPC700 upload (sub_048008). |
+| `audio_service` | $04:8000-$04:8601 | 1538 | 3 (2 code) | 7 | sound service and SPC700 upload (SoundDriverUpload). |
 | `audio_tables` | $04:C74F-$04:D2BF | 2929 | 4 | 7 |  |
 | `audio_bank04_end` | $04:FDDC-$04:FFFF | 548 | 1 | 0 |  |
 | `audio_bank05` | $05:8000-$05:81BC | 445 | 1 | 0 |  |
