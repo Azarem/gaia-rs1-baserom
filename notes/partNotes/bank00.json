@@ -37,9 +37,14 @@
     "Nmi_VramDma_Service": "Discussed in rs1-baserom RUNBOOK.md \"5.28.1 Live emulator verification plan for a save-edited template body\"; rs1-baserom RUNBOOK.md \"5.19 The party-record state gate and the battle-status HUD\"; rs1-baserom RUNBOOK.md \"5.21 Weapon-slot persistence and the global byte block\"; rs1-baserom RUNBOOK.md \"5.13 The save block: what the MVN spans cover\".",
     "NpcPath_Random": "Discussed in rs1-baserom RUNBOOK.md \"5.24.9 The command pool, decoded\".",
     "NpcPath_RunAll": "Discussed in rs1-baserom RUNBOOK.md \"5.24.9 The command pool, decoded\".",
+    "PadTakeTriggerLow": "Returns the low byte of the pressed-with-repeat buttons at $1202 and clears it. PadTakeTriggerHigh does the same for the high byte at $1203.",
+    "RandomRange": "Returns a random number from $1207 to $1208 (D = $1200). The seed at $1210 becomes seed*3 + step, and the step at $1211 counts 0 to 14.",
+    "ReadJoypads": "Waits for the auto-read to finish, then stores JOY1 at $1200 and JOY2 at $1213 (D = $1200).",
     "RunFieldCommand_Far": "`BRL` thunk, `$BEAC` (rs1-baserom RUNBOOK.md, Script CALL targets)",
     "sub_009300": "Discussed in rs1-baserom RUNBOOK.md \"Bank 1 entry points\"; rs1-baserom RUNBOOK.md \"Banks 2, 3 and 18\"; rs1-baserom RUNBOOK.md \"5.24.9 The command pool, decoded\"; rs1-baserom RUNBOOK.md \"5.23 The $7E:109D-$10A8 region and area bitfields\".",
     "TextSys_Bank03Scene1": "Discussed in rs1-baserom RUNBOOK.md \"5.34 Bank $1D event/battle data and the dialogue pool\"; rs1-baserom RUNBOOK.md \"5.16 The equipment-change gates at +$0B\"; rs1-baserom RUNBOOK.md \"5.29 Save-screen area-name table and selector\"; rs1-baserom RUNBOOK.md \"5.26 Global-block audit and the field-map word\".",
     "TextSys_BattleMenu": "Discussed in rs1-baserom RUNBOOK.md \"The party record layout\"; rs1-baserom RUNBOOK.md \"5.34 Bank $1D event/battle data and the dialogue pool\"; rs1-baserom RUNBOOK.md \"5.19 The party-record state gate and the battle-status HUD\"; rs1-baserom RUNBOOK.md \"Bank 1 entry points\".",
-    "TextSys_ResetRoster": "Discussed in rs1-baserom RUNBOOK.md \"5.23 The $7E:109D-$10A8 region and area bitfields\"; rs1-baserom RUNBOOK.md \"5.34 Bank $1D event/battle data and the dialogue pool\"; rs1-baserom RUNBOOK.md \"5.36 JP range map: the 24 outer banks\"; rs1-baserom RUNBOOK.md \"Banks 2, 3 and 18\"."
+    "TextSys_ResetRoster": "Discussed in rs1-baserom RUNBOOK.md \"5.23 The $7E:109D-$10A8 region and area bitfields\"; rs1-baserom RUNBOOK.md \"5.34 Bank $1D event/battle data and the dialogue pool\"; rs1-baserom RUNBOOK.md \"5.36 JP range map: the 24 outer banks\"; rs1-baserom RUNBOOK.md \"Banks 2, 3 and 18\".",
+    "WaitForButton": "Clears the pressed buttons, then calls WaitFrame until a button is pressed: any of the high byte, or A, X, L or R in the low byte. Stores bit 7 of the high byte (B) at $16BE.",
+    "WaitFrame": "Runs the per-frame services with D = $1200 (screen, sprites, the display engine's ActorSlotsFrame), then waits until the NMI clears $1206."
 }

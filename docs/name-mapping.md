@@ -1,6 +1,6 @@
 # Name mapping: rs1-baserom to this repository
 
-This page maps every name of the original research repository (rs1-baserom) to its current name here and to a proposed new name. It belongs to [the mapping audit plan](mapping-audit-plan.md). **Applied so far (2026-12-22):** phase 4 started: the handlers of the text, field and path command tables, the bank $02 runtime routines, and the first part of the display engine (palettes, BG2 scroll, map buffer, sprite buffers and the `_Far` stubs), then the sprite frame, canvas and object routines (`r4-sprites.json`), then the window, map buffer and palette fade routines (`r4-windows.json`), then the engine start sequences and display script runners (`r4-engine-start.json`), then the formation grid (`r4-formation.json`), then the actor slots (`r4-actors.json`), see the specs `plans/mapping/specs/r4-*.json`. Before that: the text commands and sub-commands (sections 1, 2 and 4), the text labels (`text_000` to `text_3FE`, the number of the stream), and the false labels `binary_`, `FUN_` and `BankNN_Thunk_` (section 10, column "Label now"). Everything else is still a proposal.
+This page maps every name of the original research repository (rs1-baserom) to its current name here and to a proposed new name. It belongs to [the mapping audit plan](mapping-audit-plan.md). **Applied so far (2026-12-22):** phase 4 started: the handlers of the text, field and path command tables, the bank $02 runtime routines, and the first part of the display engine (palettes, BG2 scroll, map buffer, sprite buffers and the `_Far` stubs), then the sprite frame, canvas and object routines (`r4-sprites.json`), then the window, map buffer and palette fade routines (`r4-windows.json`), then the engine start sequences and display script runners (`r4-engine-start.json`), then the formation grid (`r4-formation.json`), then the actor slots (`r4-actors.json`), then the bank $00 frame wait, joypad and random routines (`r4-bank00-core.json`), see the specs `plans/mapping/specs/r4-*.json`. Before that: the text commands and sub-commands (sections 1, 2 and 4), the text labels (`text_000` to `text_3FE`, the number of the stream), and the false labels `binary_`, `FUN_` and `BankNN_Thunk_` (section 10, column "Label now"). Everything else is still a proposal.
 
 How sure a proposed name is:
 
@@ -715,7 +715,7 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 | $88F3 | `Bank00_Routine_88F3` |  | `RunFrame` | read |
 | $8964 | `Bank00_Routine_8964` |  | `RunEventScriptFar` | read |
 | $897B | `Bank00_Thunk_897B` | `ClearOamShadow_Far` | `ClearOamShadow_Far` | read |
-| $897F | `Bank00_Thunk_897F` | `sub_00818A_Far` | `sub_00818A_Far` | open |
+| $897F | `Bank00_Thunk_897F` | `ClearWorkRam_Far` | `ClearWorkRam_Far` | read |
 | $8983 | `Bank00_Thunk_8983` | `sub_008413_Far` | `sub_008413_Far` | open |
 | $8987 | `Bank00_Thunk_8987` | `sub_008797_Far_8987` | `sub_008797_Far_008987` | open |
 | $898B | `Bank00_Thunk_898B` | `SaveSlotChecksum_Far` | `SaveSlotChecksum_Far` | read |
