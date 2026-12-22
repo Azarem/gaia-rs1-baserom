@@ -1,6 +1,6 @@
 {
     "bank02_entry": "Module (Phase 9, scripts/import/code-modules.mjs): bank $02 IRQ wrapper and entry thunks.",
-    "bank03_data_9df3": "Module (Phase 9, scripts/import/code-modules.mjs): data read by code_001AAA and code_001C52.",
+    "bank03_data_9df3": "Module (Phase 9, scripts/import/code-modules.mjs): data read by BalloonWindowOpen and BalloonWindowShape.",
     "bank03_slots_8000": "Module (Phase 9, scripts/import/code-modules.mjs): bank $03 slot table at $8000 and its routines.",
     "bank03_slots_b800": "Module (Phase 9, scripts/import/code-modules.mjs): bank $03 slot table at $B800 and its routines.",
     "display_object_actor_ops": "Module (Phase 9, scripts/import/code-modules.mjs): display-object opcode handlers: actor animation, BG1 scroll.",
