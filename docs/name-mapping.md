@@ -1,6 +1,6 @@
 # Name mapping: rs1-baserom to this repository
 
-This page maps every name of the original research repository (rs1-baserom) to its current name here and to a proposed new name. It belongs to [the mapping audit plan](mapping-audit-plan.md). **Applied so far (2026-12-22):** phase 4 started: the handlers of the text, field and path command tables, the bank $02 runtime routines, and the first part of the display engine (palettes, BG2 scroll, map buffer, sprite buffers and the `_Far` stubs), see the specs `plans/mapping/specs/r4-*.json`. Before that: the text commands and sub-commands (sections 1, 2 and 4), the text labels (`text_000` to `text_3FE`, the number of the stream), and the false labels `binary_`, `FUN_` and `BankNN_Thunk_` (section 10, column "Label now"). Everything else is still a proposal.
+This page maps every name of the original research repository (rs1-baserom) to its current name here and to a proposed new name. It belongs to [the mapping audit plan](mapping-audit-plan.md). **Applied so far (2026-12-22):** phase 4 started: the handlers of the text, field and path command tables, the bank $02 runtime routines, and the first part of the display engine (palettes, BG2 scroll, map buffer, sprite buffers and the `_Far` stubs), then the sprite frame, canvas and object routines (`r4-sprites.json`), see the specs `plans/mapping/specs/r4-*.json`. Before that: the text commands and sub-commands (sections 1, 2 and 4), the text labels (`text_000` to `text_3FE`, the number of the stream), and the false labels `binary_`, `FUN_` and `BankNN_Thunk_` (section 10, column "Label now"). Everything else is still a proposal.
 
 How sure a proposed name is:
 
@@ -680,7 +680,7 @@ Variables that the code uses all the time and that have no name yet:
 
 **Correction (phase 4):** the routines the original called "tile row" (`TileRowShiftBuffer`, `TileRowSaveBackup`, `TileRowRestoreBackup` and the A/B variants) work on 32-byte palettes in the palette shadow at $7F:81F4, and `AllocDisplaySlot`, `MarkSlotUsed` and `QueueSlotUpload` allocate, free and upload those palettes. `MarkSlotUsed` frees a palette, the opposite of its name. They are now `Palette*`.
 
-1144 rows: all named routines of the original, the text command handlers, and the unnamed routines that now have evidence. 422 read, 169 derived, 153 probable, 330 kept, 70 open.
+1144 rows: all named routines of the original, the text command handlers, and the unnamed routines that now have evidence. 445 read, 169 derived, 152 probable, 330 kept, 48 open.
 
 Two rules make most of the bank $02 and $09 names. A stub that only calls another routine takes the name of its target plus `_Entry` (bank $09) or `_Far` (other banks). The prefix `FUN_00` in the original is wrong: the code is not in bank $00.
 
@@ -1448,35 +1448,35 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 | $E7FA | `FUN_00e7fa` | `WindowSetPriority` | `WindowSetPriority` | read |
 | $E85E | `FUN_00e85e` | `TilemapSetPriorityAll` | `TilemapSetPriorityAll` | read |
 | $E98F | `FUN_00e98f` | `SpriteChainAlloc` | `SpriteChainAlloc` | read |
-| $EA83 | `FUN_00ea83` | `sub_02EA83` | `sub_02EA83` | open |
-| $EAFD | `FUN_00eafd` | `sub_02EAFD` | `sub_02EAFD` | open |
-| $EB4A | `FUN_00eb4a` | `sub_02EB4A` | `sub_02EB4A` | open |
-| $EBB7 | `FUN_00ebb7` | `sub_02EBB7` | `sub_02EBB7` | open |
-| $EC18 | `FUN_00ec18` | `sub_02EC18` | `sub_02EC18` | open |
-| $ED19 | `FUN_00ed19` | `sub_02ED19` | `sub_02ED19` | open |
-| $EDB5 | `FUN_00edb5` | `sub_02EDB5` | `sub_02EDB5` | open |
-| $EECD | `FUN_00eecd` | `sub_02EECD` | `sub_02EECD` | open |
-| $EFB1 | `FUN_00efb1` | `sub_02EFB1` | `sub_02EFB1` | open |
+| $EA83 | `FUN_00ea83` | `SpriteCanvasCacheFind` | `SpriteCanvasCacheFind` | read |
+| $EAFD | `FUN_00eafd` | `SpriteFrameMeasure` | `SpriteFrameMeasure` | read |
+| $EB4A | `FUN_00eb4a` | `SpriteCanvasTileAddr` | `SpriteCanvasTileAddr` | read |
+| $EBB7 | `FUN_00ebb7` | `SpriteCanvasDrawPiece` | `SpriteCanvasDrawPiece` | read |
+| $EC18 | `FUN_00ec18` | `SpriteCanvasBuild` | `SpriteCanvasBuild` | read |
+| $ED19 | `FUN_00ed19` | `ObjectLoadFrame` | `ObjectLoadFrame` | read |
+| $EDB5 | `FUN_00edb5` | `SpriteChainLayoutGrid` | `SpriteChainLayoutGrid` | read |
+| $EECD | `FUN_00eecd` | `SpriteChainPlace` | `SpriteChainPlace` | read |
+| $EFB1 | `FUN_00efb1` | `SpriteChainCommit` | `SpriteChainCommit` | read |
 | $EFD7 | `FUN_00efd7` | `sub_02EFD7` | `sub_02EFD7` | open |
-| $F006 | `FUN_00f006` | `sub_02F006` | `sub_02F006` | open |
-| $F027 | `FUN_00f027` | `CopyTileFlipped` | `CopyTileFlipped` | read |
-| $F0D8 | `FUN_00f0d8` | `sub_02F0D8` | `CopyTileFlippedB` | probable |
+| $F006 | `FUN_00f006` | `BitReverse8` | `BitReverse8` | read |
+| $F027 | `FUN_00f027` | `CopyTile3bppFlip` | `CopyTile3bppFlip` | read |
+| $F0D8 | `FUN_00f0d8` | `CopyTile3bppFlipHigh` | `CopyTile3bppFlipHigh` | read |
 | $F1AE | `FUN_00f1ae` | `sub_02F1AE` | `sub_02F1AE` | open |
 | $F1E2 | `FUN_00f1e2` | `sub_02F1E2` | `sub_02F1E2` | open |
 | $F216 | `FUN_00f216` | `sub_02F216` | `sub_02F216` | open |
-| $F24B | `FUN_00f24b` | `sub_02F24B` | `sub_02F24B` | open |
-| $F2AE | `FUN_00f2ae` | `sub_02F2AE` | `sub_02F2AE` | open |
+| $F24B | `FUN_00f24b` | `SpritePaletteLoadPreset` | `SpritePaletteLoadPreset` | read |
+| $F2AE | `FUN_00f2ae` | `SignExtend8` | `SignExtend8` | read |
 | $F2C7 | `FUN_00f2c7` | `sub_02F2C7` | `sub_02F2C7` | open |
-| $F48A | `FUN_00f48a` | `sub_02F48A` | `sub_02F48A` | open |
-| $F4AF | `FUN_00f4af` | `sub_02F4AF` | `sub_02F4AF` | open |
-| $F4DA | `FUN_00f4da` | `sub_02F4DA` | `sub_02F4DA` | open |
-| $F510 | `FUN_00f510` | `sub_02F510` | `sub_02F510` | open |
-| $F53F | `FUN_00f53f` | `sub_02F53F` | `sub_02F53F` | open |
-| $F5A7 | `FUN_00f5a7` | `sub_02F5A7` | `sub_02F5A7` | open |
-| $F60E | `FUN_00f60e` | `sub_02F60E` | `sub_02F60E` | open |
-| $F665 | `FUN_00f665` | `sub_02F665` | `sub_02F665` | open |
-| $F6BB | `FUN_00f6bb` | `sub_02F6BB` | `sub_02F6BB` | open |
-| $F713 | `FUN_00f713` | `sub_02F713` | `sub_02F713` | open |
+| $F48A | `FUN_00f48a` | `ObjectSpriteFree` | `ObjectSpriteFree` | read |
+| $F4AF | `FUN_00f4af` | `ObjectSpriteRefresh` | `ObjectSpriteRefresh` | read |
+| $F4DA | `FUN_00f4da` | `ObjectSetFrameCore` | `ObjectSetFrameCore` | read |
+| $F510 | `FUN_00f510` | `ObjectSetFrame` | `ObjectSetFrame` | read |
+| $F53F | `FUN_00f53f` | `ObjectSetFrameMoveBy` | `ObjectSetFrameMoveBy` | read |
+| $F5A7 | `FUN_00f5a7` | `ObjectSetFrameMoveXSetY` | `ObjectSetFrameMoveXSetY` | read |
+| $F60E | `FUN_00f60e` | `ObjectSetFrameSetXMoveY` | `ObjectSetFrameSetXMoveY` | read |
+| $F665 | `FUN_00f665` | `ObjectSetFrameAt` | `ObjectSetFrameAt` | read |
+| $F6BB | `FUN_00f6bb` | `ObjectMoveBy` | `ObjectMoveBy` | read |
+| $F713 | `FUN_00f713` | `ObjectMoveXSetY` | `ObjectMoveXSetY` | read |
 | $FD20 | `FUN_00fd20` | `sub_02FD20` | `sub_02FD20` | open |
 | $FD75 | `FUN_00fd75` | `sub_02FD75` | `sub_02FD75` | open |
 | $FF0E | `FUN_00ff0e` | `sub_02FF0E` | `sub_02FF0E` | open |

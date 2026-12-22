@@ -326,9 +326,9 @@
                 "random_table": { "start": 84364, "end": 84876, "type": "Byte" },
                 "RandomBelow_Far": { "start": 84876, "end": 84958, "type": "Code" },
                 "data_02CBDE": { "start": 84958, "end": 84994, "type": "Byte" },
-                "code_014C02": { "start": 84994, "end": 85177, "type": "Code" },
-                "sub_02CCB9": { "start": 85177, "end": 85212, "type": "Code" },
-                "code_014CDC": { "start": 85212, "end": 87481, "type": "Code" },
+                "MapLayerInit": { "start": 84994, "end": 85177, "type": "Code" },
+                "MapLayerFree": { "start": 85177, "end": 85212, "type": "Code" },
+                "BitReverse8_Alt": { "start": 85212, "end": 87481, "type": "Code" },
                 "sub_02D5B9": { "start": 87481, "end": 87632, "type": "Code" },
                 "code_015650": { "start": 87632, "end": 88336, "type": "Code" },
                 "data_02D910": { "start": 88336, "end": 88792, "type": "Byte" },
@@ -341,11 +341,11 @@
             "scene": "display_objects",
             "parts": {
                 "SpriteBuffersFree": { "start": 92444, "end": 93763, "type": "Code" },
-                "sub_02EE43": { "start": 93763, "end": 93901, "type": "Code" },
-                "sub_02EECD": { "start": 93901, "end": 95061, "type": "Code" },
-                "data_02F355": { "start": 95061, "end": 95129, "type": "Byte" },
-                "code_017399": { "start": 95129, "end": 95370, "type": "Code" },
-                "sub_02F48A": { "start": 95370, "end": 96106, "type": "Code" }
+                "SpriteChainLayoutPieces": { "start": 93763, "end": 93901, "type": "Code" },
+                "SpriteChainPlace": { "start": 93901, "end": 95061, "type": "Code" },
+                "sine_table": { "start": 95061, "end": 95129, "type": "Byte" },
+                "TrigMultiply": { "start": 95129, "end": 95370, "type": "Code" },
+                "ObjectSpriteFree": { "start": 95370, "end": 96106, "type": "Code" }
             }
         },
         "bank02_tail": {

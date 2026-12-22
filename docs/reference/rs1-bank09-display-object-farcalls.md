@@ -27,8 +27,8 @@ Every bank-2 source is a 5-byte far-call stub: `22 lo hi 09 60` (`JSL $09:xxxx; 
 | `$02:C3DA` | `Bank02_DisplayObject_MoveRight` | `$09:D8E9` | `$09:D8ED-$09:D90F` (`Bank09_Class7MoveRight`) | Class-7 MoveRight: adds the masked argument to `X+$06`, then calls `$D733`/`$D7EC`. |
 | `$02:C3DF` | `Bank02_DisplayObject_MoveLeft` | `$09:D910` | `$09:D914-$09:D936` (`Bank09_Class7MoveLeft`) | Class-7 MoveLeft: subtracts the masked argument from `X+$04`, then calls `$D733`/`$D7EC`. |
 | `$02:C3E4` | `Bank02_DisplayObject_MoveDown` | `$09:D937` | `$09:D93B-$09:D95D` (`Bank09_Class7MoveDown`) | Class-7 MoveDown: adds the masked argument to `X+$04`, then calls `$D733`/`$D7EC`. |
-| `$02:C3FD` | `sub_02EECD` | `$09:DBED` | `$09:DBF1-$09:DC14` (`Bank09_SetSpriteAttr`) | Sets record `+$09` to `A` when it differs and sets the `$7F:81F2` dirty flag. |
-| `$02:C402` | `sub_02EFB1` | `$09:DBCF` | `$09:DBD3-$09:DBEC` (`Bank09_CommitSpriteRecord`) | Commits the sprite record at `X` to the `$7F:81F0` OAM shadow table through `$D9FD`. |
+| `$02:C3FD` | `SpriteChainPlace` | `$09:DBED` | `$09:DBF1-$09:DC14` (`Bank09_SetSpriteAttr`) | Sets record `+$09` to `A` when it differs and sets the `$7F:81F2` dirty flag. |
+| `$02:C402` | `SpriteChainCommit` | `$09:DBCF` | `$09:DBD3-$09:DBEC` (`Bank09_CommitSpriteRecord`) | Commits the sprite record at `X` to the `$7F:81F0` OAM shadow table through `$D9FD`. |
 | `$02:C411` | `SpriteChainAlloc` | `$09:DB2C` | `$09:DB30-$09:DB53` (`Bank09_AllocSpriteRecord`) | Allocates a 16-byte sprite record from the `$7F:81EE` pool with type `A` through `$DAC6` and marks `+$0A` active. |
 | `$02:C4FC` | `Bank02_DisplayObject_QueueAnimation`, `sub_02DB73`, `Palette820C_Restore`, `sub_02FF5B` | `$09:E046` | `$09:E04A-$09:E070` (`PaletteRestore`) | Existing tile-row helper: restores 32 bytes from handle+`$200`. |
 | `$02:C51F` | `Bank02_DisplayObject_Wait`, `Palette820C_UploadMono` | `$09:DF63` | `$09:DF67-$09:DFB4` (`PaletteUploadMono`) | Wait timing object: allocates a 4-byte record through `$D05A`, fills `+$05`, `+$02`, `+$0C`, `+$04`, `+$00`, then calls `$D0BC`. |
