@@ -367,7 +367,9 @@
                 "MapBuild": { "start": 39288, "end": 39431, "type": "Code" },
                 "MapOpControl": { "start": 39431, "end": 41103, "type": "Code" },
                 "MapBuildStateReset": { "start": 41103, "end": 41190, "type": "Code" },
-                "map_plot_mode2": { "start": 41190, "end": 41486, "type": "Byte" },
+                "MapPlotPattern": { "start": 41190, "end": 41265, "type": "Code" },
+                "map_pattern_column_bits": { "start": 41265, "end": 41273, "type": "Word" },
+                "map_pattern_row_nibbles": { "start": 41273, "end": 41486, "type": "Byte" },
                 "MapTileRead": { "start": 41486, "end": 41503, "type": "Code" },
                 "MapTileTest95": { "start": 41503, "end": 43036, "type": "Code" },
                 "MapFlagTilesApply": { "start": 43036, "end": 43161, "type": "Code" }
