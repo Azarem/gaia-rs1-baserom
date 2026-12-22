@@ -67,12 +67,12 @@
         "event_interpreter": {
             "scene": "events",
             "parts": {
-                "code_005D7C": { "start": 23932, "end": 24015, "type": "Code" },
+                "EventScriptRun": { "start": 23932, "end": 24015, "type": "Code" },
                 "data_00DDCF": { "start": 24015, "end": 24041, "type": "&Code" },
                 "EventOp_0B_MirrorLowToHigh": { "start": 24041, "end": 24600, "type": "Code" },
                 "data_00E018": { "start": 24600, "end": 24664, "type": "&Code" },
                 "EventExecute_Entry_31": { "start": 24664, "end": 24898, "type": "Code" },
-                "data_00E142": { "start": 24898, "end": 24924, "type": "&Code" },
+                "event_subop_handlers": { "start": 24898, "end": 24924, "type": "&Code" },
                 "code_00615C": { "start": 24924, "end": 26069, "type": "Code" }
             }
         },
