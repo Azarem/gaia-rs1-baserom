@@ -1,6 +1,6 @@
 # Mapping audit plan
 
-Written 2026-12-22 for Bryan. Status: **phases 0 to 3 are done (2026-12-22), phase 4 is under way.** Nothing is committed. The findings below describe the state before phase 1.
+Written 2026-12-22 for User. Status: **phases 0 to 3 are done (2026-12-22), phase 4 is under way.** Nothing is committed. The findings below describe the state before phase 1.
 
 Goal: someone who opens `extracted/` for the first time can tell what each file, routine, text command and variable does. After that, the documentation pass can describe the game instead of decoding names.
 
@@ -254,7 +254,7 @@ One kind of change per step. Each step keeps its spec in `plans/mapping/specs/`.
 1. `npm run extract:lt`, then `npm run rebuild`. SHA-1 must stay `6ab826e716869d4065307186a09925dde7cd488d`.
 2. `npm run names -- --check`, `npm run merge -- --check`, `npm run audit`.
 3. The boot picture.
-4. Bryan reviews. Since 2026-12-22 (from phase 4 part 28) Bryan asked Claude to make the local commits and go on until the plan is done, stopping for verification or sync.
+4. User reviews. Since 2026-12-22 (from phase 4 part 28) User asked Claude to make the local commits and go on until the plan is done, stopping for verification or sync.
 
 | Phase | Work | Done when |
 |---|---|---|
@@ -283,7 +283,7 @@ Every routine has a name that says what it does. What is still named by its addr
 - **Decoding** (phase 5): `map_plot_mode2` ($01:A0E6) was code decoded as bytes: done, it is now `MapPlotPattern` with the tables `map_pattern_column_bits` and `map_pattern_row_nibbles` (`r5-map-plot-decode.json`); the second table part still holds the code of `MapPlotRecord` and `MapPlotPatternRecord`, which the extraction prints as code; `SpellLinePrint` ($00:D854) was decoded with an 8-bit accumulator: done, `jp/overrides.json` offset 22612 has M = 0.
 - **Bytes typed `Byte` without a meaning**: the 74 parts of finding 07, unchanged.
 
-## Decisions for Bryan
+## Decisions for User
 
 1. **Two string features in gaia-core. Decided 2026-12-22: yes to both.** The names for sub-commands (`subNames`) already existed in the Brain Lord work. The counted operand (`Type[@N]` in the `types` of a command) was added.
 2. **`extracted/` in git. Decided 2026-12-22: removed until the mapping and the documentation are finished.** The files stay on disk.
