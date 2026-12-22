@@ -1,0 +1,5 @@
+{
+    "bank0c_graphics_8000": "Bank $0C lower half, $0C:8000-$0C:BFFF: 16 KB of tile-like 4bpp graphics data (entropy 6.16 bits/byte, 22.1% zero bytes); no direct reader found in indexed code. Role and owner open.\nrs1-baserom region `bank0c_graphics_8000` (graphics, partial): 0x060000..0x064000.",
+    "bank0c_tiles_c000": "Bank $0C upper half, $0C:C000-$0C:FFFF: 16 KB copied word by word to VRAM $4000 ($00:E6E8-$00:E6F4, CPX #$4000) behind the $15:C940 palette load; 4bpp tile data for the mode-1 BG sheet. Whole span pinned by the loader loop.\nrs1-baserom region `bank0c_tiles_c000` (graphics, mapped): 0x064000..0x068000.",
+    "bank0d_tile_blocks": "Bank $0D field tile-block data, addressed in 512-byte blocks at $0D:8000 + ((descriptor & $3F) << 9) by $01:D1A3/$01:D1EB; descriptor words come from $19:F800 and $19:FE00. Blocks are MVN-copied to $7F:AC00/$7F:A000; the bank holds 64 possible 512-byte blocks, none individually decoded, so whole bank partial.\nrs1-baserom region `bank0d_tile_blocks` (graphics, partial): 0x068000..0x070000."
+}

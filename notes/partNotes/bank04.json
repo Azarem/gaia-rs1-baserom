@@ -1,0 +1,4 @@
+{
+    "bank08_audio": "Bank $08 SPC700 audio data. $04:C8C0 entries 19-26 (8 triples) target CPU $08:83A5-$08:DC66; block boundaries and bank head/tail are unpinned, whole bank partial.\nrs1-baserom region `bank08_audio` (audio, partial): 0x040000..0x048000.",
+    "Bank09_Thunk_C000": "Bank $09 code span, $C000-$F57B (file 0x04C000-0x04F57B). 291 indexed routines cover 13,611 of 13,691 bytes (99.4%); bounds are static (no CDL coverage).\nrs1-baserom region `bank09_code` (code, partial): 0x4C000..0x04F57B."
+}

@@ -1,0 +1,4 @@
+{
+    "Bank02_IrqWrapper": "Bank $02 code span, $800C-$FFCF (file 0x01000C-0x017FCF). 490 indexed routines cover 27,412 of 32,707 bytes (83.8%); the gaps hold the far-call tables at $AA90 and $FF85 and unindexed data.\nrs1-baserom region `bank02_code` (code, partial): 0x01000C..0x017FCF.",
+    "Bank03_Slot_8000": "Bank $03 code span, $8000-$BC77. 88 indexed routines in 15 body runs cover 6,956 of 15,479 bytes (44.9%). No CDL coverage, so every boundary is static.\nrs1-baserom region `bank03_code` (code, partial): 0x18000..0x1BC77."
+}

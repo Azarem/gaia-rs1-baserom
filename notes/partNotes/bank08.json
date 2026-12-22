@@ -1,0 +1,4 @@
+{
+    "bank10_graphics": "Bank $10 full 32 KB tile-like graphics data ($10:8000-$10:FFFF). Range census shows entropy 5.6-5.9 bits/byte and 29-34% zero bytes; no direct $10: long-operand reference appears in the indexed code gates, and raw 24-bit-pointer scans produce only scattered hits. Owner and tile-sheet boundaries not identified.\nrs1-baserom region `bank10_graphics` (graphics, partial): 0x080000..0x088000.",
+    "bank11_graphics": "Bank $11 full 32 KB tile-like graphics data ($11:8000-$11:FFFF). Range census shows entropy 5.6-5.9 bits/byte and 29-34% zero bytes; no direct $11: long-operand reference appears in the indexed code gates, and raw 24-bit-pointer scans produce only scattered hits. Owner and tile-sheet boundaries not identified.\nrs1-baserom region `bank11_graphics` (graphics, partial): 0x088000..0x090000."
+}

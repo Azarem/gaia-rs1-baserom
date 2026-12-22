@@ -1,0 +1,4 @@
+{
+    "Bank00_EntryJumps": "Bank $00 code span, $8000-$EE2F (file 0x000000-0x006E2F). 519 indexed routines (509 confirmed, 19 stubs) in disjoint body runs cover 25,243 of 28,207 bytes (89.5%); the remainder is data islands. Includes the dispatch windows at $8000 and $9800, the script interpreter and handler cluster, and the save/load path.\nrs1-baserom region `bank00_code` (code, partial): 0x00000..0x06E2F.",
+    "Bank01_Entry_8000": "Bank $01 code span, $8000-$FA4C (file 0x008000-0x00FA4C). 214 indexed routines (213 confirmed, 4 stubs) cover 28,024 of 31,308 bytes (89.5%), the densest code in the ROM. Entered through the four-slot table at $8000; holds the per-frame service and the map-record loop at $C0FF/$C12A.\nrs1-baserom region `bank01_code` (code, partial): 0x08000..0x0FA4C."
+}

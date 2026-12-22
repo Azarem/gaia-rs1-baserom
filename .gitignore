@@ -1,0 +1,11 @@
+node_modules
+dist
+extracted/**/*.bin
+extracted/**/*.bgm
+extracted/**/*.sfx
+extracted/**/*.pal
+rebuilt
+artifacts
+package-lock.json
+.env
+.env.local

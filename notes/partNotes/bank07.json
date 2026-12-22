@@ -1,0 +1,6 @@
+{
+    "bank0e_tile_b400": "Bank $0E 512-byte tile block at $0E:B400-$0E:B5FF, copied word by word to VRAM $6000 ($03:909F-$03:90AB, CPX #$0200) by the $03:8FE4 scene loader. Whole block pinned.\nrs1-baserom region `bank0e_tile_b400` (graphics, mapped): 0x073400..0x073600.",
+    "bank0e_tile_blocks_high": "Bank $0E remaining field tile-block pool, $0E:B600-$0E:FFFF (12,800 B), above the confirmed $0E:B400 block; same descriptor-indexed 512-byte block addressing, blocks undecoded.\nrs1-baserom region `bank0e_tile_blocks_high` (graphics, partial): 0x073600..0x078000.",
+    "bank0e_tile_blocks_low": "Bank $0E field tile-block data below the confirmed $0E:B400 block, $0E:8000-$0E:B3FF (13,312 B). Same 512-byte block pool as bank $0D, selected when a $19 descriptor word has bit $40 set; individual blocks not decoded.\nrs1-baserom region `bank0e_tile_blocks_low` (graphics, partial): 0x070000..0x073400.",
+    "bank0f_graphics": "Bank $0F full 32 KB tile-like graphics data ($0F:8000-$0F:FFFF). Range census shows entropy 5.6-5.9 bits/byte and 29-34% zero bytes; no direct $0F: long-operand reference appears in the indexed code gates, and raw 24-bit-pointer scans produce only scattered hits. Owner and tile-sheet boundaries not identified.\nrs1-baserom region `bank0f_graphics` (graphics, partial): 0x078000..0x080000."
+}

@@ -1,0 +1,4 @@
+{
+    "Bank04_Thunk_8000": "Bank $04 code span, $8000-$8602 (file 0x020000-0x020602). 6 indexed routines cover 1,226 of 1,538 bytes (79.7%). Includes the $04:8000/$8004 thunks at the bank head; the sound service ends at $8602 and the rest of the bank is SPC700 data and pointer tables.\nrs1-baserom region `bank04_code` (code, partial): 0x020000..0x20602.",
+    "bank05_audio": "Bank $05 SPC700 audio data. Bank-4 pointer table $04:C800 entries 10-38 (29 of 45 triples) resolve to CPU $05:81BD-$05:FF98; block boundaries and the bank head/tail are not pinned, so the whole bank stays partial.\nrs1-baserom region `bank05_audio` (audio, partial): 0x028000..0x030000."
+}
