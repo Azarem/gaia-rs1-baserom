@@ -1,3 +1,1 @@
-{
-    "bank13_graphics": "Bank $13 full 32 KB tile-like graphics data ($13:8000-$13:FFFF). Range census shows entropy 5.6-5.9 bits/byte and 29-34% zero bytes; no direct $13: long-operand reference appears in the indexed code gates, and raw 24-bit-pointer scans produce only scattered hits. Owner and tile-sheet boundaries not identified.\nrs1-baserom region `bank13_graphics` (graphics, partial): 0x098000..0x0A0000."
-}
+{}

@@ -98,6 +98,7 @@ const ALLOWED: Record<string, string[]> = {
     'split-part': ['op', 'part', 'at', 'name', 'to', 'create', 'row', 'note'],
     'type': ['op', 'part', 'type', 'labels', 'row', 'note'],
     'rename': ['op', 'block', 'to', 'row', 'note'],
+    'to-file': ['op', 'part', 'type', 'group', 'scene', 'row', 'note'],
     'set': ['op', 'block', 'blocks', 'scene', 'group', 'order', 'movable', 'base', 'createGroup', 'row', 'note'],
 };
 
@@ -113,6 +114,10 @@ interface Work {
     /** A `type` operation said `"labels": "new"`: the new type may create labels (pointer operands), none may disappear. */
     labelsMayAppear: boolean;
     touched: Set<string>;
+    /** files.json as it will be written (`to-file` adds entries). */
+    files: Record<string, Record<string, Record<string, any>>>;
+    /** Parts a `to-file` operation turned into files: their labels become file names. */
+    toFiles: Set<string>;
     sortedGroups: Set<string>;
     log: string[];
     changed: boolean;
@@ -482,6 +487,46 @@ function opType(w: Work, spec: Raw, where: string, errors: string[]): void {
     w.changed = true;
 }
 
+function opToFile(w: Work, spec: Raw, where: string, errors: string[], fileNames: Set<string>, fileTypes: Record<string, unknown>): void {
+    const part = spec.part, type = spec.type;
+    const group = (spec.group ?? 'system') as string, scene = (spec.scene ?? '') as string;
+    if (typeof part !== 'string') { errors.push(`${where}: 'part' must be a part name`); return; }
+    if (typeof type !== 'string' || !(type in fileTypes)) { errors.push(`${where}: 'type' must be a file type of jp/fileTypes.json`); return; }
+    if (typeof group !== 'string' || !PATH_PART.test(group) || typeof scene !== 'string' || (scene !== '' && !PATH_PART.test(scene))) { errors.push(`${where}: 'group'/'scene' must be folder names`); return; }
+    const existing = Object.values(w.files).flatMap(g => Object.values(g)).find(s => part in s);
+    if (existing) {
+        if (existing[part].type === type) { w.log.push(`  =to-file  ${part} ${type} (already)`); return; }
+        errors.push(`${where}: '${part}' is already a file of type ${existing[part].type}`); return;
+    }
+    const owner = partOwner(w).get(part);
+    if (owner === undefined) { errors.push(`${where}: part '${part}' does not exist`); return; }
+    const g = groupOf(w, owner)!;
+    const block = w.blocks[g][owner];
+    const p = block.parts[part];
+    if (p.type !== 'Binary') { errors.push(`${where}: part '${part}' is ${p.type}; only a Binary part becomes a file`); return; }
+    delete block.parts[part];
+    if (Object.keys(block.parts).length === 0) { delete w.blocks[g][owner]; w.log.push(`  block    ${owner} is now empty and removed`); }
+    else {
+        // a block keeps one contiguous range (pinnedLayout places it whole): the parts after the hole become a block of their own
+        const after = Object.entries<any>(block.parts).filter(([, q]) => q.start >= p.end).sort((x, y) => x[1].start - y[1].start);
+        const before = Object.values<any>(block.parts).some(q => q.end <= p.start);
+        if (after.length && before) {
+            const name = `chunk_${after[0][1].start.toString(16).toUpperCase().padStart(6, '0')}`;
+            if (groupOf(w, name) !== null || partOwner(w).has(name)) { errors.push(`${where}: '${name}' (for the parts after the hole) already exists`); return; }
+            const { parts: _, ...props } = block;
+            w.blocks[g][name] = { ...structuredClone(props), parts: Object.fromEntries(after) };
+            for (const [n] of after) delete block.parts[n];
+            w.log.push(`  block    ${name} takes the ${after.length} part(s) after the hole`);
+        }
+    }
+    ((w.files[group] ??= {})[scene] ??= {})[part] = { start: p.start, end: p.end, type };
+    fileNames.add(part);
+    w.toFiles.add(part);
+    w.log.push(`  to-file  ${part} (${p.start}..${p.end}) -> files.json ${group}/${scene || '-'} ${type}`);
+    w.touched.add(g);
+    w.changed = true;
+}
+
 function opSplitPart(w: Work, spec: Raw, where: string, errors: string[], warnings: string[], fileNames: ReadonlySet<string>): void {
     const part = spec.part, name = spec.name, at = spec.at;
     if (typeof part !== 'string') { errors.push(`${where}: 'part' must be a part name`); return; }
@@ -547,10 +592,10 @@ export async function applyBlocks(projectRoot: string, specPath: string, options
 
     const fileNames = new Set<string>();
     const filesJsonPath = join(projectRoot, 'jp', 'files.json');
-    if (existsSync(filesJsonPath)) {
-        const files = JSON.parse(readFileSync(filesJsonPath, 'utf-8')) as Record<string, Record<string, Record<string, unknown>>>;
-        for (const scenes of Object.values(files)) for (const scene of Object.values(scenes)) for (const name of Object.keys(scene)) fileNames.add(name);
-    }
+    const filesText = existsSync(filesJsonPath) ? readFileSync(filesJsonPath, 'utf-8') : '{}\n';
+    const currentFiles = JSON.parse(filesText) as Record<string, Record<string, Record<string, any>>>;
+    for (const scenes of Object.values(currentFiles)) for (const scene of Object.values(scenes)) for (const name of Object.keys(scene)) fileNames.add(name);
+    const fileTypes = JSON.parse(readFileSync(join(projectRoot, 'jp', 'fileTypes.json'), 'utf-8')) as Record<string, unknown>;
 
     const w: Work = {
         blocks: structuredClone(current),
@@ -561,6 +606,8 @@ export async function applyBlocks(projectRoot: string, specPath: string, options
         retyped: new Set(),
         labelsMayAppear: false,
         touched: new Set(),
+        files: structuredClone(currentFiles),
+        toFiles: new Set(),
         sortedGroups: new Set(Object.entries(current).filter(([, m]) => isSorted(m)).map(([g]) => g)),
         log: [],
         changed: false,
@@ -580,6 +627,7 @@ export async function applyBlocks(projectRoot: string, specPath: string, options
             case 'move-part': opMovePart(w, spec, where, errors, warnings, fileNames); break;
             case 'split-part': opSplitPart(w, spec, where, errors, warnings, fileNames); break;
             case 'type': opType(w, spec, where, errors); break;
+            case 'to-file': opToFile(w, spec, where, errors, fileNames, fileTypes); break;
         }
     });
     console.log(`Blocks: ${raw.length} operation(s)`);
@@ -610,8 +658,8 @@ export async function applyBlocks(projectRoot: string, specPath: string, options
     };
 
     // ------------------------------------------------------------------ verification (scratch extract + rebuild, before and after)
-    const snap = (blocks: BlocksFile, transforms: Record<string, any>, notes: Map<string, string>): Snapshot => ({ blocks, transforms, blockNotes: Object.fromEntries(notes) });
-    const verify = await verifyRegroup(projectRoot, db, snap(current, currentTransforms, noteText), snap(w.blocks, w.transforms, w.notes), w.binarySplits, w.retyped, w.labelsMayAppear);
+    const snap = (blocks: BlocksFile, transforms: Record<string, any>, notes: Map<string, string>, files: Snapshot['files']): Snapshot => ({ blocks, transforms, blockNotes: Object.fromEntries(notes), files });
+    const verify = await verifyRegroup(projectRoot, db, snap(current, currentTransforms, noteText, currentFiles), snap(w.blocks, w.transforms, w.notes, w.files), w.binarySplits, w.retyped, w.labelsMayAppear, w.toFiles);
     for (const e of verify.errors) errors.push(e);
     for (const x of verify.warnings) warnings.push(x);
     for (const l of verify.info) console.log(`  verify   ${l}`);
@@ -631,6 +679,7 @@ export async function applyBlocks(projectRoot: string, specPath: string, options
     const rel = (p: string) => relative(projectRoot, p).split(sep).join('/');
 
     if (JSON.stringify(w.blocks) !== JSON.stringify(current) || withEol(serializeBlocks(w.blocks), blocksEol) !== blocksText) writes.set(blocksPath, withEol(serializeBlocks(w.blocks), blocksEol));
+    if (JSON.stringify(w.files) !== JSON.stringify(currentFiles)) writes.set(filesJsonPath, withEol(JSON.stringify(w.files, null, 2) + '\n', eolOf(filesText)));
     if (JSON.stringify(w.transforms) !== JSON.stringify(currentTransforms)) writes.set(transformsPath, withEol(JSON.stringify(w.transforms, null, 4) + '\n', eolOf(transformsText)));
 
     // text that mentions a renamed block (names that are also labels are left alone)

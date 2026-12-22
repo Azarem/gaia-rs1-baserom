@@ -37,6 +37,8 @@ export interface Snapshot {
     blocks: BlocksFile;
     transforms: Record<string, unknown>;
     blockNotes: Record<string, string>;
+    /** files.json; the module's own when absent. */
+    files?: Record<string, Record<string, Record<string, any>>>;
 }
 
 export interface VerifyReport {
@@ -75,6 +77,7 @@ function moduleOf(db: DbGameRomModule, s: Snapshot): DbGameRomModule {
         blocks: structuredClone(s.blocks) as DbGameRomModule['blocks'],
         transforms: structuredClone(s.transforms) as DbGameRomModule['transforms'],
         blockNotes: { ...s.blockNotes },
+        files: structuredClone(s.files ?? db.files),
         config: { ...db.config, emitLineTracking: true },
     };
 }
@@ -119,7 +122,7 @@ function closureGaps(tree: AsmTree): Set<string> {
  * `binarySplits` (new label -> the Binary part it was cut from): labels a `split-part` of raw data creates on purpose.
  * They may appear and their source part's hex text may shorten, but only if the rebuilt ROM stays byte-identical.
  */
-export async function verifyRegroup(projectRoot: string, db: DbGameRomModule, before: Snapshot, after: Snapshot, binarySplits: ReadonlyMap<string, string> = new Map(), retyped: ReadonlySet<string> = new Set(), labelsMayAppear = false): Promise<VerifyReport> {
+export async function verifyRegroup(projectRoot: string, db: DbGameRomModule, before: Snapshot, after: Snapshot, binarySplits: ReadonlyMap<string, string> = new Map(), retyped: ReadonlySet<string> = new Set(), labelsMayAppear = false, toFiles: ReadonlySet<string> = new Set()): Promise<VerifyReport> {
     const report: VerifyReport = { errors: [], warnings: [], info: [], beforeLabels: new Set() };
     const scratch = mkdtempSync(join(tmpdir(), 'gaia-blocks-'));
     try {
@@ -151,7 +154,8 @@ export async function verifyRegroup(projectRoot: string, db: DbGameRomModule, be
 
         // ---------------------------------------------------------------- label sets and text
         for (const [label, files] of a.tree.duplicates) report.errors.push(`label '${label}' is defined in ${files.join(' and ')} after the change`);
-        const lost = [...b.tree.labels.keys()].filter(l => !a.tree.labels.has(l));
+        const lost = [...b.tree.labels.keys()].filter(l => !a.tree.labels.has(l) && !(toFiles.has(l) && a.assets.has(l)));
+        if (toFiles.size) report.info.push(`files: ${toFiles.size} part(s) became files, ${[...toFiles].filter(l => a.assets.has(l)).length} found as assets; checked by the byte-identical rebuild`);
         const gained = [...a.tree.labels.keys()].filter(l => !b.tree.labels.has(l) && !binarySplits.has(l));
         const splitSources = new Set([...binarySplits.values(), ...retyped]);
         if (retyped.size && a.failure) report.errors.push('retyped parts need a rebuild to prove the bytes are unchanged');

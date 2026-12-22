@@ -1,4 +1,22 @@
 {
+    "battle_sprite_record": {
+        "types": [
+            "@Binary",
+            "Binary(8)"
+        ]
+    },
+    "battle_sprite_record_large": {
+        "types": [
+            "@Binary",
+            "Binary(20)"
+        ]
+    },
+    "battle_sprite_record_special": {
+        "types": [
+            "@Binary",
+            "Binary(30)"
+        ]
+    },
   "character": {
     "types": [ "Byte", "Word", "Byte", "Binary(3)", "Byte", "Byte", "Byte", "Byte", "Byte", "Byte", "Byte", "Byte", "Binary(2B)", "Byte", "Byte", "Binary(4)" ]
   },

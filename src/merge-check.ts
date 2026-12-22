@@ -175,6 +175,17 @@ export function runCheck(projectRoot: string, options: { bank?: number } = {}): 
         if (!filesByName.has(file.name)) filesByName.set(file.name, []);
         filesByName.get(file.name)!.push(file);
     }
+    // files.json assets (graphics, palettes): a block note may document one
+    const assetWalk = (dir: string) => {
+        for (const e of readdirSync(dir, { withFileTypes: true })) {
+            const abs = join(dir, e.name);
+            if (e.isDirectory()) { assetWalk(abs); continue; }
+            if (!e.isFile() || e.name.endsWith('.asm') || e.name.startsWith('.')) continue;
+            const name = e.name.replace(/\..*$/, '');
+            if (!filesByName.has(name)) filesByName.set(name, [{ rel: relative(extractedDir, abs).split(sep).join('/'), name, lines: [], labels: new Map() } as AsmFile]);
+        }
+    };
+    if (existsSync(extractedDir)) assetWalk(extractedDir);
     result.files = asm.length;
     if (tagIndex.size === 0) {
         result.fatal = 'extracted/ has no address tags; run npm run extract:lt';

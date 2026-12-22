@@ -1,4 +1,4 @@
 {
-    "bank10_graphics": "Bank $10 full 32 KB tile-like graphics data ($10:8000-$10:FFFF). Range census shows entropy 5.6-5.9 bits/byte and 29-34% zero bytes; no direct $10: long-operand reference appears in the indexed code gates, and raw 24-bit-pointer scans produce only scattered hits. Owner and tile-sheet boundaries not identified.\nrs1-baserom region `bank10_graphics` (graphics, partial): 0x080000..0x088000.",
-    "bank11_graphics": "Bank $11 full 32 KB tile-like graphics data ($11:8000-$11:FFFF). Range census shows entropy 5.6-5.9 bits/byte and 29-34% zero bytes; no direct $11: long-operand reference appears in the indexed code gates, and raw 24-bit-pointer scans produce only scattered hits. Owner and tile-sheet boundaries not identified.\nrs1-baserom region `bank11_graphics` (graphics, partial): 0x088000..0x090000."
+    "bank11_tiles_e760": "$11:E760-$11:E8FF (13 tiles) between battle_sprite_special and the bit-7 field sprite sheet; no reader found.",
+    "bank11_tiles_f100": "$11:F100-$11:FFFF (120 4bpp tiles, sprite-like) after the bit-7 field sprite sheet; no reader found (perhaps a larger bit-7 sheet)."
 }

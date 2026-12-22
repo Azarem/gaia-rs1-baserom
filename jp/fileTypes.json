@@ -1,4 +1,16 @@
 {
+    "Bitmap": {
+        "extension": "bin",
+        "type": "Bitmap"
+    },
+    "Palette": {
+        "extension": "pal",
+        "type": "Palette"
+    },
+    "Tilemap": {
+        "extension": "map",
+        "type": "Tilemap"
+    },
     "Assembly": {
         "extension": "asm",
         "type": "Assembly",

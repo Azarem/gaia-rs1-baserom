@@ -327,80 +327,54 @@
                 "binary_04F57B": { "start": 324987, "end": 327680, "type": "Binary" }
             }
         },
-        "chunk_050000": {
-            "parts": {
-                "bank0a_field_tile_atlas": { "start": 327680, "end": 360448, "type": "Binary" }
-            }
-        },
-        "chunk_058000": {
-            "parts": {
-                "bank0b_field_tile_atlas": { "start": 360448, "end": 393216, "type": "Binary" }
-            }
-        },
         "chunk_060000": {
             "parts": {
-                "bank0c_graphics_8000": { "start": 393216, "end": 409600, "type": "Binary" },
-                "bank0c_tiles_c000": { "start": 409600, "end": 425984, "type": "Binary" }
-            }
-        },
-        "chunk_068000": {
-            "parts": {
-                "bank0d_tile_blocks": { "start": 425984, "end": 458752, "type": "Binary" }
-            }
-        },
-        "chunk_070000": {
-            "parts": {
-                "bank0e_tile_blocks_low": { "start": 458752, "end": 472064, "type": "Binary" },
-                "bank0e_tile_b400": { "start": 472064, "end": 472576, "type": "Binary" },
-                "bank0e_tile_blocks_high": { "start": 472576, "end": 491520, "type": "Binary" }
-            }
-        },
-        "chunk_078000": {
-            "parts": {
-                "bank0f_graphics": { "start": 491520, "end": 524288, "type": "Binary" }
-            }
-        },
-        "chunk_080000": {
-            "parts": {
-                "bank10_graphics": { "start": 524288, "end": 557056, "type": "Binary" }
+                "bank0c_graphics_8000": { "start": 393216, "end": 409600, "type": "Binary" }
             }
         },
         "chunk_088000": {
             "parts": {
-                "bank11_graphics": { "start": 557056, "end": 589824, "type": "Binary" }
+                "bank11_tiles_e760": { "start": 583520, "end": 583936, "type": "Binary" }
             }
         },
-        "chunk_090000": {
+        "chunk_08F100": {
             "parts": {
-                "binary_090000": { "start": 589824, "end": 622592, "type": "Binary" }
-            }
-        },
-        "chunk_098000": {
-            "parts": {
-                "bank13_graphics": { "start": 622592, "end": 655360, "type": "Binary" }
+                "bank11_tiles_f100": { "start": 585984, "end": 589824, "type": "Binary" }
             }
         },
         "chunk_0A0000": {
             "parts": {
-                "bank14_graphics": { "start": 655360, "end": 688128, "type": "Binary" }
+                "bank14_tiles_c500": { "start": 673024, "end": 688128, "type": "Binary" }
             }
         },
         "chunk_0A8000": {
             "parts": {
-                "bank15_palette_8000": { "start": 688128, "end": 700768, "type": "Binary" },
-                "bank15_palette_b160": { "start": 700768, "end": 700800, "type": "Binary" },
-                "bank15_palette_b180": { "start": 700800, "end": 702528, "type": "Binary" },
-                "bank15_palette_b840": { "start": 702528, "end": 703040, "type": "Binary" },
-                "bank15_palette_ba40": { "start": 703040, "end": 706624, "type": "Binary" },
-                "bank15_palette_c840": { "start": 706624, "end": 706880, "type": "Binary" },
-                "bank15_palette_c940": { "start": 706880, "end": 707136, "type": "Binary" },
-                "bank15_tiles_ca40": { "start": 707136, "end": 707552, "type": "Binary" },
-                "bank15_palette_cbe0": { "start": 707552, "end": 707776, "type": "Binary" },
+                "bank15_palette_8000": { "start": 688128, "end": 700768, "type": "Binary" }
+            }
+        },
+        "chunk_0AB180": {
+            "parts": {
+                "bank15_palette_b180": { "start": 700800, "end": 702528, "type": "Binary" }
+            }
+        },
+        "chunk_0ABA40": {
+            "parts": {
+                "bank15_palette_ba40": { "start": 703040, "end": 706624, "type": "Binary" }
+            }
+        },
+        "chunk_0AC940": {
+            "parts": {
+                "bank15_tiles_ca40": { "start": 707136, "end": 707552, "type": "Binary" }
+            }
+        },
+        "chunk_0ACCC0": {
+            "parts": {
                 "bank15_palette_ccc0": { "start": 707776, "end": 708032, "type": "Binary" },
-                "bank15_tiles_cdc0": { "start": 708032, "end": 708544, "type": "Binary" },
-                "bank15_tiles_cfc0": { "start": 708544, "end": 710592, "type": "Binary" },
-                "bank15_tiles_d7c0": { "start": 710592, "end": 716736, "type": "Binary" },
-                "bank15_tiles_efc0": { "start": 716736, "end": 718784, "type": "Binary" },
+                "bank15_tiles_cdc0": { "start": 708032, "end": 708544, "type": "Binary" }
+            }
+        },
+        "chunk_0AF7C0": {
+            "parts": {
                 "bank15_tiles_f7c0": { "start": 718784, "end": 720896, "type": "Binary" }
             }
         },
@@ -591,9 +565,14 @@
                 "bank1e_8408_data": { "start": 984072, "end": 991395, "type": "Binary" },
                 "bank1e_20a3_zero": { "start": 991395, "end": 991752, "type": "Binary" },
                 "character_table": { "start": 991752, "end": 995592, "type": "character" },
-                "bank1e_b108_table": { "start": 995592, "end": 995848, "type": "Binary" },
+                "battle_sprite_record_special": { "start": 995592, "end": 995643, "type": "battle_sprite_record_special" },
+                "binary_0F313B": { "start": 995643, "end": 995848, "type": "Binary" },
                 "display_object_aux_views": { "start": 995848, "end": 996328, "type": "Binary" },
-                "bank1e_b3e8_data": { "start": 996328, "end": 998888, "type": "Binary" },
+                "battle_sprite_records_a": { "start": 996328, "end": 997032, "type": "battle_sprite_record" },
+                "battle_sprite_records_b": { "start": 997032, "end": 997732, "type": "battle_sprite_record_large" },
+                "binary_0F3964": { "start": 997732, "end": 997736, "type": "Binary" },
+                "battle_sprite_records_c": { "start": 997736, "end": 998671, "type": "battle_sprite_record" },
+                "binary_0F3D0F": { "start": 998671, "end": 998888, "type": "Binary" },
                 "display_object_records": { "start": 998888, "end": 999016, "type": "display-object-tile-record" },
                 "bank1e_be68_data": { "start": 999016, "end": 1001064, "type": "Binary" },
                 "bank1e_c668_zero": { "start": 1001064, "end": 1001080, "type": "Binary" },
@@ -876,10 +855,6 @@
         },
         "chunk_0F8000": {
             "parts": {
-                "bank1f_tiles_8000": { "start": 1015808, "end": 1032192, "type": "Binary" },
-                "bank1f_tiles_c000": { "start": 1032192, "end": 1046784, "type": "Binary" },
-                "bank1f_tiles_f900": { "start": 1046784, "end": 1047680, "type": "Binary" },
-                "bank1f_tiles_fc80": { "start": 1047680, "end": 1048512, "type": "Binary" },
                 "bank1f_tail": { "start": 1048512, "end": 1048576, "type": "Binary" }
             }
         }

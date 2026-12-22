@@ -1,4 +1,1 @@
-{
-    "bank0a_field_tile_atlas": "Bank $0A field tile-atlas data (16-bit tile words). $01:AF5F copies two 32-word (64-byte) rows from $0A:8000,X with a $1C0 destination stride into $7E:B000, selected by $19:A800 descriptors with bit 9 clear; bit 9 set uses the matching $0B source. Whole-bank graphics partial: the descriptor table bounds tile indices but not the bank extent.\nrs1-baserom region `bank0a_field_tile_atlas` (graphics, partial): 0x050000..0x058000.",
-    "bank0b_field_tile_atlas": "Bank $0B field tile-atlas data paired with bank $0A. $01:AF5F copies two 32-word (64-byte) rows from $0B:8000,X into $7E:B000 with $1C0 row stride when the $19:A800 descriptor has bit 9 set. Whole-bank graphics partial: descriptor table bounds indices but not the bank extent.\nrs1-baserom region `bank0b_field_tile_atlas` (graphics, partial): 0x058000..0x060000."
-}
+{}
