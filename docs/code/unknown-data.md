@@ -52,7 +52,7 @@ can retype any of them with `npm run blocks`.
 | `data_0382D2` | system/bank03_slots_8000 | $03:82D2 | 39 | 3.70 | Byte | fragment between code or script records, not reached by the decoded code |  |
 | `data_1DC509` | system/event_scripts | $1D:C509 | 39 | 0.00 | Byte | fill: all $00 |  |
 | `data_02CBDE` | system/display_object_engine | $02:CBDE | 36 | 0.37 | Byte | the code builds a pointer to it (display_object_engine), but its layout is not known |  |
-| `data_09DF43` | system/sprite_windows | $09:DF43 | 32 | 0.40 | Byte | the code builds a pointer to it (sprite_windows), but its layout is not known |  |
+| `palette_mono` | system/sprite_windows | $09:DF43 | 32 | 0.40 | Byte | the code builds a pointer to it (sprite_windows), but its layout is not known |  |
 | `event_tail_ramp_f450` | system/event_scripts | $1D:F450 | 32 | 5.00 | Byte | fragment between code or script records, not reached by the decoded code | Bank-$1D $F450-$F46F (32 B): byte ramp 00,08,10,18,20,28,30,38,40,48,50,58,60,68,70,78,80,84,88,8C,90,94,98,9C,A0,A4,A8,AC,B0,B4,B8,BC. Verified script readers under active bank $1D: $84C1 reads $F450+$13:B1 (byte) and $ |
 | `data_02C837` | system/display_object_engine | $02:C837 | 29 | 3.70 | Byte | fragment between code or script records, not reached by the decoded code |  |
 | `data_02C8C2` | system/display_object_engine | $02:C8C2 | 29 | 3.70 | Byte | fragment between code or script records, not reached by the decoded code |  |
