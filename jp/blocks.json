@@ -181,19 +181,19 @@
         "module_01_D2DC": {
             "scene": "engine",
             "parts": {
-                "code_00D2DC": { "start": 53980, "end": 54083, "type": "Code" },
+                "LeaderDraw": { "start": 53980, "end": 54083, "type": "Code" },
                 "data_01D343": { "start": 54083, "end": 54093, "type": "Byte" },
-                "code_00D34D": { "start": 54093, "end": 54125, "type": "Code" },
+                "LeaderWalkFrameCheck": { "start": 54093, "end": 54125, "type": "Code" },
                 "sub_01D36D": { "start": 54125, "end": 54173, "type": "Code" },
-                "code_00D39D": { "start": 54173, "end": 55350, "type": "Code" }
+                "LeaderSpriteHide": { "start": 54173, "end": 55350, "type": "Code" }
             }
         },
         "module_01_D836": {
             "scene": "engine",
             "parts": {
-                "code_00D836": { "start": 55350, "end": 61272, "type": "Code" },
-                "data_01EF58": { "start": 61272, "end": 61304, "type": "&Code" },
-                "code_00EF78": { "start": 61304, "end": 61305, "type": "Code" }
+                "NpcsDrawAll": { "start": 55350, "end": 61272, "type": "Code" },
+                "map_tile_anim_handlers": { "start": 61272, "end": 61304, "type": "&Code" },
+                "MapTileAnimNone": { "start": 61304, "end": 61305, "type": "Code" }
             }
         },
         "module_01_EF79": {
