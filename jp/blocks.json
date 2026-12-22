@@ -219,21 +219,21 @@
                 "DisplayStart1_Far": { "start": 65536, "end": 65548, "type": "Code" },
                 "Bank02_IrqWrapper": { "start": 65548, "end": 65560, "type": "Code" },
                 "FreeDisplayObjectIrqOff_Far": { "start": 65560, "end": 65568, "type": "Code" },
-                "sub_02C27D_Far": { "start": 65568, "end": 65572, "type": "Code" },
-                "sub_02C27D_Far_8024": { "start": 65572, "end": 65584, "type": "Code" }
+                "FormationStepRun_Far": { "start": 65568, "end": 65572, "type": "Code" },
+                "FormationStepRun_Far2": { "start": 65572, "end": 65584, "type": "Code" }
             }
         },
         "display_object_spawn": {
             "scene": "display_objects",
             "parts": {
-                "sub_0288C4_Far": { "start": 65584, "end": 65592, "type": "Code" },
-                "sub_0288C4_Far_8038": { "start": 65592, "end": 65600, "type": "Code" },
+                "DisplayQueueRunA_Far": { "start": 65584, "end": 65592, "type": "Code" },
+                "DisplayQueueRunA_Far2": { "start": 65592, "end": 65600, "type": "Code" },
                 "ActorSlotSelect_Far": { "start": 65600, "end": 65612, "type": "Code" },
                 "WaitIrqFrame_Far_804C": { "start": 65612, "end": 65632, "type": "Code" },
                 "HeapInit": { "start": 65632, "end": 66044, "type": "Code" },
                 "DisplayObjectArrayFree": { "start": 66044, "end": 66078, "type": "Code" },
-                "code_list_01021E": { "start": 66078, "end": 66590, "type": "&Code" },
-                "code_01041E": { "start": 66590, "end": 68209, "type": "Code" }
+                "display_object_op_handlers": { "start": 66078, "end": 66590, "type": "&Code" },
+                "DisplayRecordAlloc": { "start": 66590, "end": 68209, "type": "Code" }
             }
         },
         "display_object_ops": {
@@ -267,7 +267,7 @@
                 "actor_advance_scripts": { "start": 77731, "end": 77771, "type": "Word" },
                 "ActorsPlayAdvance": { "start": 77771, "end": 78093, "type": "Code" },
                 "data_02B10D": { "start": 78093, "end": 78131, "type": "Word" },
-                "sub_02B133": { "start": 78131, "end": 78627, "type": "Code" },
+                "ActorRowScriptStart": { "start": 78131, "end": 78627, "type": "Code" },
                 "FormationGridFree": { "start": 78627, "end": 78656, "type": "Code" },
                 "FormationCellRead": { "start": 78656, "end": 79669, "type": "Code" },
                 "formation_column_x": { "start": 79669, "end": 79685, "type": "Byte" },
@@ -276,14 +276,14 @@
                 "FormationAfterLosses": { "start": 80377, "end": 80541, "type": "Code" },
                 "formation_scripts": { "start": 80541, "end": 80634, "type": "Byte" },
                 "FormationStep": { "start": 80634, "end": 80852, "type": "Code" },
-                "sub_02BBD4": { "start": 80852, "end": 80886, "type": "Code" },
-                "sub_02BBF6": { "start": 80886, "end": 80920, "type": "Code" },
+                "WindowRowClearTilesOf": { "start": 80852, "end": 80886, "type": "Code" },
+                "WindowScrollDownOf": { "start": 80886, "end": 80920, "type": "Code" },
                 "IrqEnable_Far": { "start": 80920, "end": 80924, "type": "Code" },
                 "IrqEnable": { "start": 80924, "end": 80973, "type": "Code" },
                 "IrqDisable_Far": { "start": 80973, "end": 80977, "type": "Code" },
                 "IrqDisable": { "start": 80977, "end": 81029, "type": "Code" },
                 "ClearIrqFrameCount_Far": { "start": 81029, "end": 81061, "type": "Code" },
-                "code_013CA5": { "start": 81061, "end": 81325, "type": "Code" },
+                "WaitFrame_Bank02": { "start": 81061, "end": 81325, "type": "Code" },
                 "start_scripts_3": { "start": 81325, "end": 81624, "type": "Byte" },
                 "DisplayEngineInitRoll": { "start": 81624, "end": 81921, "type": "Code" },
                 "DisplayEngineStop": { "start": 81921, "end": 81956, "type": "Code" },
@@ -298,7 +298,7 @@
                 "ResetSpriteRecord_Far": { "start": 82956, "end": 82961, "type": "Code" },
                 "AllocSpriteRecord_Far": { "start": 82961, "end": 82966, "type": "Code" },
                 "FreeSpritePoolBuffers_Far": { "start": 82966, "end": 82971, "type": "Code" },
-                "code_01441B": { "start": 82971, "end": 83101, "type": "Code" },
+                "BitsRegroup": { "start": 82971, "end": 83101, "type": "Code" },
                 "ObjectTimerTick_Far": { "start": 83101, "end": 83105, "type": "Code" },
                 "ObjectTimerTick": { "start": 83105, "end": 83206, "type": "Code" },
                 "FreeSpriteOrderTable_Far": { "start": 83206, "end": 83211, "type": "Code" },
@@ -316,7 +316,7 @@
                 "data_02C6E5": { "start": 83685, "end": 83845, "type": "Byte" },
                 "MemFill_Far": { "start": 83845, "end": 84023, "type": "Code" },
                 "data_02C837": { "start": 84023, "end": 84052, "type": "Byte" },
-                "code_014854": { "start": 84052, "end": 84065, "type": "Code" },
+                "StackFrameExit4": { "start": 84052, "end": 84065, "type": "Code" },
                 "MemCopyBackward_Far": { "start": 84065, "end": 84069, "type": "Code" },
                 "MemCopyBackward": { "start": 84069, "end": 84162, "type": "Code" },
                 "data_02C8C2": { "start": 84162, "end": 84191, "type": "Byte" },
