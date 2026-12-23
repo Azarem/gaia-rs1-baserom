@@ -59,6 +59,15 @@
  *       removes the property. `base` (gaia-core): the 2-byte pointers of the block are read as offsets from the block's
  *       first byte minus `base` (a table of offsets relative to some origin: base = block start - origin). `group` moves the block to another top-level key of blocks.json (an unknown group needs
  *       `"createGroup": true`). Re-appliable.
+ *   { "op": "set", "blocks": ["field_main_loop"], "direct": 6144 }
+ *   { "op": "set", "parts": ["SoundSampleDirUpload"], "direct": 7936, "index": null }
+ *       `direct`, `index`, `indexY` (gaia-core): the D register at the start of every routine of the block or part
+ *       (config.json `directPage` when not set), and the base of the slot that X (`index`) or Y (`indexY`, default
+ *       `index`) holds for indexed operands below $100. Integers 0-$FFFF, `null` removes. On a block they apply to all
+ *       its parts; with `"part"`/`"parts"` (instead of `block`/`blocks`) they are set on those parts of blocks.json and
+ *       win over the block's value. Only these three keys can be set on parts. The operands of the routines are then named
+ *       after jp/mnemonics.json (`D_name`, `F_name`), so their text changes on purpose: the check is that the rebuilt ROM
+ *       stays byte-identical and no label appears or disappears.
  *
  * Validation, before anything is written (one error aborts everything):
  *   - structure: no part crosses a bank, no two parts overlap, a non-movable block lies in one bank and every block fits one
@@ -96,7 +105,9 @@ const TEXT_EXT = /\.(asm|md|json|txt|mdc)$/i;
 const SKIP_DIRS = new Set(['node_modules', '.git', 'dist', 'extracted', 'extracted-jp', 'plans', 'temp', 'artifacts', 'rebuilt', 'archived']);
 const bankShift = config.memoryMode === 'Lo' ? 15 : 16;
 const PAGE = 1 << bankShift;
-const PROP_ORDER = ['scene', 'movable', 'order', 'base', 'postProcess'];
+const PROP_ORDER = ['scene', 'movable', 'order', 'base', 'direct', 'index', 'indexY', 'postProcess'];
+/** gaia-core's direct page settings: D for the direct page operands, and the slot base in X (`index`) or Y (`indexY`). */
+const DIRECT_KEYS = ['direct', 'index', 'indexY'];
 
 const ALLOWED: Record<string, string[]> = {
     'merge': ['op', 'blocks', 'into', 'group', 'scene', 'order', 'movable', 'notes', 'createGroup', 'row', 'note'],
@@ -107,7 +118,7 @@ const ALLOWED: Record<string, string[]> = {
     'rename': ['op', 'block', 'to', 'row', 'note'],
     'to-file': ['op', 'part', 'with', 'type', 'group', 'scene', 'row', 'note'],
     'file-tail': ['op', 'file', 'at', 'name', 'type', 'block', 'group', 'scene', 'createGroup', 'row', 'note'],
-    'set': ['op', 'block', 'blocks', 'scene', 'group', 'order', 'movable', 'base', 'createGroup', 'row', 'note'],
+    'set': ['op', 'block', 'blocks', 'part', 'parts', 'scene', 'group', 'order', 'movable', 'base', 'direct', 'index', 'indexY', 'createGroup', 'row', 'note'],
 };
 
 interface Work {
@@ -291,6 +302,12 @@ function applyProps(target: any, spec: Raw, where: string, errors: string[]): vo
         else if (Number.isInteger(v) && (v as number) >= 0) target.base = v;
         else errors.push(`${where}: 'base' must be a non-negative integer or null`);
     }
+    for (const k of DIRECT_KEYS) if (k in spec) {
+        const v = spec[k];
+        if (v === null) delete target[k];
+        else if (Number.isInteger(v) && (v as number) >= 0 && (v as number) <= 0xFFFF) target[k] = v;
+        else errors.push(`${where}: '${k}' must be an integer from 0 to 65535 (0xFFFF) or null`);
+    }
     if ('movable' in spec) {
         const v = spec.movable;
         if (v === true) target.movable = true;
@@ -300,9 +317,12 @@ function applyProps(target: any, spec: Raw, where: string, errors: string[]): vo
 }
 
 function opSet(w: Work, spec: Raw, where: string, errors: string[], warnings: string[]): void {
+    const given = ['block', 'blocks', 'part', 'parts'].filter(k => spec[k] !== undefined);
+    if (given.length !== 1) { errors.push(`${where}: give one of 'block', 'blocks', 'part' or 'parts'`); return; }
+    if (given[0].startsWith('part')) { opSetParts(w, spec, where, errors); return; }
     const names = spec.blocks !== undefined ? strList(spec.blocks) : typeof spec.block === 'string' ? [spec.block] : null;
-    if ((spec.blocks !== undefined) === (spec.block !== undefined) || names === null) { errors.push(`${where}: give 'block' (a name) or 'blocks' (a list of names)`); return; }
-    if (!['scene', 'group', 'order', 'movable', 'base'].some(k => k in spec)) { errors.push(`${where}: nothing to set (scene, group, order, movable or base)`); return; }
+    if (names === null) { errors.push(`${where}: give 'block' (a name) or 'blocks' (a list of names)`); return; }
+    if (!['scene', 'group', 'order', 'movable', 'base', ...DIRECT_KEYS].some(k => k in spec)) { errors.push(`${where}: nothing to set (scene, group, order, movable, base, direct, index or indexY)`); return; }
     if ('group' in spec && !ensureGroup(w, spec.group as string, spec.createGroup === true, where, errors)) return;
     for (const name of names) {
         const g = groupOf(w, name);
@@ -323,9 +343,44 @@ function opSet(w: Work, spec: Raw, where: string, errors: string[], warnings: st
         }
         w.touched.add(g);
         w.changed = true;
-        const diff = ['scene', 'order', 'movable', 'base'].filter(k => JSON.stringify(block[k]) !== JSON.stringify(probe[k])).map(k => `${k} ${block[k] === undefined ? '-' : JSON.stringify(block[k])} -> ${probe[k] === undefined ? '-' : JSON.stringify(probe[k])}`);
+        if (DIRECT_KEYS.some(k => JSON.stringify(block[k]) !== JSON.stringify(probe[k]))) markDirect(w, Object.keys(probe.parts));
+        const diff = ['scene', 'order', 'movable', 'base', ...DIRECT_KEYS].filter(k => JSON.stringify(block[k]) !== JSON.stringify(probe[k])).map(k => `${k} ${block[k] === undefined ? '-' : JSON.stringify(block[k])} -> ${probe[k] === undefined ? '-' : JSON.stringify(probe[k])}`);
         if (newGroup !== g) diff.unshift(`group ${g} -> ${newGroup}`);
         w.log.push(`  set      ${name}: ${diff.join(', ')}`);
+    }
+}
+
+/** The text of these parts changes with their direct page settings; the rebuild proves the bytes stay the same. */
+function markDirect(w: Work, parts: string[]): void {
+    for (const p of parts) w.retyped.add(p);
+}
+
+/** `set` on parts: only `direct`, `index`, `indexY`. */
+function opSetParts(w: Work, spec: Raw, where: string, errors: string[]): void {
+    const names = spec.parts !== undefined ? strList(spec.parts) : typeof spec.part === 'string' ? [spec.part] : null;
+    if (names === null) { errors.push(`${where}: give 'part' (a name) or 'parts' (a list of names)`); return; }
+    const other = ['scene', 'group', 'order', 'movable', 'base', 'createGroup'].filter(k => k in spec);
+    if (other.length) { errors.push(`${where}: only direct, index and indexY can be set on parts (not ${other.join(', ')})`); return; }
+    if (!DIRECT_KEYS.some(k => k in spec)) { errors.push(`${where}: nothing to set (direct, index or indexY)`); return; }
+    const owner = partOwner(w);
+    for (const name of names) {
+        const blockName = owner.get(name);
+        if (blockName === undefined) { errors.push(`${where}: part '${name}' does not exist`); continue; }
+        const g = groupOf(w, blockName)!;
+        const part = w.blocks[g][blockName].parts[name];
+        const probe: any = { ...part };
+        applyProps(probe, spec, where, errors);
+        const diff = DIRECT_KEYS.filter(k => JSON.stringify(part[k]) !== JSON.stringify(probe[k]));
+        if (!diff.length) { w.log.push(`  =set      ${blockName}.${name} (unchanged)`); continue; }
+        // keep start, end, type first, as the file has them
+        const ordered: any = {};
+        for (const k of Object.keys(part)) if (!DIRECT_KEYS.includes(k)) ordered[k] = part[k];
+        for (const k of DIRECT_KEYS) if (probe[k] !== undefined) ordered[k] = probe[k];
+        w.blocks[g][blockName].parts[name] = ordered;
+        markDirect(w, [name]);
+        w.touched.add(g);
+        w.changed = true;
+        w.log.push(`  set      ${blockName}.${name}: ${diff.map(k => `${k} ${part[k] === undefined ? '-' : JSON.stringify(part[k])} -> ${probe[k] === undefined ? '-' : JSON.stringify(probe[k])}`).join(', ')}`);
     }
 }
 

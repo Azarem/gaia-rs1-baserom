@@ -13,5 +13,6 @@
   "nativeNmi": "Nmi",
   "nativeIrq": "IrqHandler",
   "emulationReset": "Reset",
-  "pinnedLayout": true
+  "pinnedLayout": true,
+  "directPage": 4608
 }
