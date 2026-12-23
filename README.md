@@ -47,12 +47,12 @@ From code, the package exports `db` (the `DbGameRomModule`), `extract(romPath, o
 | `docs/reference/` | Reference write-ups carried over from rs1-baserom (display-object opcodes, bank-9 far calls and scroll API, map tables). |
 | `docs/walkthrough/` | A scenario walkthrough, used to find test points for runtime checks. |
 | `plans/mapping/` | The mapping plan and the edit specs that produced the current state, in order. |
-| `scripts/import/` | Generators for those specs (from rs1-baserom data or from tables read out of the ROM). |
-| `scripts/analysis/` | Runtime probes (Mesen2), renderers and decoders used to find and check the mapping. |
+| `../gaia-analysis/games/rs1/scripts/import/` | Generators for those specs (from rs1-baserom data or from tables read out of the ROM). They moved to the gaia-analysis package. |
+| `../gaia-analysis/games/rs1/scripts/analysis/` | Runtime probes (Mesen2), renderers and decoders used to find and check the mapping. |
 
 ## Editing the map
 
-Change the map with the tools, not by hand, so every change is checked:
+Change the map with the tools, not by hand, so every change is checked. The tools come from `@gaialabs/analysis` (`../gaia-analysis`, configured by `gaia.config.ts`); run `npm install` once to link it.
 
 | Command | Does |
 | --- | --- |
@@ -61,7 +61,7 @@ Change the map with the tools, not by hand, so every change is checked:
 | `npm run merge -- <spec>` | Set block notes, part notes and comments. `--check` verifies every note has a home. |
 | `npm run audit` | Looks for raw addresses that should be labels, orphan notes and similar. |
 
-The gate after every change: `npm run extract:lt`, `npm run rebuild` (same SHA-1), `npm run names -- --check`, `npm run merge -- --check`, `npm run audit` (no findings) and `node scripts/analysis/boot-shot.mjs` (boots to the title in Mesen2).
+The gate after every change: `npm run extract:lt`, `npm run rebuild` (same SHA-1), `npm run names -- --check`, `npm run merge -- --check`, `npm run audit` (no findings), `npm test` (byte-exact with the original ROM) and `node ../gaia-analysis/games/rs1/scripts/analysis/boot-shot.mjs` (boots to the title in Mesen2).
 
 ## Status
 
