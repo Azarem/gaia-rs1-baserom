@@ -12,5 +12,5 @@
     "unread_name_table_1": "bank1c_name_table_1: no reader found yet.",
     "unread_name_table_2": "bank1c_name_table_2: no reader found yet. docs/walkthrough/bosses.md reads it as the continuation of monster_names (ids 192-255); not confirmed by code.",
     "unread_name_tables_tail": "The end of bank $1C after the area names: no reader found yet.",
-    "unread_tables_after_items": "The rest of bank $1D after the item and spell tables: arrays with no reader found yet."
+    "unread_tables_after_items": "The rest of bank $1D after the item and spell tables: arrays with no reader found yet. The 19 zero bytes from $1D:FFED to the end of the bank are the filler file event_tail_zero_ffed ($BE94 and $D87C store the immediate #$FFFF, they do not read it)."
 }

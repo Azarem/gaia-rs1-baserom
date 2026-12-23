@@ -147,8 +147,7 @@ Every cut below is an existing label. For the cuts inside the present blocks, th
 | $00 | $C7A4 | 139 | `flag_nibbles_and_names` | 4-bit flags, printing names |
 | $00 | $C82F | 793 | `screen_setup` | save menu, menu screens, fonts |
 | $00 | $CB48 | 439 | `item_menu` | item list, digits, record pointers |
-| $00 | $CCFF | 1193 | `battle_item_menu` | items, weapons and techniques |
-| $00 | $D1A8 | 716 | `battle_command_menu` | battle commands |
+| $00 | $CCFF | 1909 | `battle_command_menu` | battle commands, items, weapons and techniques (one block since 2026-12-23: the item menu ends with BRA into the command menu) |
 | $00 | $D474 | 1263 | `battle_spell_menu` | spell pages |
 | $00 | $D963 | 861 | `battle_target_select` | picking a target |
 | $00 | $DCC0 | 188 | `menu_helpers` | sounds, frame wait, field wait |
@@ -299,6 +298,7 @@ Every routine has a name that says what it does. What is still named by its addr
 - `[BANK03_SCENE1]` ($03:8D07) is used once. Which scene is it? `[SCENE_ENDING]` ($03:8D63) is used 8 times, and the game has 8 heroes.
 - What are the steps $E0 to $EF for the party path (table $01:83A6)?
 - Which scenes use the 356 map streams?
+- Free layout (2026-12-23, core 1.0.14): `npm test` is byte-exact. A rebuild without `pinnedLayout` now completes (two 8-bit branches between blocks fixed by `r6-free-layout.json`, three zero runs at bank ends made `Filler` files by `r6-filler.json`, and a core packer fix for bank $18, which is full to the byte), but the result is not usable yet: the 229 map record blocks and the command pool use `base`, so their offsets count from a fixed origin ($16:8000, $1A:8000, $1C:8000) and they and their targets must keep their place. `pinnedLayout` stays on until core can keep such targets in range of their origin.
 - Follow-up (Bryan, 2026-12-23): audit the script changes of this work (`src/blocks-edit.ts`, `src/names-merge.ts` and the other tool scripts) for a merge into the gaia-analysis package.
 
 ## How this was checked

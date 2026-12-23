@@ -169,14 +169,15 @@
             "scene": "text",
             "direct": 4608,
             "parts": {
-                "TextSys_4A": { "start": 11814, "end": 12122, "type": "Code" }
+                "TextSys_4A": { "start": 11814, "end": 12122, "type": "Code" },
+                "TextCmd_Event": { "start": 12122, "end": 12136, "type": "Code" }
             }
         },
         "text_cmd_cursor_boxes": {
             "scene": "text",
             "direct": 4608,
             "parts": {
-                "TextCmd_Event": { "start": 12122, "end": 13189, "type": "Code" }
+                "TextCmd_Poke": { "start": 12136, "end": 13189, "type": "Code" }
             }
         },
         "text_cmd_flow": {
@@ -261,18 +262,12 @@
                 "TextSys_MarkChoice": { "start": 19272, "end": 19711, "type": "Code" }
             }
         },
-        "battle_item_menu": {
-            "scene": "battle",
-            "direct": 4608,
-            "parts": {
-                "BattleItemMenu": { "start": 19711, "end": 20902, "type": "Code" },
-                "BattleMenuDispatch_Jump": { "start": 20902, "end": 20904, "type": "Code" }
-            }
-        },
         "battle_command_menu": {
             "scene": "battle",
             "direct": 4608,
             "parts": {
+                "BattleItemMenu": { "start": 19711, "end": 20902, "type": "Code" },
+                "BattleMenuDispatch_Jump": { "start": 20902, "end": 20904, "type": "Code" },
                 "TextSys_BattleMenu": { "start": 20904, "end": 21620, "type": "Code" }
             }
         },
@@ -861,8 +856,7 @@
             "parts": {
                 "InitTileBuffer_Far": { "start": 98180, "end": 98220, "type": "Code" },
                 "ReadNodeWord6C_Far": { "start": 98220, "end": 98225, "type": "Code" },
-                "GetObjectBounds_Far": { "start": 98225, "end": 98255, "type": "Code" },
-                "data_02FFCF": { "start": 98255, "end": 98304, "type": "Byte" }
+                "GetObjectBounds_Far": { "start": 98225, "end": 98255, "type": "Code" }
             }
         },
         "opening_sequence": {
@@ -950,8 +944,7 @@
         "ending_tiles": {
             "scene": "ending",
             "parts": {
-                "title_data_fde0": { "start": 130528, "end": 130976, "type": "Byte" },
-                "title_zero_ffa0": { "start": 130976, "end": 131072, "type": "Byte" }
+                "title_data_fde0": { "start": 130528, "end": 130976, "type": "Byte" }
             }
         },
         "audio_service": {
@@ -1266,8 +1259,7 @@
                 "event_tail_runs_f680": { "start": 980608, "end": 980800, "type": "Byte" },
                 "event_tail_arrays_f740": { "start": 980800, "end": 981696, "type": "Byte" },
                 "event_tail_records_fac0": { "start": 981696, "end": 982832, "type": "Byte" },
-                "event_tail_status_text": { "start": 982832, "end": 983021, "type": "Byte" },
-                "event_tail_zero_ffed": { "start": 983021, "end": 983040, "type": "Byte" }
+                "event_tail_status_text": { "start": 982832, "end": 983021, "type": "Byte" }
             }
         },
         "display_object_lookup_tables": {

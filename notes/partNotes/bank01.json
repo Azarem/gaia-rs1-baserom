@@ -109,7 +109,6 @@
     "title_data_dc80": "$03:DC80: $03:8230 copies $40/$80/$100 bytes to $7F:2B90.",
     "title_data_fde0": "$03:FDE0: $03:9955 reads $1C0 bytes and writes the low and high nibbles to VMDATA.",
     "title_gap_bcb7": "$03:BCB7: no reader found.",
-    "title_zero_ffa0": "$03:FFA0: zero fill to the end of the bank.",
     "TitleCheckSaves": "Shows BG1 only and resets the scroll. If any of the three save slots in SRAM carries the $CDCD mark (at $70:09FE, $70:13FE, $70:1DFE), draws the two menu lines with the second highlighted; otherwise sets the last used slot ($70:1E00) to 0.",
     "TitleChoiceSet81": "Sets $59 to $81 and goes on with the title save check.",
     "TitleFarJump_WindowHdma": "Bank $03 code span, $8000-$BC77. 88 indexed routines in 15 body runs cover 6,956 of 15,479 bytes (44.9%). No CDL coverage, so every boundary is static.\nrs1-baserom region `bank03_code` (code, partial): 0x18000..0x1BC77.",

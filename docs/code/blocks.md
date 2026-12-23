@@ -38,8 +38,8 @@ The command pool text banks, their indexes, the name tables and their reader.
 | `text_glyph_draw` | $00:A334-$00:A605 | 722 | 1 (1 code) | Letters, kanji, text cursor. |
 | `text_cmd_flags_inventory` | $00:A606-$00:AB0B | 1286 | 1 (1 code) | Story flags, bag, equipment. |
 | `text_cmd_character_info` | $00:AB0C-$00:AE25 | 794 | 1 (1 code) | Names, class, sex, homeland. |
-| `text_cmd_spell_params` | $00:AE26-$00:AF59 | 308 | 1 (1 code) | Spell targets, clearing the text. |
-| `text_cmd_cursor_boxes` | $00:AF5A-$00:B384 | 1067 | 1 (1 code) | Cursor moves, boxes, writes to RAM. |
+| `text_cmd_spell_params` | $00:AE26-$00:AF67 | 322 | 2 (2 code) | Spell targets, clearing the text. |
+| `text_cmd_cursor_boxes` | $00:AF68-$00:B384 | 1053 | 1 (1 code) | Cursor moves, boxes, writes to RAM. |
 | `text_cmd_flow` | $00:B385-$00:B54D | 457 | 1 (1 code) | Calls, tests, skips. |
 | `text_cmd_numbers` | $00:B6AD-$00:B860 | 436 | 1 (1 code) | Numbers, calls by choice. |
 | `text_cmd_window_colour` | $00:C245-$00:C291 | 77 | 1 (1 code) | Window colour. |
@@ -83,8 +83,7 @@ The battle command, item, spell and target menus.
 
 | Block | Range | Bytes | Parts | Note |
 | --- | --- | ---: | --- | --- |
-| `battle_item_menu` | $00:CCFF-$00:D1A7 | 1193 | 2 (2 code) | Items, weapons and techniques. |
-| `battle_command_menu` | $00:D1A8-$00:D473 | 716 | 1 (1 code) | Battle commands. |
+| `battle_command_menu` | $00:CCFF-$00:D473 | 1909 | 3 (3 code) | Battle commands, items, weapons and techniques (one block since 2026-12-23: the item menu ends with BRA into the command menu). |
 | `battle_spell_menu` | $00:D474-$00:D962 | 1263 | 1 (1 code) | Spell pages. |
 | `battle_target_select` | $00:D963-$00:DCBF | 861 | 1 (1 code) | Picking a target. |
 | `battle_status_display` | $03:B800-$03:BC76 | 1143 | 7 (5 code) | Battle status display, entered at $03:B800: status icons, number and label popups and the popup palettes. |
@@ -99,7 +98,7 @@ The event interpreter and the event scripts.
 | `event_interpreter` | $00:DD7C-$00:E017 | 668 | 3 (3 code) | EventExecute_Dispatch and the EventOp_* handlers. |
 | `event_expressions` | $00:E018-$00:E5D4 | 1469 | 4 (4 code) | Event script arithmetic. |
 | `event_scripts` | $1D:8000-$1D:D8FF | 22784 | 53 | The event scripts: the entry tables at $1D:8000 and $1D:801C, the script pool and the scripts the tables point to. |
-| `unread_tables_after_items` | $1D:F340-$1D:FFFF | 3264 | 11 | The rest of bank $1D after the item and spell tables: arrays with no reader found yet. |
+| `unread_tables_after_items` | $1D:F340-$1D:FFEC | 3245 | 10 | The rest of bank $1D after the item and spell tables: arrays with no reader found yet. |
 
 ## system/field
 
@@ -176,7 +175,7 @@ Display objects (actors and sprites): their code, records and lookup tables.
 | `sprite_descriptors` | $02:F197-$02:F398 | 514 | 2 (1 code) | Descriptor slots, sprite palettes, sprite reset. |
 | `object_movement` | $02:F399-$02:FEE9 | 2897 | 5 (5 code) | Object movement: moving at an angle, setting a frame while moving, the move modes (16 directions, 16 turns, random, 9 wander modes and their table) and stepping toward a point. |
 | `object_palettes` | $02:FEEA-$02:FF83 | 154 | 2 (2 code) | Object palette effects. |
-| `display_far_entries` | $02:FF84-$02:FFFF | 124 | 4 (3 code) | Far stubs at the end of bank $02. |
+| `display_far_entries` | $02:FF84-$02:FFCE | 75 | 3 (3 code) | Far stubs at the end of bank $02. |
 | `sprite_frame_table` | $09:A875-$09:BFFF | 6027 | 2 | data_09A875 ($09:A875, 1931 bytes, no reader found), then data_09B000: the pointer table of the sprite frames that ObjectLoadFrame and SpriteCanvasBuild read. |
 | `tile_rows` | $09:C000-$09:C7E1 | 2018 | 4 (4 code) | Bank $09 tile rows: the tile row buffer, tile row uploads, tile pattern drawing and recording, the record dispatch and the VRAM upload queues at $4000 and $4400. |
 | `bg1_scroll` | $09:C7E2-$09:C9F7 | 534 | 1 (1 code) | BG1 scroll steps. |
@@ -218,7 +217,7 @@ The ending and the scene before the last battle (text command $6F): bank $03 cod
 | `ending_screen` | $03:9A8F-$03:9DF2 | 868 | 3 (2 code) | Ending screen setup, shared title and ending uploads, palettes, bands. |
 | `scene_tables` | $03:B000-$03:B7FF | 2048 | 7 | Opening script, scene objects, ending tables. |
 | `ending_text` | $03:F0C0-$03:F8BF | 2048 | 1 | ending_text_data, read by EndingTextScrollSetup, EndingTextScrollStep, EndingTextRowBuild and EndingTextStart. |
-| `ending_tiles` | $03:FDE0-$03:FFFF | 544 | 2 | title_data_fde0 ($03:FDE0): EndingSetup writes the low and high nibbles of $1C0 bytes to VMDATA. |
+| `ending_tiles` | $03:FDE0-$03:FF9F | 448 | 1 | title_data_fde0 ($03:FDE0): EndingSetup writes the low and high nibbles of $1C0 bytes to VMDATA. |
 
 ## system/audio
 
