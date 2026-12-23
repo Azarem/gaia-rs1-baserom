@@ -11,7 +11,7 @@ Time in this game is the number of battles entered.
 - The world does not change the moment the count passes a breakpoint. It changes at the next **check event**, which applies the highest breakpoint at or below the count.
 - Above 9,999 the game reportedly cannot be finished, and above about 32,000 it freezes.
 
-**RAM lead:** `event_rank` `$7E:1125` (16-bit) is read when certain maps load and changes world state [RAM]. That behaviour fits the battle count, but nobody has shown they are the same value. The starting counts below give a cheap test (question Q1).
+**RAM lead:** `eventRank` `$7E:1125` (16-bit) is read when certain maps load and changes world state [RAM]. That behaviour fits the battle count, but nobody has shown they are the same value. The starting counts below give a cheap test (question Q1).
 
 ### Starting count
 

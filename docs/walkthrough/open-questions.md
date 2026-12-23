@@ -4,7 +4,7 @@
 
 | Id | Question | Cheap test |
 | --- | --- | --- |
-| Q1 | Is `$7E:1125` (`event_rank`) the guide's battle count? | Read it when each character's opening starts: expect Albert 0, Jamil 80, Gray 48, Hawk 32, Aisha, Claudia and Barbara 64, Sif 0. Then read it before and after one battle |
+| Q1 | Is `$7E:1125` (`eventRank`) the guide's battle count? | Read it when each character's opening starts: expect Albert 0, Jamil 80, Gray 48, Hawk 32, Aisha, Claudia and Barbara 64, Sif 0. Then read it before and after one battle |
 | Q2 | Where are the good and evil points? Lead: `$7E:10F8` | In O1, save before the Diana choice, take each option, compare `$7E:1000`-`$11FB` (charity +1 on option 2). Hawk's merchants do the same for evil |
 | Q3 | Title, character select and name entry: answered (see [scripting.md](scripting.md), inputs). Still open: which button talks, parent menus | Play one conversation |
 | Q4 | Is there a RAM flag for "text box open" or "waiting for a button"? | Snapshot work RAM with a text box open, waiting and closed, then compare |

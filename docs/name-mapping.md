@@ -621,6 +621,8 @@ The guide asks for camelCase. The four party records repeat the same fields ever
 
 `region_unlock_word` and the `area_condition_*` bytes are one array of 4-bit story flags. The text commands `[OP28]` to `[OP2B]`, `[OP3A]` and `[OP3B]` address it by nibble number.
 
+Applied in phase 6 (2026-12-23): the rs1 names above, in camelCase (`r6-ram-camel.json`); a `+ n` row is the name with a hex offset, as core reads it (`storyFlags+2`). `display_object_pool` keeps its name for now, because the block of the same name would be renamed with it. The direct page variables are named in `r6-ram-dp-main.json`, `r6-ram-dp-field.json` and `r6-ram-dp-audio.json` and listed in `docs/ram/ram-map.md` under Direct page.
+
 Variables that the code uses all the time and that have no name yet:
 
 | Address | New | Meaning |
@@ -634,20 +636,20 @@ Variables that the code uses all the time and that have no name yet:
 | $119E | `gameClock` | Ticked at $00:856E |
 | $11A2 | `messageSound` | Added to $84 by $40 5D |
 | $11AD | `fadeRequest` | Bits 0-3: fade out, fade in, tint up, tint down |
-| $1202 | `joyPressedLow` | Taken and cleared by $82F8 |
-| $1203 | `joyPressedHigh` | Taken and cleared by $8305 |
-| $1204 | `vblankDmaRequest` | DMA channels started in the next vblank |
-| $1207 | `randomMin` | Input of RandomInRange |
-| $1208 | `randomMax` | Input of RandomInRange |
-| $1210 | `randomSeed` | Generator state |
-| $128C | `textWindow` | 0 top, 1 bottom |
-| $129A | `textLeftColumn` | Left margin of the text cursor |
-| $129B | `textCallDepth` | Depth of the stream stack |
-| $129C | `textStreamPointer` | 8 bytes per level: pointer and end |
+| $1202 | `joyPressed` (applied; `joyPressed+1` is $1203) | Taken and cleared by $82F8 |
+| $1203 | `joyPressed+1` (applied) | Taken and cleared by $8305 |
+| $1204 | `vblankDmaRequest` (applied) | DMA channels started in the next vblank |
+| $1207 | `randomMin` (applied) | Input of RandomInRange |
+| $1208 | `randomMax` (applied) | Input of RandomInRange |
+| $1210 | `randomSeed` (applied) | Generator state |
+| $128C | `textWindow` (applied) | 0 top, 1 bottom |
+| $129A | `textLeftColumn` (applied) | Left margin of the text cursor |
+| $129B | `textCallDepth` (applied) | Depth of the stream stack |
+| $129C | `textStreamPointer` (applied) | 5 bytes per level: pointer (3) and `textStreamEnd` (2), read with X |
 | $12CE | `textDigits` | Number and name buffer |
-| $12E4 | `windowHdmaRows` | Use not fully read |
-| $12F2 | `currentMember` | Party slot most $40 commands use |
-| $12F7 | `loadResult` | Result of $40 12 |
+| $12E4 | `spriteBufferOffset` (applied; the guess `windowHdmaRows` was wrong) | Write offset of FaceSpritesWrite into the sprite set |
+| $12F2 | `currentMember` (applied) | Party slot most $40 commands use |
+| $12F7 | `loadResult` (applied) | Result of $40 12 |
 | $143E | `npcFacing` | Bits 0-1: facing; bits 2-3: motion mode |
 | $145D | `npcSprite` | Sprite sheet id and flags |
 | $14BA | `npcGlideY` | 2 bytes per NPC: up, down |
@@ -809,7 +811,7 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 | $AD66 | `Bank00_Routine_AD66` |  | `TextSys_EquipName` | derived |
 | $ADAB | `Bank00_Routine_ADAB` |  | `TextSys_MonsterName` | derived |
 | $ADC8 | `Bank00_Routine_ADC8` |  | `TextCmd_ItemName` | derived |
-| $ADD7 | `Bank00_Routine_ADD7` |  | `TextCmd_Toggle1290` | derived |
+| $ADD7 | `Bank00_Routine_ADD7` |  | `TextCmd_WindowScrollToggle` | derived |
 | $ADE1 | `Bank00_Routine_ADE1` |  | `TextCmd_Redraw` | derived |
 | $AE03 | `Bank00_Routine_AE03` |  | `TextCmd_ClearSprites` | derived |
 | $AE0F | `Bank00_Routine_AE0F` |  | `TextCmd_ClearText` | derived |
@@ -895,7 +897,7 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 | $C235 | `Bank00_Routine_C235` |  | `InitFormationScreen` | read |
 | $C245 | `Bank00_Routine_C245` |  | `TextSys_WindowColour` | derived |
 | $C283 | `Bank00_Routine_C283` |  | `TextSys_WindowColourDef` | derived |
-| $C292 | `Bank00_Routine_C292` |  | `TextSys_Clear120f` | derived |
+| $C292 | `Bank00_Routine_C292` |  | `TextSys_MenuScreenOff` | derived |
 | $C299 | `Bank00_Routine_C299` |  | `TextSys_ClearLevels` | derived |
 | $C2BD | `Bank00_Routine_C2BD` |  | `TextSys_LeaveSlot` | derived |
 | $C2CB | `Bank00_Routine_C2CB` |  | `TextSys_Leave` | derived |
@@ -936,7 +938,7 @@ Two rules make most of the bank $02 and $09 names. A stub that only calls anothe
 | $C8BB | `Bank00_Routine_C8BB` |  | `TextSys_Window` | derived |
 | $C8DC | `Bank00_Routine_C8DC` |  | `TextSys_TextAreaEnd` | derived |
 | $C8E3 | `Bank00_Routine_C8E3` |  | `TextSys_TextArea` | derived |
-| $C915 | `Bank00_Routine_C915` |  | `TextSys_Set128f` | derived |
+| $C915 | `Bank00_Routine_C915` |  | `TextSys_WindowSkipRedraw` | derived |
 | $C91D | `Bank00_Routine_C91D` |  | `TextSys_MenuScreenOn` | derived |
 | $C941 | `Bank00_Routine_C941` |  | `TextSys_MenuScreenOn2` | derived |
 | $C95C | `Bank00_Routine_C95C` |  | `SetupMenuScreen` | read |
