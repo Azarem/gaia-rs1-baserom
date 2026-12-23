@@ -1,6 +1,7 @@
 {
     "name": "@gaialabs/rs1-baserom",
     "version": "0.1.0",
+    "license": "GPL-3.0-or-later",
     "type": "module",
     "description": "GaiaLabs Romancing SaGa (SFC, Japan Rev 1) Base ROM",
     "funding": "https://github.com/sponsors/Azarem",

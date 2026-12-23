@@ -72,3 +72,11 @@ The gate after every change: `npm run extract:lt`, `npm run rebuild` (same SHA-1
 - Code is cut into 22 module blocks (`docs/code/blocks.md`); no block is movable yet: they are tied to their banks by 2-byte references and by pointer encodings that are not typed yet.
 
 See `plans/mapping/mapping-action-plan.md` for the phase-by-phase state and what is open.
+
+## License
+
+Licensed under the GNU General Public License, version 3 or (at your option) any later version (`GPL-3.0-or-later`); see [LICENSE](LICENSE).
+
+Game data, and disassembly derived from the ROMs, belong to their respective rights holders and are not covered by this license.
+
+Parts imported from ViewtifulSlayer/rs1-baserom keep their MIT License notice; see [NOTICE.md](NOTICE.md).
