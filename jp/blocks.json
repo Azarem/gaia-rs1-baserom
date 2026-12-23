@@ -198,7 +198,8 @@
         "party_roster": {
             "scene": "menus",
             "parts": {
-                "TextSys_Clear120f": { "start": 17042, "end": 17385, "type": "Code", "index": 0 },
+                "TextSys_Clear120f": { "start": 17042, "end": 17272, "type": "Code", "index": 0 },
+                "TextSys_Join": { "start": 17272, "end": 17385, "type": "Code" },
                 "data_00C3E9": { "start": 17385, "end": 17394, "type": "Byte" },
                 "TextSys_ResetRoster": { "start": 17394, "end": 17664, "type": "Code", "indexY": 768 }
             }

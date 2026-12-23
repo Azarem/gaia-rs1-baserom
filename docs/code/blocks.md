@@ -69,7 +69,7 @@ Menus outside battle: choices, name entry, formation, party roster, items, party
 | `name_entry_screen` | $00:B54E-$00:B6AC | 351 | 1 (1 code) | Name entry. |
 | `menu_choice` | $00:B861-$00:BFA6 | 1862 | 2 (2 code) | Choices, cursor, list scrolling. |
 | `formation_screen` | $00:BFA7-$00:C244 | 670 | 1 (1 code) | 3 x 3 formation. |
-| `party_roster` | $00:C292-$00:C4FF | 622 | 3 (2 code) | Join, leave, character templates. |
+| `party_roster` | $00:C292-$00:C4FF | 622 | 4 (3 code) | Join, leave, character templates. |
 | `screen_setup` | $00:C82F-$00:CB47 | 793 | 1 (1 code) | Save menu, menu screens, fonts. |
 | `item_menu` | $00:CB48-$00:CCFE | 439 | 1 (1 code) | Item list, digits, record pointers. |
 | `menu_helpers` | $00:DCC0-$00:DD7B | 188 | 4 (2 code) | Sounds, frame wait, field wait. |
@@ -195,7 +195,7 @@ Display objects (actors and sprites): their code, records and lookup tables.
 | `display_object_lookup_tables` | $1E:8000-$1E:8407 | 1032 | 4 | The display object lookup: display_object_lookup, its buckets, blocks and words. |
 | `display_unread_data` | $1E:8408-$1E:A207 | 7680 | 2 | bank1e_8408_data and bank1e_20a3_zero: no reader found yet. |
 | `battle_sprite_records` | $1E:B108-$1E:BDE7 | 3296 | 8 | Battle sprite records (a, b, c and the special one) and display_object_aux_views. |
-| `display_object_tile_data` | $1E:BDE8-$1E:D0F7 | 4880 | 4 | display_object_records (read by Bank09_RecordDispatch) and display_object_descriptor_table (read by Bank09_CreateDisplayObject), with the unread bytes between them. |
+| `display_object_tile_data` | $1E:BDE8-$1E:D0F7 | 4880 | 4 | display_object_records (read by RecordDispatch) and display_object_descriptor_table (read by CreateDisplayObject), with the unread bytes between them. |
 | `display_objects` | $1E:D0F8-$1E:FFFF | 12040 | 274 | The display object scripts: display_object_pointers and the do_script records they point to. |
 
 ## system/opening
