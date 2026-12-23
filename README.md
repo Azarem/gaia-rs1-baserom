@@ -21,6 +21,7 @@ npm install
 echo ROM_PATH=path/to/romancing-saga-jp.sfc > .env.local
 npm run extract:lt     # ROM -> extracted/ (assembly with line tracking, assets)
 npm run rebuild        # extracted/ (+ baserom/) -> rebuilt/, prints the SHA-1
+npm test               # byte-exact test: extracted/ alone, pinned, compared with the original ROM
 ```
 
 A rebuild of an unchanged extract must print the SHA-1 above.

@@ -30,13 +30,14 @@
         "extract": "node --env-file-if-exists=.env.local src/index.ts extract",
         "extract:lt": "node --env-file-if-exists=.env.local src/index.ts extract --linetracking",
         "rebuild": "node src/index.ts rebuild",
+        "test": "node --env-file-if-exists=.env.local src/index.ts test",
         "merge": "node src/index.ts merge",
         "names": "node src/index.ts names",
         "audit": "node src/index.ts audit",
         "blocks": "node --env-file-if-exists=.env.local src/index.ts blocks"
     },
     "dependencies": {
-        "@gaialabs/core": "1.0.12"
+        "@gaialabs/core": "1.0.14"
     },
     "devDependencies": {
         "@types/node": "^24.0.0",

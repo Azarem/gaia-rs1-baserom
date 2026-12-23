@@ -3,7 +3,7 @@ import { dirname, join, resolve } from 'path';
 import { existsSync, readdirSync, readFileSync } from 'fs';
 import { createHash } from 'crypto';
 import { DbBlock, DbFile, DbGroup, DbStringType, DbStruct, CopDef, DbFileType, saveFileAsText } from '@gaialabs/core';
-import { DbRootUtils } from '@gaialabs/core';
+import { DbRootUtils, testByteExact } from '@gaialabs/core';
 import type { DbAddressingMode, DbConfig, DbGameRomModule } from '@gaialabs/core';
 import { snes } from '@gaialabs/core';
 import { merge } from './merge.ts';
@@ -113,6 +113,12 @@ export async function rebuild(inPath: string, outPath: string, baseRomPath: stri
     await saveFileAsText(join(outPath, 'layout.json'), layoutJson);
 }
 
+/** Byte-exact test, for automated tests only: rebuilds the extract alone, pinned, and compares it with the original ROM */
+export async function testPinned(romPath?: string): Promise<boolean> {
+    romPath ??= process.env.ROM_PATH ?? './rebuilt/Romancing SaGa (Japan) (Rev 1).sfc';
+    return (await testByteExact(db, { romPath, extractedPath: './extracted' })).passed;
+}
+
 // CLI handler - only execute when run directly (not when imported as a module)
 const isMainModule = resolve(process.argv[1] || '') === fileURLToPath(import.meta.url);
 
@@ -148,6 +154,10 @@ if (isMainModule) {
                     console.log('Output Path:', args[1] || './extracted');
                     await extract(args[0], args[1], flags);
                     console.log('ROM extraction completed successfully!');
+                    break;
+                case 'test':
+                    console.log('Starting byte-exact test...');
+                    if (!await testPinned(args[0])) process.exit(1);
                     break;
                 case 'rebuild':
                     console.log('Starting ROM rebuild...');
@@ -227,7 +237,7 @@ if (isMainModule) {
                 }
                 default:
                     console.error('Unknown command:', command);
-                    console.log('Available commands: extract, rebuild, merge, names, audit, blocks');
+                    console.log('Available commands: extract, rebuild, test, merge, names, audit, blocks');
                     process.exit(1);
             }
         } catch (error) {
