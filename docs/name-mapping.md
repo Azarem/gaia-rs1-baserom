@@ -611,7 +611,7 @@ The guide asks for camelCase. The four party records repeat the same fields ever
 | $7E:168B | `party_placement_member_5` | formationPending + (5 - 1) | observed |
 | $7E:168C | `party_placement_member_6` | formationPending + (6 - 1) | observed |
 | $7E:16B2 | `script_call_stub` | eventCallStub | confirmed |
-| $7E:1712 | `battle_mode` | soundSceneMode | confirmed |
+| $7E:1712 | `battle_mode` | `sound_pointer_b`, applied (`r6-ram-sound-pointers.json`): the audio code reads it as a pointer byte with D = $1700, not a mode; rs1 proposed soundSceneMode | confirmed (as a mode, from live values) |
 | $7E:1EE9 | `countdown_timer` | unknown1EE9 | confirmed |
 | $7F:600E | `party_battle_hp` | partyBattleHp | confirmed |
 | $7F:600C | `party_battle_status_flags` | partyBattleStatusFlags | observed |
